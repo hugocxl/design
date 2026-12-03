@@ -172,7 +172,7 @@ body:has(> .ds) { margin: 0 }
 .ds-code { position: relative; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
 .ds-code pre code { font: inherit }
-.ds-code:has(button) pre { padding-right: 5rem }
+.ds-code:has(button) pre { padding-top: calc(var(--ds-space-2) * 2 + 1.75rem) }
 .ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-small)/1 var(--ds-sans); cursor: pointer }
 .ds-code button:hover { color: var(--ds-ink) }
 
