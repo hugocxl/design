@@ -1,7 +1,9 @@
+/* @hugocxl/design: near-black, one grotesk at regular weight, two-tone prose, monospace details,
+   pill buttons and large rounded surfaces, some with a soft glow. Dark only. */
+
 /* ─── Shell and layout ───────────────────────────────────────────────── */
-/* The page: the canvas with a soft glow of the accent at the top. Put .ds on <body> (or on the
-   outermost element of the page) with data-layout="plain". */
-html:has(> body.ds), html:has(> body > .ds) { background: var(--ds-canvas) }
+/* Put .ds on <body> (or on the outermost element of the page) with data-layout="plain". */
+html:has(> body.ds), html:has(> body > .ds) { background: var(--ds-canvas); color-scheme: dark }
 body:has(> .ds) { margin: 0 }
 .ds {
   --ds-gutter: clamp(1rem, 4vw, 2rem);
@@ -10,9 +12,9 @@ body:has(> .ds) { margin: 0 }
   margin: 0;
   padding: 0 var(--ds-gutter);
   color: var(--ds-ink);
-  background: radial-gradient(ellipse 120% 26rem at 50% 0, color-mix(in srgb, var(--ds-accent) 9%, transparent), transparent) no-repeat, var(--ds-canvas);
+  background: var(--ds-canvas);
   font: 400 var(--ds-size-reading)/1.5 var(--ds-sans);
-  letter-spacing: 0;
+  letter-spacing: -.005em;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -21,68 +23,22 @@ body:has(> .ds) { margin: 0 }
 .ds main { container-type: inline-size }
 .ds :where(h1, h2, h3, p, ol, ul, figure, pre, table) { margin: 0 }
 .ds :where(img, svg, video) { max-width: 100% }
+/* The column is the prose measure; .ds-wide blocks break out to the wide measure. */
 .ds-column { max-width: var(--ds-measure); margin-inline: auto }
-.ds-opening { padding-top: clamp(var(--ds-space-7), 6vw, var(--ds-space-9)) }
+.ds-opening { padding-top: clamp(var(--ds-space-5), 4vw, var(--ds-space-7)) }
 .ds-wide {
   width: min(100cqw, var(--ds-wide));
   margin-block: var(--ds-space-7);
   margin-inline: calc((100% - min(100cqw, var(--ds-wide))) / 2);
 }
 
-/* data-layout="showcase": a landing page in the manner of a product launch. One width for every
-   block (the wide measure; figures and bentos align to it instead of breaking out), a centered
-   hero at hero size, sections that open on a statement headline and a larger intro, more air
-   between sections, pill buttons and roomier tiles. */
-.ds[data-layout="showcase"] .ds-column { max-width: var(--ds-wide) }
-.ds[data-layout="showcase"] :is(.ds-wide, .ds-bento) { width: auto; margin-inline: 0 }
-.ds[data-layout="showcase"] .ds-opening { padding-top: clamp(var(--ds-space-8), 9vw, var(--ds-space-10)) }
-.ds[data-layout="showcase"] .ds-hero h1 { max-width: 14em; font-size: var(--ds-size-hero); line-height: 1.04; letter-spacing: -.035em }
-.ds[data-layout="showcase"] .ds-hero h1 + p { max-width: 34em; margin-top: var(--ds-space-5); font-size: var(--ds-size-intro); line-height: 1.42 }
-.ds[data-layout="showcase"] .ds-hero .ds-actions { margin-top: var(--ds-space-7) }
-.ds[data-layout="showcase"] .ds-hero + * { margin-top: var(--ds-space-10) }
-.ds[data-layout="showcase"] :is(.ds-button, .ds .ds-more) { border-radius: var(--ds-radius-pill); padding-inline: var(--ds-space-5) }
-.ds[data-layout="showcase"] .ds-section { margin-top: var(--ds-space-10) }
-.ds[data-layout="showcase"] .ds-section > h2 { max-width: 18em; margin-bottom: var(--ds-space-4); font-size: var(--ds-size-statement); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance }
-.ds[data-layout="showcase"] .ds-section > .ds-eyebrow { margin-bottom: var(--ds-space-3); color: var(--ds-muted); font-size: var(--ds-size-reading); font-weight: 600 }
-.ds[data-layout="showcase"] .ds-section > p:not(.ds-eyebrow, .ds-actions, .ds-kicker) { max-width: 36em; font-size: var(--ds-size-intro); line-height: 1.42 }
-.ds[data-layout="showcase"] .ds-section > h2 + p { margin-top: var(--ds-space-5) }
-.ds[data-layout="showcase"] .ds-section > p:not(.ds-kicker) + p:not(.ds-actions) { margin-top: var(--ds-space-5) }
-.ds[data-layout="showcase"] .ds-section > :is(h2, p) + :is(.ds-bento, .ds-index, .ds-grid, ul, ol) { margin-top: var(--ds-space-7) }
-.ds[data-layout="showcase"] .ds-bento { gap: var(--ds-space-5) }
-.ds[data-layout="showcase"] .ds-bento > li { --ds-tile-pad: var(--ds-space-7) }
-.ds[data-layout="showcase"] .ds-bento h3 { font-size: var(--ds-size-tile); letter-spacing: -.02em }
-.ds[data-layout="showcase"] .ds-bento > li:is([data-rows="2"], [data-span="4"]) h3 { font-size: var(--ds-size-title); line-height: 1.08; letter-spacing: -.025em }
-.ds[data-layout="showcase"] .ds-bento h3 { overflow-wrap: normal; hyphens: manual }
-.ds[data-layout="showcase"] .ds-bento p { font-size: var(--ds-size-intro); line-height: 1.4 }
-.ds[data-layout="showcase"] .ds-bento .ds-label { font-size: var(--ds-size-reading); font-weight: 500 }
-/* Two-tone statements: the point in ink, then a muted follow-on in the same headline. */
-.ds[data-layout="showcase"] .ds-section > h2 > .ds-muted { display: inline }
-/* Bands (data-band on a section): full-bleed in --ds-band (white in light, black in dark), with the
-   tiles inside turned to the canvas, so the page alternates the way product pages do. */
-.ds[data-layout="showcase"] .ds-section[data-band] {
-  --ds-surface: var(--ds-canvas);
-  --ds-edge: var(--ds-canvas);
-  padding-block: var(--ds-space-10);
-  border-image: conic-gradient(var(--ds-band) 0 0) fill 0 / / 0 100vw;
-}
-.ds[data-layout="showcase"] .ds-section[data-band] + .ds-section { margin-top: var(--ds-space-10) }
-.ds[data-layout="showcase"] .ds-section[data-band] .ds-go { background: var(--ds-band) }
-.ds[data-layout="showcase"] main:has(> article > .ds-section[data-band]:last-child) + .ds-footer { margin-top: 0 }
-@container (max-width: 34rem) {
-  .ds[data-layout="showcase"] .ds-section[data-band] { padding-block: var(--ds-space-9) }
-  .ds[data-layout="showcase"] .ds-bento > li { --ds-tile-pad: var(--ds-space-6) }
-  .ds[data-layout="showcase"] .ds-bento > li:is([data-rows="2"], [data-span="4"]) h3 { font-size: var(--ds-size-title) }
-}
-
 /* ─── Text ───────────────────────────────────────────────────────────── */
 .ds :where(h1, h2, h3) { font: inherit; letter-spacing: inherit }
-.ds :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) + :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) { margin-top: var(--ds-space-4) }
+.ds :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) + :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) { margin-top: var(--ds-space-5) }
 .ds p { text-wrap: pretty }
-.ds-section :where(ul:not([class]), ol:not([class])) { padding-left: 1.2em }
-.ds-section :where(ul:not([class]), ol:not([class])) > li + li { margin-top: var(--ds-space-2) }
-.ds strong { font-weight: 600 }
-/* Links read as the text around them, underlined. The accent never means "clickable". */
-.ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: .2em }
+.ds strong { font-weight: 500 }
+/* Links read as the text around them, underlined faintly. The accent never means "clickable". */
+.ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: .2em }
 .ds a:hover { text-decoration-color: currentColor }
 .ds :where(code, kbd, samp) { font-family: var(--ds-mono); font-size: .875em; font-weight: 400; font-variant-numeric: tabular-nums slashed-zero }
 .ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
@@ -90,264 +46,257 @@ body:has(> .ds) { margin: 0 }
 .ds-accent { color: var(--ds-accent-text) }
 .ds-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
 
-/* The page title (an <hgroup>): large, semibold, tight; the line under it in muted. */
-.ds-title { font-size: var(--ds-size-title); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
-.ds-title > * { display: block }
-.ds-title > :not(:first-child) { margin-top: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 400; line-height: 1.4; letter-spacing: 0 }
-
-/* The hero: the product name, one display headline, a muted subhead and the actions. */
-.ds-eyebrow { color: var(--ds-muted); font-size: var(--ds-size-lead); font-weight: 500; line-height: 1.3 }
-.ds-hero h1 { max-width: 14em; margin-top: var(--ds-space-2); font-size: var(--ds-size-display); font-weight: 600; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance }
-.ds-hero h1:first-child { margin-top: 0 }
-.ds-hero h1 + p { max-width: 32em; margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-lead); line-height: 1.45; text-wrap: pretty }
-.ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-top: var(--ds-space-6) }
-.ds-hero + * { margin-top: var(--ds-space-8) }
-
-/* Sections: a semibold heading, then the content. */
-.ds-section { margin-top: var(--ds-space-8); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-4)) }
-.ds-section > h2 { margin-bottom: var(--ds-space-4); font-size: var(--ds-size-heading); font-weight: 600; line-height: 1.3; letter-spacing: -.01em }
-.ds-section h3 { font-weight: 600 }
-
-/* Labels: the small grey line for dates, versions and captions, with tabular figures. */
-.ds-label { font: 400 var(--ds-size-label)/1.4 var(--ds-sans); color: var(--ds-muted); font-variant-numeric: tabular-nums }
-.ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-4); margin-top: var(--ds-space-5); list-style: none; padding: 0 }
+/* Monospace details: dates, versions, platforms, captions. */
+.ds-label, .ds-mono { display: inline-block; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums }
+.ds-mono { display: block }
+.ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-5); padding: 0; list-style: none }
 .ds-meta + * { margin-top: var(--ds-space-7) }
 
+/* The page title (an <hgroup>): two tones, the line under it in muted. */
+.ds-title { font-size: var(--ds-size-title); font-weight: 400; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance }
+.ds-title > * { display: block }
+.ds-title > :not(:first-child) { margin-top: var(--ds-space-3); color: var(--ds-muted); font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
+
+/* The hero: an eyebrow, one headline in two tones, a muted lead and pill actions. */
+.ds-eyebrow { margin-bottom: var(--ds-space-5); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase }
+.ds-hero h1 { max-width: 17em; font-size: var(--ds-size-display); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance }
+.ds-hero h1 .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
+.ds-hero h1 + p { max-width: 34em; margin-top: var(--ds-space-5); color: var(--ds-muted); font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
+.ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin-top: var(--ds-space-6) }
+.ds-hero + * { margin-top: clamp(var(--ds-space-8), 8vw, var(--ds-space-9)) }
+
+/* Sections: a muted heading at prose size, then large prose. */
+.ds-section { margin-top: clamp(var(--ds-space-8), 9vw, 7rem); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
+.ds-section > h2 { margin-bottom: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-heading); font-weight: 400; line-height: 1.3 }
+.ds-section > p { font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
+.ds-section h3 { font-weight: 500 }
+.ds-section :where(ul:not([class]), ol:not([class])) { padding-left: 1.2em; font-size: 1.125rem; line-height: 1.45 }
+.ds-section :where(ul:not([class]), ol:not([class])) > li + li { margin-top: var(--ds-space-2) }
+.ds-section > :where(ul, ol, .ds-rows, .ds-list) + p { margin-top: var(--ds-space-7) }
+
 /* ─── Masthead and footer ────────────────────────────────────────────── */
-/* The sticky bar on the translucent page color. The wordmark goes home, up to three nav items
-   follow (an icon before their words), then one page link and the theme switch. A hairline
-   appears once the page has scrolled (design.js or the React Masthead sets data-scrolled). */
+/* The sticky bar: the wordmark, up to three monospace links on the right, then one pill. */
 .ds-masthead {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 0 var(--ds-space-5);
+  gap: 0 var(--ds-space-6);
   min-height: var(--ds-bar);
   margin-inline: calc(-1 * var(--ds-gutter));
-  padding-inline: var(--ds-space-4);
-  border-bottom: 1px solid transparent;
+  padding-inline: max(var(--ds-gutter), calc((100vw - var(--ds-wide)) / 2));
   background: var(--ds-material);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  font-size: var(--ds-size-small);
-  font-weight: 500;
+  -webkit-backdrop-filter: saturate(160%) blur(20px);
+  backdrop-filter: saturate(160%) blur(20px);
 }
-.ds-masthead[data-scrolled] { border-bottom-color: var(--ds-rule) }
-.ds-masthead a { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-muted); text-decoration: none; white-space: nowrap }
-.ds-masthead a:hover, .ds-masthead a[aria-current] { color: var(--ds-ink) }
-.ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-5); margin-left: var(--ds-space-4); margin-right: auto }
-.ds-masthead nav .ds-icon { width: 1.125em; height: 1.125em; margin-inline-end: .375rem; vertical-align: -.2em }
-.ds .ds-wordmark { color: var(--ds-ink); font-size: 1rem; font-weight: 700; letter-spacing: -.03em }
+.ds-masthead a { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-ink); text-decoration: none; white-space: nowrap }
+.ds .ds-wordmark { color: var(--ds-ink); font: 600 1.0625rem/1 var(--ds-sans); letter-spacing: -.02em; text-decoration: none }
+.ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-6); margin-left: auto }
+.ds-masthead nav a { font: 400 var(--ds-size-label)/1 var(--ds-mono); letter-spacing: .01em }
+.ds-masthead nav a:hover, .ds-masthead nav a[aria-current] { color: var(--ds-muted) }
+.ds-masthead nav .ds-icon { display: none }
 .ds-masthead > .ds-wordmark:has(+ :not(nav)) { margin-right: auto }
-.ds-masthead > nav ~ a:not(.ds-wordmark) { color: var(--ds-ink) }
-/* Narrow screens: nav items show only their icons (words stay for screen readers); on a phone
-   the page link steps out. */
+/* The one page link after the nav is a pill. */
+.ds-masthead > nav ~ a:not(.ds-wordmark), .ds-masthead > .ds-wordmark ~ a:last-of-type:not(nav a) {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-on-action);
+  background: var(--ds-action);
+  font-size: var(--ds-size-small);
+}
+.ds-masthead > nav ~ a:not(.ds-wordmark):hover { opacity: .88 }
+/* Narrow screens: nav items show only their icons (words stay for screen readers). */
 @media (max-width: 640px) {
-  .ds-masthead nav { margin-left: var(--ds-space-2) }
-  .ds-masthead nav > a:has(> .ds-icon) { font-size: 0 }
-  .ds-masthead nav > a > .ds-icon { width: 1.25rem; height: 1.25rem; margin: 0 }
-}
-@media (max-width: 400px) {
-  .ds-masthead { gap: 0 var(--ds-space-3); padding-inline: var(--ds-space-3) }
+  .ds-masthead { gap: 0 var(--ds-space-4) }
   .ds-masthead nav { gap: 0 var(--ds-space-4) }
-  .ds-masthead > nav ~ a:not(.ds-wordmark) { display: none }
+  .ds-masthead nav > a:has(> .ds-icon) { font-size: 0 }
+  .ds-masthead nav > a > .ds-icon { display: inline-block; width: 1.25rem; height: 1.25rem; margin: 0 }
 }
-.ds-theme { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline: calc(-1 * var(--ds-space-3)); padding: 0; border: 0; border-radius: 50%; color: var(--ds-muted); background: transparent; font: inherit; font-size: 1.125rem; cursor: pointer }
-.ds-theme:hover { color: var(--ds-ink) }
-.ds-theme > .ds-icon { margin: 0 }
+@media (max-width: 400px) { .ds-masthead nav { display: none } }
+/* Dark only: the theme switch from earlier versions stays hidden. */
+.ds-theme { display: none }
 
-/* The footer: a hairline, then small grey words at both ends. */
-.ds-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-9); padding-block: var(--ds-space-5) var(--ds-space-7); border-top: 1px solid var(--ds-rule); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-sans) }
-.ds-footer ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-5); margin: 0; padding: 0; list-style: none }
-.ds-footer a { color: var(--ds-muted); text-decoration: none }
-.ds-footer a:hover { color: var(--ds-ink) }
+/* The footer: the wordmark (or the first list), a hairline, monospace links. */
+.ds-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-3) var(--ds-space-6);
+  width: min(100%, var(--ds-wide));
+  margin: clamp(6rem, 12vw, 9rem) auto 0;
+  padding-block: var(--ds-space-7) var(--ds-space-8);
+  color: var(--ds-ink);
+  font: 400 var(--ds-size-label)/1.4 var(--ds-mono);
+}
+.ds-footer ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-6); margin: 0; padding: 0; list-style: none }
+.ds-footer > ul:first-child:not(:last-child) { flex: 1 1 12rem; align-items: center }
+.ds-footer > ul:first-child:not(:last-child)::after { content: ""; flex: 1 1 3rem; height: 1px; background: var(--ds-rule) }
+/* Or: the wordmark, an <hr> as the hairline, then the links. */
+.ds-footer > hr { flex: 1 1 3rem; height: 1px; margin: 0; border: 0; background: var(--ds-rule) }
+.ds-footer a { color: var(--ds-ink); text-decoration: none }
+.ds-footer a:hover { color: var(--ds-muted) }
 
-/* ─── Figures and tiles ──────────────────────────────────────────────── */
-/* The card: the surface with a hairline edge and a 12px radius. Figures, tiles and code sit on one. */
-.ds-media { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+/* ─── Cards, pictures and lists ──────────────────────────────────────── */
+/* Pictures: a rounded card on the surface. */
+.ds-media { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .ds-media > img, .ds-media > video { width: 100%; height: 100%; object-fit: cover }
 .ds-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); min-height: var(--ds-target); margin-top: var(--ds-space-2) }
 
+/* The opening split: two tall cards side by side, one on phones. */
+.ds-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--ds-space-2) }
+.ds-split.ds-wide { margin-top: 0 }
+/* A panel: a tall rounded card with a label on top, words in the middle and actions at the foot.
+   data-tone="glow" paints it with the soft gradient. A panel can be a link. */
+.ds-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 31rem;
+  padding: clamp(var(--ds-space-6), 3vw, var(--ds-space-6));
+  overflow: hidden;
+  border: 1px solid var(--ds-edge);
+  border-radius: var(--ds-radius-media);
+  color: var(--ds-ink);
+  background: var(--ds-surface);
+}
+.ds a.ds-panel { text-decoration: none }
+.ds-panel > :is(h1, h2, h3, div) { margin-block: auto }
+.ds-panel :is(h1, h2) { font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.16; letter-spacing: -.015em; text-wrap: balance }
+.ds-panel :is(h1, h2) .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
+.ds-panel > .ds-actions { margin-top: 0 }
+.ds-panel[data-tone="glow"] {
+  border-color: transparent;
+  background:
+    radial-gradient(60% 55% at 12% 8%, var(--ds-glow-a) 0%, transparent 70%),
+    radial-gradient(55% 60% at 92% 96%, var(--ds-glow-b) 0%, transparent 70%),
+    radial-gradient(45% 45% at 25% 92%, var(--ds-glow-c) 0%, transparent 70%),
+    var(--ds-glow-base);
+}
+.ds-panel[data-tone="glow"] :is(h1, h2) .ds-muted { color: rgb(255 255 255 / .72) }
+.ds-panel[data-tone="glow"] .ds-more { color: var(--ds-on-action); background: rgb(255 255 255 / .9) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.ds-panel { transition: transform 400ms cubic-bezier(.2, .7, .2, 1) }
+  a.ds-panel:hover { transform: scale(.995) }
+}
+@container (max-width: 46rem) {
+  .ds-split { grid-template-columns: minmax(0, 1fr) }
+  .ds-panel { min-height: 24rem }
+}
+
+/* A row of app icons, as exported (they carry their own shape). */
+.ds-icons { display: flex; flex-wrap: wrap; margin: -.4rem 0 0 -.4rem; padding: 0; list-style: none }
+.ds-icons img { display: block; width: 3.5rem; height: 3.5rem }
+
+/* Gallery: rounded pictures close together, wider than the prose. Two columns; one on phones. */
+.ds-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); padding: 0; list-style: none }
+.ds-gallery > li > :is(a, figure) { position: relative; display: block; overflow: hidden; aspect-ratio: 5 / 4; border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.ds-gallery > li[data-span="2"] { grid-column: span 2 }
+.ds-gallery > li[data-span="2"] > :is(a, figure) { aspect-ratio: 16 / 9 }
+.ds-gallery img { display: block; width: 100%; height: 100%; object-fit: cover }
+.ds-gallery figcaption { position: absolute; inset: auto var(--ds-space-5) var(--ds-space-4); color: rgb(255 255 255 / .86); font: 400 var(--ds-size-label)/1.4 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ds-gallery img { transition: transform 600ms cubic-bezier(.2, .7, .2, 1) }
+  .ds-gallery a:hover img { transform: scale(1.02) }
+}
+@container (max-width: 40rem) {
+  .ds-gallery { grid-template-columns: minmax(0, 1fr) }
+  .ds-gallery > li[data-span="2"] { grid-column: auto }
+}
+
+/* Rows: an icon (or nothing) beside a line of prose and a monospace detail. data-kind="dates"
+   puts the date above instead. */
+.ds-rows { display: grid; gap: var(--ds-space-6); margin-top: var(--ds-space-6); padding: 0; list-style: none }
+.ds-rows > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--ds-space-4); align-items: start }
+.ds-rows > li > img { width: 3rem; height: 3rem; margin-top: -.35rem }
+.ds-rows p { font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
+.ds-rows p a { color: var(--ds-ink); text-decoration: none }
+.ds-rows p a:hover { text-decoration: underline }
+.ds-rows .ds-mono { margin-top: var(--ds-space-2) }
+.ds-rows[data-kind="dates"] > li { grid-template-columns: minmax(0, 1fr) }
+.ds-rows[data-kind="dates"] .ds-mono { margin: 0 0 var(--ds-space-1) }
+
+/* A plain list: one line each, the name in ink and the rest muted. */
+.ds-list { margin-top: var(--ds-space-5); padding: 0; list-style: none }
+.ds-list > li { padding-block: var(--ds-space-2); font-size: 1.125rem; line-height: 1.4 }
+.ds-list a { color: var(--ds-ink); text-decoration: none }
+.ds-list a:hover { text-decoration: underline }
+
+/* Shelf: products on square cards, a caption under each. Three columns; two on phones. */
+.ds-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-6) var(--ds-space-2); padding: 0; list-style: none }
+.ds-shelf figure { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.ds-shelf figure img { width: 86%; height: auto }
+.ds-shelf p { margin-top: var(--ds-space-4); padding-inline: var(--ds-space-1); font-size: var(--ds-size-reading); line-height: 1.4 }
+@container (max-width: 46rem) { .ds-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+
 /* Tiles: a grid of cards, one idea each. data-columns="2" | "3" (default) | "4". */
-.ds-grid { display: grid; grid-template-columns: repeat(var(--ds-cols, 3), minmax(0, 1fr)); gap: var(--ds-space-4); list-style: none; padding: 0 }
+.ds-grid { display: grid; grid-template-columns: repeat(var(--ds-cols, 3), minmax(0, 1fr)); gap: var(--ds-space-2); margin-top: var(--ds-space-6); list-style: none; padding: 0 }
 .ds-grid[data-columns="2"] { --ds-cols: 2 }
 .ds-grid[data-columns="4"] { --ds-cols: 4 }
-.ds-grid > li { display: flex; flex-direction: column; padding: var(--ds-space-5); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
-.ds-grid h3 { margin-top: auto; font-weight: 600; line-height: 1.3 }
+.ds-grid > li { display: flex; flex-direction: column; padding: var(--ds-space-6); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.ds-grid h3 { margin-top: auto; font-size: 1.125rem; font-weight: 500; line-height: 1.3 }
 .ds-grid h3 a { color: var(--ds-ink); text-decoration: none }
 .ds-grid h3 a:hover { text-decoration: underline }
-.ds-grid p { margin-top: var(--ds-space-1); font-size: var(--ds-size-small); line-height: 1.45; color: var(--ds-muted) }
-@container (max-width: 34rem) { .ds-grid { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3) } }
+.ds-grid p { margin-top: var(--ds-space-2); font-size: var(--ds-size-reading); line-height: 1.45; color: var(--ds-muted) }
+.ds-grid .ds-label { margin-bottom: var(--ds-space-4) }
+@container (max-width: 34rem) { .ds-grid { grid-template-columns: minmax(0, 1fr) } }
 
 /* Illustrations from @hugocxl/vectors, in ink. */
 .ds-vector { display: block; color: var(--ds-ink) }
 .ds-media > .ds-vector { width: auto; height: 82%; max-width: 92%; aspect-ratio: 4 / 3 }
 .ds-grid .ds-vector { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-block: var(--ds-space-3) var(--ds-space-4) }
 
-/* ─── Bento ──────────────────────────────────────────────────────────── */
-/* A wide grid of tiles of mixed sizes, to show a set of products at a glance. Each tile is an
-   li: an optional .ds-label, an h3 and one line of p, then an optional picture that fills the
-   foot of the tile. data-span="2|3|4" widens a tile, data-rows="2" makes it tall, and
-   data-tone="inverse" turns one tile to ink. An h3 > a makes the whole tile the link. */
-.ds-bento {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(12rem, auto);
-  grid-auto-flow: row dense;
-  gap: var(--ds-space-4);
-  width: min(100cqw, var(--ds-wide));
-  margin-inline: calc((100% - min(100cqw, var(--ds-wide))) / 2);
-  padding: 0;
-  list-style: none;
-}
-.ds-section > h2 + .ds-bento, .ds-section > p + .ds-bento { margin-top: var(--ds-space-6) }
-.ds-bento > li {
-  --ds-tile-pad: var(--ds-space-6);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  padding: var(--ds-tile-pad);
-  border: 1px solid var(--ds-edge);
-  border-radius: var(--ds-radius-tile);
-  background: var(--ds-surface);
-}
-.ds-bento > li[data-span="2"] { grid-column: span 2 }
-.ds-bento > li[data-span="3"] { grid-column: span 3 }
-.ds-bento > li[data-span="4"] { grid-column: span 4 }
-.ds-bento > li[data-rows="2"] { grid-row: span 2 }
-.ds-bento > li[data-tone="inverse"] { --ds-muted: color-mix(in srgb, var(--ds-on-action) 70%, transparent); --ds-rule: color-mix(in srgb, var(--ds-on-action) 14%, transparent); color: var(--ds-on-action); border-color: var(--ds-action); background: var(--ds-action) }
-.ds-bento h3 { margin-top: var(--ds-space-1); font-size: var(--ds-size-heading); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere }
-/* A tall tile without a picture keeps its label on top and sets its words at the foot. */
-.ds-bento > li[data-rows="2"]:not(:has(> :is(img, picture, video):last-child, > .ds-vector, > .ds-product)) > .ds-label { margin-top: auto; padding-top: var(--ds-space-6) }
-.ds-bento > li[data-rows="2"] h3, .ds-bento > li[data-span="4"] h3 { font-size: var(--ds-size-title); line-height: 1.1; letter-spacing: -.02em }
-.ds-bento h3:first-child { margin-top: 0 }
-.ds-bento h3 a { color: inherit; text-decoration: none }
-/* The heading's link covers the tile, so the whole tile is one target. */
-.ds-bento h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit }
-.ds-bento p { max-width: 30em; margin-top: var(--ds-space-2); color: var(--ds-muted); text-wrap: pretty }
-.ds-bento p + p { margin-top: var(--ds-space-2) }
-.ds-bento .ds-actions { position: relative; z-index: 2; margin-top: auto; padding-top: var(--ds-space-5) }
-.ds-bento .ds-label + :not(h3) { margin-top: var(--ds-space-2) }
-/* A product photo cut out on transparency (.ds-product): centered above the words, which sit at
-   the foot of the tile. */
-.ds-bento .ds-product { display: block; width: 100%; height: auto; max-height: 16rem; margin: 0 auto var(--ds-space-5); aspect-ratio: 4 / 3; object-fit: contain }
-.ds-bento > li[data-rows="2"] .ds-product { flex: 1 1 0; min-height: 14rem; max-height: none; aspect-ratio: auto; margin-bottom: var(--ds-space-6) }
-.ds-bento > li:has(> .ds-product:first-child) > h3 { margin-top: auto }
-/* The go button (.ds-go, holding one icon) sits in the top corner of a linked tile. */
-.ds-bento .ds-go { position: absolute; top: var(--ds-tile-pad); right: var(--ds-tile-pad); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--ds-radius-pill); color: var(--ds-ink); background: var(--ds-rule); font-size: 1rem }
-.ds-bento .ds-go > .ds-icon { margin: 0 }
-.ds-bento > li:has(.ds-go) > :is(.ds-label, h3, p) { padding-right: var(--ds-space-8) }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ds-bento > li:has(h3 a) { transition: transform var(--ds-ease), border-color var(--ds-ease) }
-  .ds-bento > li:has(h3 a):hover { transform: translateY(-2px) }
-  .ds-bento .ds-go { transition: color var(--ds-ease), background-color var(--ds-ease) }
-  .ds-bento > li:has(h3 a):hover .ds-go { color: var(--ds-on-action); background: var(--ds-action) }
-}
-/* An app icon above the label. */
-.ds-bento .ds-appicon { width: 4.5rem; height: 4.5rem; margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-3) calc(-1 * var(--ds-space-2)) }
-/* Text after a bento sits a step below it. */
-.ds-section > .ds-bento + p { margin-top: var(--ds-space-7) }
-/* The picture fills the foot of the tile: inset on the left, off the right and bottom edges. */
-.ds-bento > li > :is(img, picture, video):last-child {
-  display: block;
-  width: calc(100% + var(--ds-tile-pad) - var(--ds-space-6));
-  max-width: none;
-  height: auto;
-  margin: auto calc(-1 * var(--ds-tile-pad)) calc(-1 * var(--ds-tile-pad)) var(--ds-space-6);
-  border-top-left-radius: var(--ds-radius-media);
-}
-.ds-bento > li:has(> :is(img, picture, video):last-child) > p:last-of-type { margin-bottom: var(--ds-space-6) }
-.ds-bento > li > .ds-vector:last-child { width: 100%; height: auto; max-height: 12rem; margin-top: auto; padding-top: var(--ds-space-5) }
-@media (hover: hover) {
-  .ds-bento > li:has(h3 a) { transition: border-color var(--ds-ease) }
-  .ds-bento > li:has(h3 a):hover { border-color: var(--ds-rule) }
-  .ds-bento > li[data-tone="inverse"]:has(h3 a):hover { border-color: var(--ds-action) }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .ds-bento > li:has(h3 a) { transition: border-color var(--ds-ease), transform var(--ds-ease) }
-  .ds-bento > li:has(h3 a:active) { transform: scale(.99) }
-}
-/* Two columns on tablets; one on phones, where every tile runs full width. */
-@container (max-width: 48rem) {
-  .ds-bento { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .ds-bento > li:is([data-span="3"], [data-span="4"]) { grid-column: span 2 }
-}
-@container (max-width: 34rem) {
-  .ds-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--ds-space-3) }
-  .ds-bento > li[data-span] { grid-column: auto }
-  .ds-bento > li[data-rows] { grid-row: auto }
-  .ds-bento > li { --ds-tile-pad: var(--ds-space-5) }
-  .ds-bento > li[data-rows="2"] h3, .ds-bento > li[data-span="4"] h3 { font-size: var(--ds-size-heading); line-height: 1.25 }
-}
-
-/* ─── Cards ──────────────────────────────────────────────────────────── */
-/* A grid of tall picture cards, each with its caption below: the point in ink, the rest muted.
-   Markup: ul.ds-cards > li > a.ds-card (an img, or a .ds-appicon on its own) + p (strong + span)
-   + .ds-label?. Two columns; one on phones. Never scrolls sideways. */
-.ds-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-8) var(--ds-space-5); margin-top: var(--ds-space-7); padding: 0; list-style: none }
-.ds-card { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--ds-radius-tile); background: var(--ds-surface) }
-.ds-card > img:only-child:not(.ds-appicon) { display: block; width: 100%; height: 100%; object-fit: cover }
-.ds-card:has(> .ds-appicon) { display: grid; place-items: center }
-.ds-card > .ds-appicon { width: 32%; height: auto }
-.ds-cards li > p { max-width: 24em; margin-top: var(--ds-space-5); padding-inline: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-intro); line-height: 1.36; text-wrap: pretty }
-.ds-cards li > p strong { color: var(--ds-ink); font-weight: 600 }
-.ds-cards li > p a { color: inherit; text-decoration: none }
-.ds-cards li > p a:hover { text-decoration: underline }
-.ds-cards li > .ds-label { display: block; margin-top: var(--ds-space-3); padding-inline: var(--ds-space-2) }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ds-card > img { transition: transform 500ms cubic-bezier(.25, .1, .25, 1) }
-  .ds-card:hover > img { transform: scale(1.025) }
-}
-@container (max-width: 40rem) { .ds-cards { grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-7) } }
-
-/* A row of app icons and a kicker (the app names, at title size in muted) can open a section,
-   above its statement. */
-.ds-appicons { display: flex; flex-wrap: wrap; margin: 0 0 var(--ds-space-2) calc(-1 * var(--ds-space-2)); padding: 0; list-style: none }
-.ds-appicons img { display: block; width: 4.5rem; height: 4.5rem }
-.ds-section > .ds-kicker { margin-bottom: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-title); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
-
 /* ─── Index list and table ───────────────────────────────────────────── */
-/* The index (changelog, posts, experience): a grey label beside a title, rows on hairlines. */
-.ds-index { list-style: none; padding: 0; border-bottom: 1px solid var(--ds-rule) }
-.ds-opening > .ds-index, .ds-section + .ds-index { margin-top: var(--ds-space-7) }
-.ds-index > li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--ds-space-1) var(--ds-space-5); padding-block: var(--ds-space-4); border-top: 1px solid var(--ds-rule); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-4)) }
-.ds-index .ds-label { padding-top: .15em }
-.ds-index h3 { font-weight: 600 }
-.ds-index p { margin-top: var(--ds-space-1); color: var(--ds-muted) }
+/* The index (changelog, posts, experience): a monospace date above a line in two tones. */
+.ds-index { display: grid; gap: var(--ds-space-7); margin-top: var(--ds-space-6); padding: 0; list-style: none }
+.ds-index > li { display: grid; gap: var(--ds-space-1); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
+.ds-index h3 { font-size: var(--ds-size-prose); font-weight: 400; line-height: 1.36; letter-spacing: -.01em }
+.ds-index h3 a { color: var(--ds-ink); text-decoration: none }
+.ds-index p { color: var(--ds-muted); font-size: 1.125rem; line-height: 1.45 }
 .ds-index p + p { margin-top: var(--ds-space-2) }
-@container (max-width: 30rem) { .ds-index > li { grid-template-columns: minmax(0, 1fr) } }
+.ds-index :where(ul, ol) { margin-top: var(--ds-space-3); padding-left: 1.2em; color: var(--ds-muted); font-size: 1.0625rem }
 
-.ds-table { width: 100%; border-collapse: collapse; font-size: var(--ds-size-small); font-variant-numeric: tabular-nums }
-.ds-table th { font: 500 var(--ds-size-label)/1.4 var(--ds-sans); color: var(--ds-muted); text-align: left }
+.ds-table { width: 100%; border-collapse: collapse; font-size: var(--ds-size-reading); font-variant-numeric: tabular-nums }
+.ds-table th { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-mono); letter-spacing: .06em; text-align: left; text-transform: uppercase }
 .ds-table :where(th, td) { padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-rule); vertical-align: top }
-.ds-table tbody th { font: inherit; color: var(--ds-ink) }
+.ds-table tbody th { font: inherit; color: var(--ds-ink); text-transform: none; letter-spacing: 0 }
 .ds-table-scroll { overflow-x: auto }
 
 /* ─── Controls and code ──────────────────────────────────────────────── */
-/* The primary button is inverted ink; .ds-more is an 8% wash of ink with grey words and an arrow. */
-.ds-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2); min-height: var(--ds-target); padding: 0 var(--ds-space-4); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-on-action); background: var(--ds-action); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none; cursor: pointer }
+/* Buttons are pills: light for the main action, a soft wash for the rest. */
+.ds-button, .ds .ds-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  font: 400 var(--ds-size-control)/1 var(--ds-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-button { color: var(--ds-on-action); background: var(--ds-action) }
 .ds a.ds-button { color: var(--ds-on-action); text-decoration: none }
-.ds-button:hover { opacity: .86 }
+.ds-button:hover { opacity: .88 }
 .ds-button > .ds-icon { margin: 0 }
-.ds .ds-more { display: inline-flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-target); padding: 0 var(--ds-space-4); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-control)/1 var(--ds-sans); text-decoration: none; cursor: pointer }
-.ds .ds-more:hover { color: var(--ds-ink) }
+.ds .ds-more { color: var(--ds-ink); background: color-mix(in srgb, var(--ds-ink) 10%, transparent) }
+.ds .ds-more:hover { background: color-mix(in srgb, var(--ds-ink) 16%, transparent) }
 .ds-more > .ds-icon { order: 1; width: .9em; height: .9em; margin: 0 }
 
-/* Code blocks: a card with a copy button (design.js wires it). */
-.ds-code { position: relative; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+/* Code blocks: a rounded card with a copy button (design.js wires it). */
+.ds-code { position: relative; border-radius: var(--ds-radius-control); background: var(--ds-surface) }
 .ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
 .ds-code pre code { font: inherit }
 .ds-code:has(button) pre { padding-top: calc(var(--ds-space-2) * 2 + 1.75rem) }
-.ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-small)/1 var(--ds-sans); cursor: pointer }
+.ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-pill); color: var(--ds-muted); background: var(--ds-rule); font: 400 var(--ds-size-label)/1 var(--ds-mono); cursor: pointer }
 .ds-code button:hover { color: var(--ds-ink) }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ds-button, .ds-more, .ds-theme { transition: transform var(--ds-ease), color var(--ds-ease), background-color var(--ds-ease), opacity var(--ds-ease) }
-  .ds-button:active, .ds-more:active, .ds-theme:active { transform: scale(.97) }
+  .ds-button, .ds-more { transition: transform var(--ds-ease), color var(--ds-ease), background-color var(--ds-ease), opacity var(--ds-ease) }
+  .ds-button:active, .ds-more:active { transform: scale(.97) }
 }
 
 /* Icons (e.g. @hugocxl/icons, Stroke): before the words of a link, button or label. */

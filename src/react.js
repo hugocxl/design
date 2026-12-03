@@ -100,25 +100,6 @@ export function Grid({ columns = 3, items = [], className, ...rest }) {
       item.description ? h('p', null, item.description) : null)));
 }
 
-// A bento: tiles of mixed sizes. span widens a tile (2 to 4 columns), rows: 2 makes it tall,
-// tone: 'inverse' turns it to ink. A tile with href is one link; media fills its foot.
-export function Bento({ items = [], className, ...rest }) {
-  return h('ul', { className: cx('ds-bento', className), ...rest },
-    items.map((item, i) => h('li', {
-      key: item.key ?? i,
-      id: item.id,
-      'data-span': item.span > 1 ? String(item.span) : undefined,
-      'data-rows': item.rows > 1 ? String(item.rows) : undefined,
-      'data-tone': item.tone,
-    },
-      item.icon ? h('img', { className: 'ds-appicon', src: item.icon, alt: '' }) : null,
-      item.label ? h('span', { className: 'ds-label' }, item.label) : null,
-      h('h3', null, item.href ? h('a', { href: item.href }, item.title) : item.title),
-      item.description ? h('p', null, item.description) : null,
-      item.children,
-      item.media ?? null)));
-}
-
 export function Index({ items = [], className, ...rest }) {
   return h('ol', { className: cx('ds-index', className), ...rest },
     items.map((item, i) => h('li', { key: item.key ?? i, id: item.id },

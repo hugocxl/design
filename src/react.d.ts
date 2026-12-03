@@ -101,29 +101,6 @@ export interface GridProps extends ComponentPropsWithoutRef<'ul'> {
 }
 export declare function Grid(props: GridProps): ReactNode;
 
-export interface BentoItem {
-  key?: string | number;
-  id?: string;
-  title: ReactNode;
-  label?: ReactNode;
-  description?: ReactNode;
-  href?: string;
-  /** App icon URL, shown above the label. */
-  icon?: string;
-  /** Columns the tile spans, 1 to 4. */
-  span?: 1 | 2 | 3 | 4;
-  /** Rows the tile spans. */
-  rows?: 1 | 2;
-  tone?: 'inverse';
-  /** Extra content after the line, such as a .ds-actions row. */
-  children?: ReactNode;
-  /** An img, picture or video that fills the foot of the tile. */
-  media?: ReactNode;
-}
-export interface BentoProps extends ComponentPropsWithoutRef<'ul'> {
-  items: BentoItem[];
-}
-export declare function Bento(props: BentoProps): ReactNode;
 
 export interface IndexItem {
   key?: string | number;

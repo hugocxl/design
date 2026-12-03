@@ -5,7 +5,7 @@ description: Use @hugocxl/design for the look of every @hugocxl website, product
 
 # @hugocxl/design
 
-A tiny web design system: system UI font, pale canvas `#f8f8f8` / dark `#151515`, ink greys, one cranberry accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
+A tiny web design system, dark only: near-black `#111311`, warm white ink and its greys, the system UI font at one weight, monospace details, pill buttons, rounded panels with one soft orange glow, one orange accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
 
 ## Load it
 
@@ -36,9 +36,9 @@ A tiny web design system: system UI font, pale canvas `#f8f8f8` / dark `#151515`
       <p class="ds-actions"><a class="ds-button" href="…">Primary</a><a class="ds-more" href="…">Secondary<svg class="ds-icon">…</svg></a></p>
     </section>
     <figure class="ds-wide"><div class="ds-media"><img …></div><figcaption class="ds-caption"><span class="ds-label">Fig. 01 / What it shows</span></figcaption></figure>
-    <section class="ds-section" id="x"><h2>Plain heading</h2><p>Point in ink. <span class="ds-muted">Detail in muted.</span></p></section>
+    <section class="ds-section" id="x"><h2>Quiet heading</h2><p>Point in ink. <span class="ds-muted">Detail in muted.</span></p></section>
   </article></main>
-  <footer class="ds-footer"><ul><li>© 2026 Hugo Corta</li></ul><ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li></ul></footer>
+  <footer class="ds-footer"><a class="ds-wordmark" href="./">Name</a><hr><ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li><li>© 2026</li></ul></footer>
 </body>
 ```
 
@@ -46,7 +46,7 @@ Docs and changelog pages replace the hero with `<hgroup class="ds-title"><h1>Doc
 
 ## Classes
 
-`ds` · `ds-masthead` · `ds-wordmark` · `ds-theme` · `ds-column` · `ds-opening` · `ds-hero` · `ds-eyebrow` · `ds-accent` · `ds-actions` · `ds-button` · `ds-more` · `ds-title` · `ds-meta` · `ds-section` · `ds-muted` · `ds-label` · `ds-wide` · `ds-media` · `ds-caption` · `ds-grid[data-columns=2|3|4]` (`li > h3 + p`) · `ds-index` (`li > span.ds-label + div > h3 + p`) · `ds-table` · `ds-table-scroll` · `ds-code` (`pre > code` + `button`) · `ds-footer` · `ds-icon` · `ds-vector` · `ds-visually-hidden`.
+`ds` · `ds-masthead` · `ds-wordmark` · `ds-theme` · `ds-column` · `ds-opening` · `ds-hero` · `ds-eyebrow` · `ds-accent` · `ds-actions` · `ds-button` · `ds-more` · `ds-title` · `ds-meta` · `ds-section` · `ds-muted` · `ds-label` · `ds-wide` · `ds-media` · `ds-caption` · `ds-mono` · `ds-split` + `ds-panel[data-tone=glow]` (two tall cards) · `ds-icons` (app icons) · `ds-gallery` (rounded screenshots, `li[data-span=2]`) · `ds-rows` (`li > img? + div > p + .ds-mono`, `[data-kind=dates]`) · `ds-list` · `ds-shelf` (products on square cards) · `ds-grid[data-columns=2|3|4]` (`li > h3 + p`) · `ds-index` (`li > span.ds-label + h3 + p`) · `ds-table` · `ds-table-scroll` · `ds-code` (`pre > code` + `button`) · `ds-footer` · `ds-icon` · `ds-vector` · `ds-visually-hidden`.
 
 ## React
 
@@ -59,9 +59,9 @@ import { Page, Masthead, Hero, Title, Section, Button, Figure, Grid, Index, Foot
 
 ## Rules
 
-- Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients.
+- Dark only; the theme switch is hidden. Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients (the glow panel is the one gradient).
 - One accent phrase per screen; links are underlined text, never accent-colored.
-- One primary button per row; at most three nav items, each an icon before its words.
+- One light pill per row; at most three nav links (mono words, icons only on phones), then one pill page link.
 - Sentence case, plain words, no exclamation marks or emoji.
-- Real screenshots in `.ds-media`; illustrations from `@hugocxl/vectors`; icons from `@hugocxl/icons` (Stroke).
+- Real screenshots on blurred gradients in the app's colors, in `.ds-gallery` or `.ds-media`; illustrations from `@hugocxl/vectors`; icons from `@hugocxl/icons` (Stroke).
 - Migrating from `@hugocxl/design-system` 0.3: swap `system/ds.css` for `@hugocxl/design/css`, `system/theme.js` for `theme.js`, `system/ds.js` for `design.js`. Removed: fonts, sounds, `ds-sound`, `ds-menu`, `ds-pager`, `ds-form`/`ds-input`, `ds-note`, `ds-dot`/status colors, hue tokens and `data-layout="field"`.

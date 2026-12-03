@@ -46,8 +46,9 @@ test('the package resolves through its own exports', async () => {
     assert.ok(existsSync(require.resolve(`@hugocxl/design/${sub}`)), sub);
   }
   const { tokens, vars } = await import('@hugocxl/design/tokens');
-  assert.equal(tokens.color.light.canvas, '#f8f8f8');
-  assert.equal(tokens.color.light.ink, '#151515');
+  assert.equal(tokens.color.light.canvas, '#111311');
+  assert.equal(tokens.color.light.ink, '#f1f1ee');
+  assert.deepEqual(tokens.color.light, tokens.color.dark);
   assert.equal(tokens.color.light.accent, '#f56300');
   assert.match(tokens.font.sans, /^system-ui/);
   assert.match(tokens.font.mono, /^ui-monospace/);
@@ -78,7 +79,7 @@ test('design.css ships the documented class vocabulary', () => {
   const css = read('dist/design.css');
   const classes = ['ds', 'ds-masthead', 'ds-wordmark', 'ds-theme', 'ds-hero', 'ds-eyebrow', 'ds-accent', 'ds-actions',
     'ds-button', 'ds-more', 'ds-wide', 'ds-media', 'ds-caption', 'ds-label', 'ds-section', 'ds-muted', 'ds-column',
-    'ds-opening', 'ds-title', 'ds-meta', 'ds-index', 'ds-grid', 'ds-bento', 'ds-appicon', 'ds-product', 'ds-go', 'ds-cards', 'ds-card', 'ds-appicons', 'ds-kicker', 'ds-table', 'ds-table-scroll', 'ds-code', 'ds-footer',
+    'ds-opening', 'ds-title', 'ds-meta', 'ds-index', 'ds-grid', 'ds-split', 'ds-panel', 'ds-icons', 'ds-gallery', 'ds-rows', 'ds-list', 'ds-shelf', 'ds-mono', 'ds-table', 'ds-table-scroll', 'ds-code', 'ds-footer',
     'ds-icon', 'ds-vector', 'ds-visually-hidden'];
   for (const name of classes) assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), name);
 });
@@ -95,7 +96,7 @@ test('React components render the ds-* markup', async () => {
   const { renderToStaticMarkup } = await import('react-dom/server');
   const { createElement: h } = await import('react');
   const ui = await import('@hugocxl/design/react');
-  for (const name of ['Page', 'Masthead', 'Hero', 'Title', 'Section', 'Button', 'Figure', 'Grid', 'Bento', 'Index', 'Footer', 'ThemeToggle']) {
+  for (const name of ['Page', 'Masthead', 'Hero', 'Title', 'Section', 'Button', 'Figure', 'Grid', 'Index', 'Footer', 'ThemeToggle']) {
     assert.equal(typeof ui[name], 'function', name);
   }
   assert.equal(typeof ui.themeScript, 'string');
@@ -109,13 +110,12 @@ test('React components render the ds-* markup', async () => {
   h(ui.Figure, { src: 'a.png', alt: 'A', caption: 'Fig. 01 / A' }),
   h(ui.Section, { id: 's', title: 'Section' }, h('p', null, 'Body')),
   h(ui.Index, { items: [{ label: '3 Dec 2026', title: '0.1.0', description: 'First.' }] }),
-  h(ui.Grid, { columns: 2, items: [{ title: 'One' }, { title: 'Two' }] }),
-  h(ui.Bento, { items: [{ title: 'Big', span: 2, rows: 2, href: '/big' }, { title: 'Small' }] })));
+  h(ui.Grid, { columns: 2, items: [{ title: 'One' }, { title: 'Two' }] })));
 
   for (const needle of ['class="ds"', 'data-layout="plain"', 'class="ds-masthead"', 'class="ds-wordmark"', 'aria-label="Main"',
     'class="ds-theme"', 'class="ds-column ds-opening"', 'class="ds-hero"', 'class="ds-eyebrow"', 'class="ds-actions"',
     'class="ds-button"', 'class="ds-more"', 'class="ds-wide"', 'class="ds-media"', 'class="ds-caption"', 'class="ds-label"',
-    'class="ds-section"', 'class="ds-index"', 'class="ds-grid" data-columns="2"', 'class="ds-bento"', 'data-span="2"', 'class="ds-footer"', 'Hugo Corta']) {
+    'class="ds-section"', 'class="ds-index"', 'class="ds-grid" data-columns="2"', 'class="ds-footer"', 'Hugo Corta']) {
     assert.ok(html.includes(needle), `missing ${needle}`);
   }
 });

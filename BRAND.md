@@ -77,6 +77,6 @@ The wordmark is the name set in type (`.ds-wordmark`); there is no logo symbol. 
 ## Checklist
 
 - [ ] It says one thing, in plain words, with a number where a claim is made.
-- [ ] It uses `@hugocxl/design` unchanged: system font, ink and grey, one accent phrase.
+- [ ] It uses `@hugocxl/design` unchanged: dark, system font at one weight, two tones, monospace details, one accent phrase.
 - [ ] No hype words, exclamation marks, emoji, stock or generated imagery.
 - [ ] The source, license and limits are a click away.

@@ -3,36 +3,43 @@
 // Each key becomes a --ds-* custom property; see `cssName` below for the mapping.
 
 export const color = {
-  // A pale page, ink #151515 and its greys (64% muted, 36% faint, 8% rules), one orange accent.
+  // Dark only: near-black, warm white ink and its greys, one orange accent, and the four colors of
+  // the soft glow. Light carries the same values so every theme resolves to the dark look.
   light: {
-    canvas: '#f8f8f8',
-    ink: '#151515',
-    muted: '#151515a3',
-    faint: '#1515155c',
-    rule: '#15151514',
-    surface: '#ffffffcc',
-    edge: '#ffffff',
+    canvas: '#111311',
+    ink: '#f1f1ee',
+    muted: '#8c8e89',
+    faint: '#5e605c',
+    rule: '#262826',
+    surface: '#1a1c1a',
+    edge: '#222422',
     accent: '#f56300',
-    'accent-text': '#f56300',
-    action: '#151515',
-    'on-action': '#ffffff',
-    material: '#f8f8f8cc',
-    band: '#ffffff',
+    'accent-text': '#ff7a2e',
+    action: '#efefec',
+    'on-action': '#111311',
+    material: '#111311cc',
+    'glow-a': '#ff9a52',
+    'glow-b': '#7a2a6e',
+    'glow-c': '#a8321f',
+    'glow-base': '#c4461f',
   },
   dark: {
-    canvas: '#151515',
-    ink: '#ffffff',
-    muted: '#ffffffc9',
-    faint: '#ffffff80',
-    rule: '#ffffff14',
-    surface: '#ffffff0a',
-    edge: '#ffffff0a',
+    canvas: '#111311',
+    ink: '#f1f1ee',
+    muted: '#8c8e89',
+    faint: '#5e605c',
+    rule: '#262826',
+    surface: '#1a1c1a',
+    edge: '#222422',
     accent: '#f56300',
-    'accent-text': '#f56300',
-    action: '#ffffff',
-    'on-action': '#151515',
-    material: '#151515cc',
-    band: '#000000',
+    'accent-text': '#ff7a2e',
+    action: '#efefec',
+    'on-action': '#111311',
+    material: '#111311cc',
+    'glow-a': '#ff9a52',
+    'glow-b': '#7a2a6e',
+    'glow-c': '#a8321f',
+    'glow-base': '#c4461f',
   },
 };
 
@@ -44,19 +51,16 @@ export const font = {
 
 export const size = {
   reading: '1rem',
-  display: 'clamp(2.25rem, calc(1.5rem + 3vw), 3.5rem)',
-  title: '2rem',
+  display: 'clamp(2.25rem, calc(1.5rem + 2.4vw), 3.25rem)',
+  title: '2.25rem',
+  panel: 'clamp(1.625rem, calc(1.2rem + 1.3vw), 2.125rem)',
   heading: '1.25rem',
-  lead: '1.125rem',
-  small: '.875rem',
-  control: '.9375rem',
-  label: '.875rem',
+  prose: '1.25rem',
+  lead: '1.25rem',
+  small: '.9375rem',
+  control: '1rem',
+  label: '.8125rem',
   code: '.875rem',
-  // Showcase pages (data-layout="showcase") only.
-  hero: 'clamp(2.75rem, calc(1.25rem + 5.5vw), 5rem)',
-  statement: 'clamp(2.25rem, calc(1.25rem + 3.25vw), 3.5rem)',
-  intro: 'clamp(1.125rem, calc(1rem + .4vw), 1.3125rem)',
-  tile: '1.5rem',
 };
 
 export const space = {
@@ -73,17 +77,16 @@ export const space = {
 };
 
 export const radius = {
-  control: '8px',
-  media: '12px',
-  tile: '28px',
+  control: '1rem',
+  media: '1.5rem',
   pill: '999px',
 };
 
 export const layout = {
   target: '40px',
-  bar: '3.25rem',
-  measure: '40rem',
-  wide: '51.25rem',
+  bar: '4rem',
+  measure: '37rem',
+  wide: '62rem',
 };
 
 export const motion = {
