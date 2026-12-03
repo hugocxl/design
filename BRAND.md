@@ -2,7 +2,7 @@
 name: hugocxl
 description: The personal brand of Hugo Corta (@hugocxl). Engineering first, modern, minimal and precise.
 handle: "@hugocxl"
-site: https://hugocxl.me
+site: https://hugocxl.com
 look: "@hugocxl/design"
 ---
 # Brand
