@@ -18,3 +18,4 @@ document.addEventListener('click', async event => {
   }
   setTimeout(() => { button.textContent = 'Copy'; }, 1600);
 });
+

@@ -1,7 +1,7 @@
 {
   "name": "@hugocxl/design",
-  "version": "0.1.2",
-  "description": "The design system for @hugocxl product pages and personal sites: system font, pale canvas, ink greys, one cranberry accent, light and dark.",
+  "version": "0.2.0",
+  "description": "The design system for @hugocxl product pages and personal sites: system font, pale canvas, ink greys, one orange accent, light and dark.",
   "type": "module",
   "license": "MIT",
   "author": "Hugo Corta",

@@ -3,7 +3,7 @@
 // Each key becomes a --ds-* custom property; see `cssName` below for the mapping.
 
 export const color = {
-  // A pale page, ink #151515 and its greys (64% muted, 36% faint, 8% rules), one cranberry accent.
+  // A pale page, ink #151515 and its greys (64% muted, 36% faint, 8% rules), one orange accent.
   light: {
     canvas: '#f8f8f8',
     ink: '#151515',
@@ -12,11 +12,12 @@ export const color = {
     rule: '#15151514',
     surface: '#ffffffcc',
     edge: '#ffffff',
-    accent: '#f31a7c',
-    'accent-text': '#d5176d',
+    accent: '#f56300',
+    'accent-text': '#f56300',
     action: '#151515',
     'on-action': '#ffffff',
     material: '#f8f8f8cc',
+    band: '#ffffff',
   },
   dark: {
     canvas: '#151515',
@@ -26,11 +27,12 @@ export const color = {
     rule: '#ffffff14',
     surface: '#ffffff0a',
     edge: '#ffffff0a',
-    accent: '#f31a7c',
-    'accent-text': '#f6539d',
+    accent: '#f56300',
+    'accent-text': '#f56300',
     action: '#ffffff',
     'on-action': '#151515',
     material: '#151515cc',
+    band: '#000000',
   },
 };
 
@@ -50,6 +52,11 @@ export const size = {
   control: '.9375rem',
   label: '.875rem',
   code: '.875rem',
+  // Showcase pages (data-layout="showcase") only.
+  hero: 'clamp(2.75rem, calc(1.25rem + 5.5vw), 5rem)',
+  statement: 'clamp(2.25rem, calc(1.25rem + 3.25vw), 3.5rem)',
+  intro: 'clamp(1.125rem, calc(1rem + .4vw), 1.3125rem)',
+  tile: '1.5rem',
 };
 
 export const space = {
@@ -68,6 +75,7 @@ export const space = {
 export const radius = {
   control: '8px',
   media: '12px',
+  tile: '28px',
   pill: '999px',
 };
 

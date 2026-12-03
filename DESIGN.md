@@ -35,12 +35,12 @@ Sentence case everywhere. `strong` is 600. Headlines balance; paragraphs wrap pr
 | `--ds-faint` | ink 36% | white 50% | Placeholders only |
 | `--ds-rule` | ink 8% | white 8% | Hairlines, the `.ds-more` wash |
 | `--ds-surface` / `--ds-edge` | white 80% / white | white 4% / white 4% | Cards: media, tiles, code |
-| `--ds-accent` | #f31a7c | #f31a7c | Focus ring, canvas glow |
-| `--ds-accent-text` | #d5176d | #f6539d | Accent words (`.ds-accent`) |
+| `--ds-accent` | #f56300 | #f56300 | Focus ring, canvas glow |
+| `--ds-accent-text` | #f56300 | #f56300 | Accent words (`.ds-accent`) |
 | `--ds-action` / `--ds-on-action` | ink / white | white / ink | The primary button |
 | `--ds-material` | canvas 80% | canvas 80% | The translucent masthead |
 
-- **One accent.** Cranberry marks one phrase in the hero (`.ds-accent`) and focus. It never means "clickable": links are underlined text in the surrounding color.
+- **One accent.** Orange, the same in both themes, marks one phrase in the hero (`.ds-accent`) and focus. It never means "clickable": links are underlined text in the surrounding color.
 - **Muted continues a thought.** Lead with the point in ink, follow in `<span class="ds-muted">` in the same paragraph.
 - **Dark theme** follows `prefers-color-scheme` and is overridden by `<html data-theme="light|dark">` (set by `theme.js` or `setTheme`).
 
@@ -48,13 +48,14 @@ Sentence case everywhere. `strong` is 600. Headlines balance; paragraphs wrap pr
 
 Spacing steps `--ds-space-1…10`: 4, 8, 12, 16, 20, 32, 40, 56, 80, 128px. Sections sit `space-8` apart; figures `space-7`; paragraphs `space-4`; the footer `space-9` below the content.
 
-Radii: `--ds-radius-control` 8px (buttons), `--ds-radius-media` 12px (cards, figures, code), `--ds-radius-pill`. Targets are at least `--ds-target` (40px). The bar is `--ds-bar` (52px).
+Radii: `--ds-radius-control` 8px (buttons), `--ds-radius-media` 12px (cards, figures, code), `--ds-radius-tile` 28px (bento tiles), `--ds-radius-pill`. Targets are at least `--ds-target` (40px). The bar is `--ds-bar` (52px).
 
 ## Classes
 
 | Class | Element | Purpose |
 | --- | --- | --- |
 | `ds` + `data-layout="plain"` | `body` | Canvas, type, gutter |
+| `ds` + `data-layout="showcase"` | `body` | A landing page: one width for every block (the wide measure), a centered hero at `--ds-size-hero`, `h2` statements at `--ds-size-statement` with an intro at `--ds-size-intro`, `space-10` between sections, pill buttons and roomier tiles |
 | `ds-masthead` | `header` | Sticky translucent bar |
 | `ds-wordmark` | `a` | Product name, home link, bold |
 | `ds-theme` + `data-ds-theme` | `button` | Theme switch (icon only, with `aria-label`) |
@@ -74,6 +75,13 @@ Radii: `--ds-radius-control` 8px (buttons), `--ds-radius-media` 12px (cards, fig
 | `ds-media` | `div` | 3:2 card holding an `img`, `video` or `.ds-vector` |
 | `ds-caption` | `figcaption` | Holds a `.ds-label`, e.g. "Fig. 01 / …" |
 | `ds-grid` + `data-columns="2|3|4"` | `ul` | Tiles: `li > h3 + p` (one column under 34rem) |
+| `ds-bento` | `ul` | Wide grid of mixed-size tiles: `li > .ds-label? + h3 + p + img?`; `data-span="2|3|4"`, `data-rows="2"`, one `data-tone="inverse"` at most; `h3 > a` makes the tile a link (2 columns under 48rem, 1 under 34rem) |
+| `ds-appicon` | `img` | An app icon (with its own shape and margin, as exported) at the top of a bento tile |
+| `ds-cards` | `ul` | A two-column grid of tall picture cards (`li > a.ds-card + p`), captions below; one column on phones, never sideways |
+| `ds-appicons` | `ul` | A row of app icons opening a section |
+| `ds-kicker` | `p` | The names a section covers, at title size in muted, above its statement |
+| `ds-go` | `span` | One icon in a round button at the top corner of a linked bento tile |
+| `ds-product` | `img` | A product photo cut out on transparency, first in a bento tile; the words sit at the foot |
 | `ds-index` | `ol` | Rows: `li > .ds-label + div > h3 + p` (changelog, posts, experience) |
 | `ds-table`, `ds-table-scroll` | `table`, `div` | Data tables, scroll wrapper |
 | `ds-code` | `div` | `pre > code` + copy `button` |
@@ -90,7 +98,11 @@ Radii: `--ds-radius-control` 8px (buttons), `--ds-radius-media` 12px (cards, fig
 
 **Changelog.** `.ds-title`, one intro section, then `ol.ds-index`: each `li id="v<version>"` has a date label and `h3` version, groups as `<p><strong>Added.</strong> …</p>`.
 
-**Personal site.** Same shell. Hero without eyebrow or with the handle, `.ds-grid` for projects, `.ds-index` for experience or posts.
+**Personal site.** Same shell. Hero without eyebrow or with the handle, then short sections that each open on a `.ds-bento` of projects or apps (detail lives on each product page), `.ds-grid` for smaller sets, `.ds-index` for experience or posts.
+
+**Bento.** One idea per tile: a label, a heading and one line, then a real screenshot that fills the tile foot. Big tiles (`data-rows="2"`) take the title size; nothing in a tile goes larger. Fill each row so no gaps remain, keep to one inverse tile per page, and let the page text, not the tiles, carry detail.
+
+**Showcase.** `data-layout="showcase"` for a landing page, such as a personal site with apps for sale. Everything is left-aligned on the shared width. Each section opens on a `.ds-eyebrow` naming it, then an `h2` statement that says something about it (ending in a period), then prose at intro size. Statements may run two-tone: the point, then a short `<span class="ds-muted">` follow-on. Put every second or third section on a band (`data-band`): full-bleed `--ds-band` with canvas-colored tiles. To introduce a family of apps, open the section with `.ds-appicons` and a `.ds-kicker` of their names, then the statement and intro, then `.ds-cards` of their screenshots. Use the bento for products only (apps, gear); tell people and projects in prose or `.ds-index`. Detail stays on the product pages.
 
 ## Do not
 

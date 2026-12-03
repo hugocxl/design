@@ -29,6 +29,51 @@ body:has(> .ds) { margin: 0 }
   margin-inline: calc((100% - min(100cqw, var(--ds-wide))) / 2);
 }
 
+/* data-layout="showcase": a landing page in the manner of a product launch. One width for every
+   block (the wide measure; figures and bentos align to it instead of breaking out), a centered
+   hero at hero size, sections that open on a statement headline and a larger intro, more air
+   between sections, pill buttons and roomier tiles. */
+.ds[data-layout="showcase"] .ds-column { max-width: var(--ds-wide) }
+.ds[data-layout="showcase"] :is(.ds-wide, .ds-bento) { width: auto; margin-inline: 0 }
+.ds[data-layout="showcase"] .ds-opening { padding-top: clamp(var(--ds-space-8), 9vw, var(--ds-space-10)) }
+.ds[data-layout="showcase"] .ds-hero h1 { max-width: 14em; font-size: var(--ds-size-hero); line-height: 1.04; letter-spacing: -.035em }
+.ds[data-layout="showcase"] .ds-hero h1 + p { max-width: 34em; margin-top: var(--ds-space-5); font-size: var(--ds-size-intro); line-height: 1.42 }
+.ds[data-layout="showcase"] .ds-hero .ds-actions { margin-top: var(--ds-space-7) }
+.ds[data-layout="showcase"] .ds-hero + * { margin-top: var(--ds-space-10) }
+.ds[data-layout="showcase"] :is(.ds-button, .ds .ds-more) { border-radius: var(--ds-radius-pill); padding-inline: var(--ds-space-5) }
+.ds[data-layout="showcase"] .ds-section { margin-top: var(--ds-space-10) }
+.ds[data-layout="showcase"] .ds-section > h2 { max-width: 18em; margin-bottom: var(--ds-space-4); font-size: var(--ds-size-statement); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance }
+.ds[data-layout="showcase"] .ds-section > .ds-eyebrow { margin-bottom: var(--ds-space-3); color: var(--ds-muted); font-size: var(--ds-size-reading); font-weight: 600 }
+.ds[data-layout="showcase"] .ds-section > p:not(.ds-eyebrow, .ds-actions, .ds-kicker) { max-width: 36em; font-size: var(--ds-size-intro); line-height: 1.42 }
+.ds[data-layout="showcase"] .ds-section > h2 + p { margin-top: var(--ds-space-5) }
+.ds[data-layout="showcase"] .ds-section > p:not(.ds-kicker) + p:not(.ds-actions) { margin-top: var(--ds-space-5) }
+.ds[data-layout="showcase"] .ds-section > :is(h2, p) + :is(.ds-bento, .ds-index, .ds-grid, ul, ol) { margin-top: var(--ds-space-7) }
+.ds[data-layout="showcase"] .ds-bento { gap: var(--ds-space-5) }
+.ds[data-layout="showcase"] .ds-bento > li { --ds-tile-pad: var(--ds-space-7) }
+.ds[data-layout="showcase"] .ds-bento h3 { font-size: var(--ds-size-tile); letter-spacing: -.02em }
+.ds[data-layout="showcase"] .ds-bento > li:is([data-rows="2"], [data-span="4"]) h3 { font-size: var(--ds-size-title); line-height: 1.08; letter-spacing: -.025em }
+.ds[data-layout="showcase"] .ds-bento h3 { overflow-wrap: normal; hyphens: manual }
+.ds[data-layout="showcase"] .ds-bento p { font-size: var(--ds-size-intro); line-height: 1.4 }
+.ds[data-layout="showcase"] .ds-bento .ds-label { font-size: var(--ds-size-reading); font-weight: 500 }
+/* Two-tone statements: the point in ink, then a muted follow-on in the same headline. */
+.ds[data-layout="showcase"] .ds-section > h2 > .ds-muted { display: inline }
+/* Bands (data-band on a section): full-bleed in --ds-band (white in light, black in dark), with the
+   tiles inside turned to the canvas, so the page alternates the way product pages do. */
+.ds[data-layout="showcase"] .ds-section[data-band] {
+  --ds-surface: var(--ds-canvas);
+  --ds-edge: var(--ds-canvas);
+  padding-block: var(--ds-space-10);
+  border-image: conic-gradient(var(--ds-band) 0 0) fill 0 / / 0 100vw;
+}
+.ds[data-layout="showcase"] .ds-section[data-band] + .ds-section { margin-top: var(--ds-space-10) }
+.ds[data-layout="showcase"] .ds-section[data-band] .ds-go { background: var(--ds-band) }
+.ds[data-layout="showcase"] main:has(> article > .ds-section[data-band]:last-child) + .ds-footer { margin-top: 0 }
+@container (max-width: 34rem) {
+  .ds[data-layout="showcase"] .ds-section[data-band] { padding-block: var(--ds-space-9) }
+  .ds[data-layout="showcase"] .ds-bento > li { --ds-tile-pad: var(--ds-space-6) }
+  .ds[data-layout="showcase"] .ds-bento > li:is([data-rows="2"], [data-span="4"]) h3 { font-size: var(--ds-size-title) }
+}
+
 /* ─── Text ───────────────────────────────────────────────────────────── */
 .ds :where(h1, h2, h3) { font: inherit; letter-spacing: inherit }
 .ds :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) + :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) { margin-top: var(--ds-space-4) }
@@ -140,6 +185,130 @@ body:has(> .ds) { margin: 0 }
 .ds-vector { display: block; color: var(--ds-ink) }
 .ds-media > .ds-vector { width: auto; height: 82%; max-width: 92%; aspect-ratio: 4 / 3 }
 .ds-grid .ds-vector { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-block: var(--ds-space-3) var(--ds-space-4) }
+
+/* ─── Bento ──────────────────────────────────────────────────────────── */
+/* A wide grid of tiles of mixed sizes, to show a set of products at a glance. Each tile is an
+   li: an optional .ds-label, an h3 and one line of p, then an optional picture that fills the
+   foot of the tile. data-span="2|3|4" widens a tile, data-rows="2" makes it tall, and
+   data-tone="inverse" turns one tile to ink. An h3 > a makes the whole tile the link. */
+.ds-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(12rem, auto);
+  grid-auto-flow: row dense;
+  gap: var(--ds-space-4);
+  width: min(100cqw, var(--ds-wide));
+  margin-inline: calc((100% - min(100cqw, var(--ds-wide))) / 2);
+  padding: 0;
+  list-style: none;
+}
+.ds-section > h2 + .ds-bento, .ds-section > p + .ds-bento { margin-top: var(--ds-space-6) }
+.ds-bento > li {
+  --ds-tile-pad: var(--ds-space-6);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--ds-tile-pad);
+  border: 1px solid var(--ds-edge);
+  border-radius: var(--ds-radius-tile);
+  background: var(--ds-surface);
+}
+.ds-bento > li[data-span="2"] { grid-column: span 2 }
+.ds-bento > li[data-span="3"] { grid-column: span 3 }
+.ds-bento > li[data-span="4"] { grid-column: span 4 }
+.ds-bento > li[data-rows="2"] { grid-row: span 2 }
+.ds-bento > li[data-tone="inverse"] { --ds-muted: color-mix(in srgb, var(--ds-on-action) 70%, transparent); --ds-rule: color-mix(in srgb, var(--ds-on-action) 14%, transparent); color: var(--ds-on-action); border-color: var(--ds-action); background: var(--ds-action) }
+.ds-bento h3 { margin-top: var(--ds-space-1); font-size: var(--ds-size-heading); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: anywhere }
+/* A tall tile without a picture keeps its label on top and sets its words at the foot. */
+.ds-bento > li[data-rows="2"]:not(:has(> :is(img, picture, video):last-child, > .ds-vector, > .ds-product)) > .ds-label { margin-top: auto; padding-top: var(--ds-space-6) }
+.ds-bento > li[data-rows="2"] h3, .ds-bento > li[data-span="4"] h3 { font-size: var(--ds-size-title); line-height: 1.1; letter-spacing: -.02em }
+.ds-bento h3:first-child { margin-top: 0 }
+.ds-bento h3 a { color: inherit; text-decoration: none }
+/* The heading's link covers the tile, so the whole tile is one target. */
+.ds-bento h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit }
+.ds-bento p { max-width: 30em; margin-top: var(--ds-space-2); color: var(--ds-muted); text-wrap: pretty }
+.ds-bento p + p { margin-top: var(--ds-space-2) }
+.ds-bento .ds-actions { position: relative; z-index: 2; margin-top: auto; padding-top: var(--ds-space-5) }
+.ds-bento .ds-label + :not(h3) { margin-top: var(--ds-space-2) }
+/* A product photo cut out on transparency (.ds-product): centered above the words, which sit at
+   the foot of the tile. */
+.ds-bento .ds-product { display: block; width: 100%; height: auto; max-height: 16rem; margin: 0 auto var(--ds-space-5); aspect-ratio: 4 / 3; object-fit: contain }
+.ds-bento > li[data-rows="2"] .ds-product { flex: 1 1 0; min-height: 14rem; max-height: none; aspect-ratio: auto; margin-bottom: var(--ds-space-6) }
+.ds-bento > li:has(> .ds-product:first-child) > h3 { margin-top: auto }
+/* The go button (.ds-go, holding one icon) sits in the top corner of a linked tile. */
+.ds-bento .ds-go { position: absolute; top: var(--ds-tile-pad); right: var(--ds-tile-pad); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--ds-radius-pill); color: var(--ds-ink); background: var(--ds-rule); font-size: 1rem }
+.ds-bento .ds-go > .ds-icon { margin: 0 }
+.ds-bento > li:has(.ds-go) > :is(.ds-label, h3, p) { padding-right: var(--ds-space-8) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ds-bento > li:has(h3 a) { transition: transform var(--ds-ease), border-color var(--ds-ease) }
+  .ds-bento > li:has(h3 a):hover { transform: translateY(-2px) }
+  .ds-bento .ds-go { transition: color var(--ds-ease), background-color var(--ds-ease) }
+  .ds-bento > li:has(h3 a):hover .ds-go { color: var(--ds-on-action); background: var(--ds-action) }
+}
+/* An app icon above the label. */
+.ds-bento .ds-appicon { width: 4.5rem; height: 4.5rem; margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-3) calc(-1 * var(--ds-space-2)) }
+/* Text after a bento sits a step below it. */
+.ds-section > .ds-bento + p { margin-top: var(--ds-space-7) }
+/* The picture fills the foot of the tile: inset on the left, off the right and bottom edges. */
+.ds-bento > li > :is(img, picture, video):last-child {
+  display: block;
+  width: calc(100% + var(--ds-tile-pad) - var(--ds-space-6));
+  max-width: none;
+  height: auto;
+  margin: auto calc(-1 * var(--ds-tile-pad)) calc(-1 * var(--ds-tile-pad)) var(--ds-space-6);
+  border-top-left-radius: var(--ds-radius-media);
+}
+.ds-bento > li:has(> :is(img, picture, video):last-child) > p:last-of-type { margin-bottom: var(--ds-space-6) }
+.ds-bento > li > .ds-vector:last-child { width: 100%; height: auto; max-height: 12rem; margin-top: auto; padding-top: var(--ds-space-5) }
+@media (hover: hover) {
+  .ds-bento > li:has(h3 a) { transition: border-color var(--ds-ease) }
+  .ds-bento > li:has(h3 a):hover { border-color: var(--ds-rule) }
+  .ds-bento > li[data-tone="inverse"]:has(h3 a):hover { border-color: var(--ds-action) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-bento > li:has(h3 a) { transition: border-color var(--ds-ease), transform var(--ds-ease) }
+  .ds-bento > li:has(h3 a:active) { transform: scale(.99) }
+}
+/* Two columns on tablets; one on phones, where every tile runs full width. */
+@container (max-width: 48rem) {
+  .ds-bento { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .ds-bento > li:is([data-span="3"], [data-span="4"]) { grid-column: span 2 }
+}
+@container (max-width: 34rem) {
+  .ds-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--ds-space-3) }
+  .ds-bento > li[data-span] { grid-column: auto }
+  .ds-bento > li[data-rows] { grid-row: auto }
+  .ds-bento > li { --ds-tile-pad: var(--ds-space-5) }
+  .ds-bento > li[data-rows="2"] h3, .ds-bento > li[data-span="4"] h3 { font-size: var(--ds-size-heading); line-height: 1.25 }
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────────── */
+/* A grid of tall picture cards, each with its caption below: the point in ink, the rest muted.
+   Markup: ul.ds-cards > li > a.ds-card (an img, or a .ds-appicon on its own) + p (strong + span)
+   + .ds-label?. Two columns; one on phones. Never scrolls sideways. */
+.ds-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-8) var(--ds-space-5); margin-top: var(--ds-space-7); padding: 0; list-style: none }
+.ds-card { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; border-radius: var(--ds-radius-tile); background: var(--ds-surface) }
+.ds-card > img:only-child:not(.ds-appicon) { display: block; width: 100%; height: 100%; object-fit: cover }
+.ds-card:has(> .ds-appicon) { display: grid; place-items: center }
+.ds-card > .ds-appicon { width: 32%; height: auto }
+.ds-cards li > p { max-width: 24em; margin-top: var(--ds-space-5); padding-inline: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-intro); line-height: 1.36; text-wrap: pretty }
+.ds-cards li > p strong { color: var(--ds-ink); font-weight: 600 }
+.ds-cards li > p a { color: inherit; text-decoration: none }
+.ds-cards li > p a:hover { text-decoration: underline }
+.ds-cards li > .ds-label { display: block; margin-top: var(--ds-space-3); padding-inline: var(--ds-space-2) }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ds-card > img { transition: transform 500ms cubic-bezier(.25, .1, .25, 1) }
+  .ds-card:hover > img { transform: scale(1.025) }
+}
+@container (max-width: 40rem) { .ds-cards { grid-template-columns: minmax(0, 1fr); row-gap: var(--ds-space-7) } }
+
+/* A row of app icons and a kicker (the app names, at title size in muted) can open a section,
+   above its statement. */
+.ds-appicons { display: flex; flex-wrap: wrap; margin: 0 0 var(--ds-space-2) calc(-1 * var(--ds-space-2)); padding: 0; list-style: none }
+.ds-appicons img { display: block; width: 4.5rem; height: 4.5rem }
+.ds-section > .ds-kicker { margin-bottom: var(--ds-space-2); color: var(--ds-muted); font-size: var(--ds-size-title); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
 
 /* ─── Index list and table ───────────────────────────────────────────── */
 /* The index (changelog, posts, experience): a grey label beside a title, rows on hairlines. */
