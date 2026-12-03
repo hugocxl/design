@@ -39,7 +39,7 @@ body:has(> .ds) { margin: 0 }
 /* Links read as the text around them, underlined. The accent never means "clickable". */
 .ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: .2em }
 .ds a:hover { text-decoration-color: currentColor }
-.ds :where(code, kbd, samp) { font: 400 .875em/inherit var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero }
+.ds :where(code, kbd, samp) { font-family: var(--ds-mono); font-size: .875em; font-weight: 400; font-variant-numeric: tabular-nums slashed-zero }
 .ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
 .ds-muted { color: var(--ds-muted) }
 .ds-accent { color: var(--ds-accent-text) }
@@ -172,6 +172,7 @@ body:has(> .ds) { margin: 0 }
 .ds-code { position: relative; border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
 .ds-code pre code { font: inherit }
+.ds-code:has(button) pre { padding-right: 5rem }
 .ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-control); color: var(--ds-muted); background: var(--ds-rule); font: 500 var(--ds-size-small)/1 var(--ds-sans); cursor: pointer }
 .ds-code button:hover { color: var(--ds-ink) }
 

@@ -1,6 +1,6 @@
 {
   "name": "@hugocxl/design",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The design system for @hugocxl product pages and personal sites: system font, pale canvas, ink greys, one cranberry accent, light and dark.",
   "type": "module",
   "license": "MIT",
