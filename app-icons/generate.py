@@ -429,9 +429,9 @@ def install(app):
         root = REPOS / "macbox"
         write(root / "design/icon/AppIcon.svg", svg(app, "light"))
         icns(app, root / "design/icon/AppIcon.icns")
-    elif app == "accountkit":
+    elif app == "subscriptionkit":
         # The subscription gate lists the subscription's apps with their icons (<id>.png, 256px).
-        res = REPOS / "accountkit/Sources/HugoAccount/Resources"
+        res = REPOS / "subscriptionkit/Sources/HugoSubscription/Resources"
         for a in ("filmatte", "screencap", "superroutine", "macbox"):
             mac_png(a, 256, res / f"{a}.png")
     else:
