@@ -1,0 +1,78 @@
+{
+  "name": "@hugocxl/design",
+  "version": "0.1.0",
+  "description": "The design system for @hugocxl product pages and personal sites: system font, pale canvas, ink greys, one cranberry accent, light and dark.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hugo Corta",
+  "homepage": "https://github.com/hugocxl/design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hugocxl/design.git"
+  },
+  "bugs": "https://github.com/hugocxl/design/issues",
+  "keywords": [
+    "design-system",
+    "css",
+    "tailwind",
+    "react",
+    "hugocxl"
+  ],
+  "files": [
+    "dist",
+    "skills",
+    "DESIGN.md",
+    "BRAND.md"
+  ],
+  "style": "./dist/design.css",
+  "sideEffects": [
+    "*.css",
+    "./dist/theme.js",
+    "./dist/design.js"
+  ],
+  "exports": {
+    ".": "./dist/design.css",
+    "./css": "./dist/design.css",
+    "./design.css": "./dist/design.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./theme.js": "./dist/theme.js",
+    "./design.js": "./dist/design.js",
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./DESIGN.md": "./DESIGN.md",
+    "./BRAND.md": "./BRAND.md",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/",
+    "prepack": "node scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "lightningcss": "1.33.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

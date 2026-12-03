@@ -1,0 +1,127 @@
+// Run with `npm test` (builds first). Checks every export resolves, the CSS is well formed and
+// self-consistent, and the React components render the documented classes.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { transform } from 'lightningcss';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+const read = file => readFileSync(join(root, file), 'utf8');
+
+// Parse with Lightning CSS: syntax errors throw, invalid declarations come back as warnings.
+function assertWellFormed(css, name) {
+  const { warnings } = transform({ filename: name, code: Buffer.from(css), errorRecovery: true, targets: { safari: 17 << 16, chrome: 120 << 16 } });
+  const real = warnings.filter(w => !/Unknown at rule: @(theme|custom-variant)/.test(w.message));
+  assert.deepEqual(real.map(w => `${w.message} (line ${w.loc?.line})`), [], `${name} has CSS problems`);
+  // CSS auto-closes blocks at the end of a file, so check the balance by hand.
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/"[^"]*"|'[^']*'/g, '');
+  assert.equal(bare.split('{').length, bare.split('}').length, `${name}: unbalanced braces`);
+  assert.equal(bare.split('(').length, bare.split(')').length, `${name}: unbalanced parentheses`);
+}
+
+test('package.json is publishable', () => {
+  assert.equal(pkg.name, '@hugocxl/design');
+  assert.equal(pkg.publishConfig.access, 'public');
+  assert.deepEqual(pkg.files, ['dist', 'skills', 'DESIGN.md', 'BRAND.md']);
+  assert.equal(pkg.peerDependenciesMeta.react.optional, true);
+});
+
+test('every export points at a file', () => {
+  for (const [key, target] of Object.entries(pkg.exports)) {
+    const files = typeof target === 'string' ? [target] : Object.values(target);
+    for (const file of files) assert.ok(existsSync(join(root, file)), `${key} -> ${file} is missing`);
+  }
+  for (const key of ['./css', './tokens.css', './tokens', './tailwind.css', './theme.js', './react']) {
+    assert.ok(pkg.exports[key], `missing export ${key}`);
+  }
+});
+
+test('the package resolves through its own exports', async () => {
+  const require = createRequire(join(root, 'package.json'));
+  for (const sub of ['css', 'tokens.css', 'tailwind.css', 'theme.js', 'design.js', 'tokens.json']) {
+    assert.ok(existsSync(require.resolve(`@hugocxl/design/${sub}`)), sub);
+  }
+  const { tokens, vars } = await import('@hugocxl/design/tokens');
+  assert.equal(tokens.color.light.canvas, '#f8f8f8');
+  assert.equal(tokens.color.light.ink, '#151515');
+  assert.equal(tokens.color.light.accent, '#f31a7c');
+  assert.match(tokens.font.sans, /^system-ui/);
+  assert.match(tokens.font.mono, /^ui-monospace/);
+  assert.equal(vars['color.ink'], 'var(--ds-ink)');
+  assert.deepEqual(Object.keys(tokens.color.light), Object.keys(tokens.color.dark));
+});
+
+test('CSS files are well formed', () => {
+  for (const file of ['dist/design.css', 'dist/tokens.css', 'dist/tailwind.css']) assertWellFormed(read(file), file);
+});
+
+test('design.css defines every custom property it uses, light and dark', () => {
+  const css = read('dist/design.css');
+  const defined = new Set([...css.matchAll(/(--ds-[\w-]+)\s*:/g)].map(m => m[1]));
+  const used = new Set([...css.matchAll(/var\((--ds-[\w-]+)/g)].map(m => m[1]));
+  for (const name of used) assert.ok(defined.has(name), `${name} is used but never defined`);
+  assert.match(css, /@media \(prefers-color-scheme: dark\)/);
+  assert.match(css, /:root\[data-theme=dark\]/);
+});
+
+test('no custom fonts, sounds or app-only pieces', () => {
+  const css = read('dist/design.css');
+  assert.doesNotMatch(css, /@font-face|url\(/);
+  for (const gone of ['ds-sound', 'ds-menu', 'ds-pager', 'ds-input', 'data-layout=field', 'Allo']) assert.ok(!css.includes(gone), gone);
+});
+
+test('design.css ships the documented class vocabulary', () => {
+  const css = read('dist/design.css');
+  const classes = ['ds', 'ds-masthead', 'ds-wordmark', 'ds-theme', 'ds-hero', 'ds-eyebrow', 'ds-accent', 'ds-actions',
+    'ds-button', 'ds-more', 'ds-wide', 'ds-media', 'ds-caption', 'ds-label', 'ds-section', 'ds-muted', 'ds-column',
+    'ds-opening', 'ds-title', 'ds-meta', 'ds-index', 'ds-grid', 'ds-table', 'ds-table-scroll', 'ds-code', 'ds-footer',
+    'ds-icon', 'ds-vector', 'ds-visually-hidden'];
+  for (const name of classes) assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), name);
+});
+
+test('tailwind.css maps the tokens into a Tailwind v4 theme', () => {
+  const css = read('dist/tailwind.css');
+  assert.match(css, /@theme inline \{/);
+  for (const name of ['--color-canvas', '--color-ink', '--color-accent', '--font-sans', '--font-mono', '--text-display', '--spacing-space-4', '--radius-media', '--container-measure']) {
+    assert.ok(css.includes(`${name}:`), name);
+  }
+});
+
+test('React components render the ds-* markup', async () => {
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { createElement: h } = await import('react');
+  const ui = await import('@hugocxl/design/react');
+  for (const name of ['Page', 'Masthead', 'Hero', 'Title', 'Section', 'Button', 'Figure', 'Grid', 'Index', 'Footer', 'ThemeToggle']) {
+    assert.equal(typeof ui[name], 'function', name);
+  }
+  assert.equal(typeof ui.themeScript, 'string');
+  new Function(ui.themeScript); // parses
+
+  const html = renderToStaticMarkup(h(ui.Page, {
+    masthead: h(ui.Masthead, { wordmark: 'Tab', links: [{ label: 'Docs', href: 'docs.html' }], pageLink: { label: 'GitHub', href: '#' } }),
+    footer: h(ui.Footer),
+  },
+  h(ui.Hero, { eyebrow: 'Tab', title: 'Hello', lead: 'Lead', actions: [h(ui.Button, { key: 1, href: '#' }, 'Download'), h(ui.Button, { key: 2, href: '#', variant: 'more' }, 'Docs')] }),
+  h(ui.Figure, { src: 'a.png', alt: 'A', caption: 'Fig. 01 / A' }),
+  h(ui.Section, { id: 's', title: 'Section' }, h('p', null, 'Body')),
+  h(ui.Index, { items: [{ label: '3 Dec 2026', title: '0.1.0', description: 'First.' }] }),
+  h(ui.Grid, { columns: 2, items: [{ title: 'One' }, { title: 'Two' }] })));
+
+  for (const needle of ['class="ds"', 'data-layout="plain"', 'class="ds-masthead"', 'class="ds-wordmark"', 'aria-label="Main"',
+    'class="ds-theme"', 'class="ds-column ds-opening"', 'class="ds-hero"', 'class="ds-eyebrow"', 'class="ds-actions"',
+    'class="ds-button"', 'class="ds-more"', 'class="ds-wide"', 'class="ds-media"', 'class="ds-caption"', 'class="ds-label"',
+    'class="ds-section"', 'class="ds-index"', 'class="ds-grid" data-columns="2"', 'class="ds-footer"', 'Hugo Corta']) {
+    assert.ok(html.includes(needle), `missing ${needle}`);
+  }
+});
+
+test('the example page only uses classes design.css defines', () => {
+  const css = read('dist/design.css');
+  const html = read('examples/index.html');
+  const used = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c.startsWith('ds')));
+  for (const name of used) assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), `${name} used by the example but not defined`);
+});

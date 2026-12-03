@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tab · @hugocxl/design specimen</title>
+  <meta name="description" content="A specimen of @hugocxl/design: the Tab home page rebuilt with the package.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- In a site: node_modules/@hugocxl/design/dist/… or a CDN such as unpkg.com/@hugocxl/design/dist/… -->
+  <link rel="stylesheet" href="../dist/design.css">
+  <script src="../dist/theme.js"></script>
+  <script type="module" src="../dist/design.js"></script>
+</head>
+<body class="ds" data-layout="plain">
+  <header class="ds-masthead">
+    <a class="ds-wordmark" href="./">Tab</a>
+    <nav aria-label="Main">
+      <a href="#docs"><svg class="ds-icon" data-icon="book-open" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4205Q11.8919 0.538 14.4827 1.4386Q14.6004 1.4795 14.7001 1.5543Q14.7998 1.6291 14.872 1.7306Q14.9442 1.8322 14.9821 1.9509Q15.02 2.0696 15.02 2.1942V12.6056Q15.02 12.6844 15.0046 12.7616Q14.9893 12.8389 14.9591 12.9117Q14.929 12.9845 14.8852 13.05Q14.8414 13.1155 14.7857 13.1712Q14.73 13.227 14.6645 13.2707Q14.5989 13.3145 14.5261 13.3447Q14.4534 13.3748 14.3761 13.3902Q14.2988 13.4056 14.22 13.4056Q14.1017 13.4056 13.9885 13.3713Q11.8032 12.7107 8.3527 14.4055Q8.3189 14.4222 8.2843 14.4354Q8.2438 14.4619 8.199 14.4804Q8.1517 14.5 8.1014 14.51Q8.0512 14.52 8 14.52Q7.9488 14.52 7.8986 14.51Q7.8483 14.5 7.801 14.4804Q7.7562 14.4619 7.7157 14.4354Q7.6811 14.4222 7.6473 14.4056Q4.1968 12.7107 2.0115 13.3713Q1.9361 13.3941 1.8577 13.4018Q1.7792 13.4094 1.7008 13.4016Q1.6224 13.3938 1.5471 13.3709Q1.4717 13.348 1.4022 13.3107Q1.3328 13.2735 1.2719 13.2235Q1.211 13.1735 1.1611 13.1125Q1.1112 13.0515 1.0741 12.982Q1.037 12.9125 1.0142 12.8371Q0.98 12.7238 0.98 12.6056V2.1942Q0.98 2.0696 1.0179 1.9509Q1.0558 1.8322 1.128 1.7306Q1.2002 1.6291 1.2999 1.5543Q1.3996 1.4795 1.5173 1.4386Q4.1081 0.538 8 2.4205ZM7.48 3.3244Q4.1504 1.7296 2.02 2.3688V12.2929Q4.2936 11.7593 7.48 13.1788V3.3244ZM8.52 13.1788Q11.7064 11.7593 13.98 12.2929V2.3688Q11.8496 1.7296 8.52 3.3244V13.1788Z" fill="currentColor"/></svg>Docs</a>
+      <a href="#changelog"><svg class="ds-icon" data-icon="calendar" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.02 2.14H11.98Q12.9824 2.14 13.6912 2.8488Q14.4 3.5576 14.4 4.56V11.44Q14.4 12.4424 13.6912 13.1512Q12.9824 13.86 11.98 13.86H4.02Q3.0176 13.86 2.3088 13.1512Q1.6 12.4424 1.6 11.44L1.6 5V4.56Q1.6 3.5576 2.3088 2.8488Q3.0176 2.14 4.02 2.14ZM2.64 5 2.64 11.44Q2.64 12.0116 3.0442 12.4158Q3.4484 12.82 4.02 12.82H11.98Q12.5516 12.82 12.9558 12.4158Q13.36 12.0116 13.36 11.44V5H2.64ZM10.9 6.4H11.4C11.5381 6.4 11.65 6.5119 11.65 6.65V7.15C11.65 7.2881 11.5381 7.4 11.4 7.4H10.9C10.7619 7.4 10.65 7.2881 10.65 7.15V6.65C10.65 6.5119 10.7619 6.4 10.9 6.4ZM10.9 8.45H11.4C11.5381 8.45 11.65 8.5619 11.65 8.7V9.2C11.65 9.3381 11.5381 9.45 11.4 9.45H10.9C10.7619 9.45 10.65 9.3381 10.65 9.2V8.7C10.65 8.5619 10.7619 8.45 10.9 8.45ZM6.7 6.4H7.2C7.3381 6.4 7.45 6.5119 7.45 6.65V7.15C7.45 7.2881 7.3381 7.4 7.2 7.4H6.7C6.5619 7.4 6.45 7.2881 6.45 7.15V6.65C6.45 6.5119 6.5619 6.4 6.7 6.4ZM6.7 8.45H7.2C7.3381 8.45 7.45 8.5619 7.45 8.7V9.2C7.45 9.3381 7.3381 9.45 7.2 9.45H6.7C6.5619 9.45 6.45 9.3381 6.45 9.2V8.7C6.45 8.5619 6.5619 8.45 6.7 8.45ZM6.7 10.5H7.2C7.3381 10.5 7.45 10.6119 7.45 10.75V11.25C7.45 11.3881 7.3381 11.5 7.2 11.5H6.7C6.5619 11.5 6.45 11.3881 6.45 11.25V10.75C6.45 10.6119 6.5619 10.5 6.7 10.5ZM8.8 6.4H9.3C9.4381 6.4 9.55 6.5119 9.55 6.65V7.15C9.55 7.2881 9.4381 7.4 9.3 7.4H8.8C8.6619 7.4 8.55 7.2881 8.55 7.15V6.65C8.55 6.5119 8.6619 6.4 8.8 6.4ZM4.6 8.45H5.1C5.2381 8.45 5.35 8.5619 5.35 8.7V9.2C5.35 9.3381 5.2381 9.45 5.1 9.45H4.6C4.4619 9.45 4.35 9.3381 4.35 9.2V8.7C4.35 8.5619 4.4619 8.45 4.6 8.45ZM8.8 8.45H9.3C9.4381 8.45 9.55 8.5619 9.55 8.7V9.2C9.55 9.3381 9.4381 9.45 9.3 9.45H8.8C8.6619 9.45 8.55 9.3381 8.55 9.2V8.7C8.55 8.5619 8.6619 8.45 8.8 8.45ZM4.6 10.5H5.1C5.2381 10.5 5.35 10.6119 5.35 10.75V11.25C5.35 11.3881 5.2381 11.5 5.1 11.5H4.6C4.4619 11.5 4.35 11.3881 4.35 11.25V10.75C4.35 10.6119 4.4619 10.5 4.6 10.5ZM8.8 10.5H9.3C9.4381 10.5 9.55 10.6119 9.55 10.75V11.25C9.55 11.3881 9.4381 11.5 9.3 11.5H8.8C8.6619 11.5 8.55 11.3881 8.55 11.25V10.75C8.55 10.6119 8.6619 10.5 8.8 10.5Z" fill="currentColor"/></svg>Changelog</a>
+    </nav>
+    <a href="https://github.com/hugocxl/tab">GitHub</a>
+    <button class="ds-theme" type="button" data-ds-theme aria-label="Switch theme"><svg class="ds-icon" data-icon="contrast" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.48 8Q1.48 6.6739 1.9926 5.462Q2.4875 4.2918 3.3897 3.3897Q4.2918 2.4875 5.462 1.9926Q6.6739 1.48 8 1.48Q9.3261 1.48 10.538 1.9926Q11.7082 2.4875 12.6103 3.3897Q13.5125 4.2918 14.0074 5.462Q14.52 6.6739 14.52 8Q14.52 9.3261 14.0074 10.538Q13.5125 11.7082 12.6103 12.6103Q11.7082 13.5125 10.538 14.0074Q9.3261 14.52 8 14.52Q6.6739 14.52 5.462 14.0074Q4.2918 13.5125 3.3897 12.6103Q2.4875 11.7082 1.9926 10.538Q1.48 9.3261 1.48 8ZM2.52 8Q2.52 9.1152 2.9504 10.1329Q3.3663 11.1162 4.1251 11.8749Q4.8838 12.6337 5.8671 13.0496Q6.8847 13.48 8 13.48L8 2.52Q6.8848 2.52 5.8671 2.9504Q4.8838 3.3663 4.1251 4.1251Q3.3663 4.8838 2.9504 5.8671Q2.52 6.8848 2.52 8Z" fill="currentColor"/></svg></button>
+  </header>
+  <main>
+    <article class="ds-column ds-opening">
+      <section class="ds-hero">
+        <p class="ds-eyebrow">Tab</p>
+        <h1>Terminals, agents, simulators and browsers, side by side in one <span class="ds-accent">native workspace.</span></h1>
+        <p>Tab is a terminal multiplexer and agent development environment for the Mac.</p>
+        <p class="ds-actions"><a class="ds-button" href="https://github.com/hugocxl/tab/releases/latest"><svg class="ds-icon" data-icon="download" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.75 5.52H5.1Q4.7355 5.52 4.5387 5.8292L2.5752 8.98H5.25Q5.7048 8.98 6.0213 9.2286Q6.3289 9.4704 6.4497 9.906Q6.6247 10.4847 6.9946 10.7553Q7.3699 11.03 8 11.03Q8.6301 11.03 9.0054 10.7553Q9.3753 10.4847 9.5503 9.906Q9.6711 9.4704 9.9787 9.2286Q10.2952 8.98 10.75 8.98H13.4248L11.4587 5.825Q11.2645 5.52 10.9 5.52H10.25Q10.1988 5.52 10.1486 5.51Q10.0983 5.5 10.051 5.4804Q10.0037 5.4608 9.9611 5.4324Q9.9185 5.4039 9.8823 5.3677Q9.8461 5.3315 9.8176 5.2889Q9.7892 5.2463 9.7696 5.199Q9.75 5.1517 9.74 5.1014Q9.73 5.0512 9.73 5Q9.73 4.9488 9.74 4.8986Q9.75 4.8483 9.7696 4.801Q9.7892 4.7537 9.8176 4.7111Q9.8461 4.6685 9.8823 4.6323Q9.9185 4.5961 9.9611 4.5676Q10.0037 4.5392 10.051 4.5196Q10.0983 4.5 10.1486 4.49Q10.1988 4.48 10.25 4.48H10.9Q11.8355 4.48 12.3413 5.275L14.4873 8.7186Q14.87 9.2968 14.87 10V12.6Q14.87 13.5654 14.2177 14.2177Q13.5654 14.87 12.6 14.87H3.4Q2.4346 14.87 1.7823 14.2177Q1.13 13.5654 1.13 12.6V10Q1.13 9.2968 1.5127 8.7186L3.6613 5.2708Q4.1645 4.48 5.1 4.48H5.75Q5.8012 4.48 5.8514 4.49Q5.9017 4.5 5.949 4.5196Q5.9963 4.5392 6.0389 4.5676Q6.0815 4.5961 6.1177 4.6323Q6.1539 4.6685 6.1824 4.7111Q6.2108 4.7537 6.2304 4.801Q6.25 4.8483 6.26 4.8986Q6.27 4.9488 6.27 5Q6.27 5.0512 6.26 5.1014Q6.25 5.1517 6.2304 5.199Q6.2108 5.2463 6.1824 5.2889Q6.1539 5.3315 6.1177 5.3677Q6.0815 5.4039 6.0389 5.4324Q5.9963 5.4608 5.949 5.4804Q5.9017 5.5 5.8514 5.51Q5.8012 5.52 5.75 5.52ZM2.17 10.02V12.6Q2.17 13.1346 2.5177 13.4823Q2.8654 13.83 3.4 13.83H12.6Q13.1346 13.83 13.4823 13.4823Q13.83 13.1346 13.83 12.6V10.02H10.75Q10.6548 10.02 10.6213 10.0464Q10.5814 10.0777 10.5517 10.1868Q10.55 10.1931 10.5481 10.1994Q10.2729 11.1166 9.6196 11.5947Q8.9699 12.07 8 12.07Q7.0301 12.07 6.3804 11.5947Q5.7271 11.1166 5.4519 10.1994Q5.45 10.1931 5.4483 10.1868Q5.4186 10.0777 5.3787 10.0464Q5.3452 10.02 5.25 10.02ZM8.52 1.2V7.3446L10.0323 5.8323Q10.0685 5.7961 10.1111 5.7676Q10.1537 5.7392 10.201 5.7196Q10.2483 5.7 10.2986 5.69Q10.3488 5.68 10.4 5.68Q10.4512 5.68 10.5014 5.69Q10.5517 5.7 10.599 5.7196Q10.6463 5.7392 10.6889 5.7676Q10.7315 5.7961 10.7677 5.8323Q10.8039 5.8685 10.8324 5.9111Q10.8608 5.9537 10.8804 6.001Q10.9 6.0483 10.91 6.0986Q10.92 6.1488 10.92 6.2Q10.92 6.2512 10.91 6.3014Q10.9 6.3517 10.8804 6.399Q10.8608 6.4463 10.8324 6.4889Q10.8039 6.5315 10.7677 6.5677L8.3677 8.9677Q8.3337 9.0016 8.2942 9.0288Q8.2916 9.0306 8.2889 9.0324Q8.2463 9.0608 8.199 9.0804Q8.1517 9.1 8.1014 9.11Q8.0512 9.12 8 9.12Q7.9488 9.12 7.8986 9.11Q7.8483 9.1 7.801 9.0804Q7.7596 9.0633 7.7218 9.0393Q7.7164 9.0359 7.7111 9.0324Q7.6738 9.0075 7.6415 8.9766Q7.6368 8.9722 7.6323 8.9677L5.2323 6.5677Q5.1961 6.5315 5.1676 6.4889Q5.1392 6.4463 5.1196 6.399Q5.1 6.3517 5.09 6.3014Q5.08 6.2512 5.08 6.2Q5.08 6.1488 5.09 6.0986Q5.1 6.0483 5.1196 6.001Q5.1392 5.9537 5.1676 5.9111Q5.1961 5.8685 5.2323 5.8323Q5.2685 5.7961 5.3111 5.7676Q5.3537 5.7392 5.401 5.7196Q5.4483 5.7 5.4986 5.69Q5.5488 5.68 5.6 5.68Q5.6512 5.68 5.7014 5.69Q5.7517 5.7 5.799 5.7196Q5.8463 5.7392 5.8889 5.7676Q5.9315 5.7961 5.9677 5.8323L7.48 7.3446V1.2Q7.48 1.1488 7.49 1.0986Q7.5 1.0483 7.5196 1.001Q7.5392 0.9537 7.5676 0.9111Q7.5961 0.8685 7.6323 0.8323Q7.6685 0.7961 7.7111 0.7676Q7.7537 0.7392 7.801 0.7196Q7.8483 0.7 7.8986 0.69Q7.9488 0.68 8 0.68Q8.0512 0.68 8.1014 0.69Q8.1517 0.7 8.199 0.7196Q8.2463 0.7392 8.2889 0.7676Q8.3315 0.7961 8.3677 0.8323Q8.4039 0.8685 8.4324 0.9111Q8.4608 0.9537 8.4804 1.001Q8.5 1.0483 8.51 1.0986Q8.52 1.1488 8.52 1.2Z" fill="currentColor"/></svg>Download for macOS</a><a class="ds-more" href="#docs">Read the docs<svg class="ds-icon" data-icon="arrow-right" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.55 7.48H12.1946L8.7823 4.0677Q8.7461 4.0315 8.7176 3.9889Q8.6892 3.9463 8.6696 3.899Q8.65 3.8517 8.64 3.8014Q8.63 3.7512 8.63 3.7Q8.63 3.6488 8.64 3.5986Q8.65 3.5483 8.6696 3.501Q8.6892 3.4537 8.7176 3.4111Q8.7461 3.3685 8.7823 3.3323Q8.8185 3.2961 8.8611 3.2676Q8.9037 3.2392 8.951 3.2196Q8.9983 3.2 9.0486 3.19Q9.0988 3.18 9.15 3.18Q9.2012 3.18 9.2514 3.19Q9.3017 3.2 9.349 3.2196Q9.3963 3.2392 9.4389 3.2676Q9.4815 3.2961 9.5177 3.3323L13.8177 7.6323Q13.8516 7.6663 13.8788 7.7058Q13.8806 7.7084 13.8824 7.7111Q13.9108 7.7537 13.9304 7.801Q13.95 7.8483 13.96 7.8986Q13.97 7.9488 13.97 8Q13.97 8.0512 13.96 8.1014Q13.95 8.1517 13.9304 8.199Q13.9108 8.2463 13.8824 8.2889Q13.8539 8.3315 13.8177 8.3677L9.5177 12.6677Q9.4815 12.7039 9.4389 12.7324Q9.3963 12.7608 9.349 12.7804Q9.3017 12.8 9.2514 12.81Q9.2012 12.82 9.15 12.82Q9.0988 12.82 9.0486 12.81Q8.9983 12.8 8.951 12.7804Q8.9037 12.7608 8.8611 12.7324Q8.8185 12.7039 8.7823 12.6677Q8.7461 12.6315 8.7176 12.5889Q8.6892 12.5463 8.6696 12.499Q8.65 12.4517 8.64 12.4014Q8.63 12.3512 8.63 12.3Q8.63 12.2488 8.64 12.1986Q8.65 12.1483 8.6696 12.101Q8.6892 12.0537 8.7176 12.0111Q8.7461 11.9685 8.7823 11.9323L12.1946 8.52H2.55Q2.4988 8.52 2.4486 8.51Q2.3983 8.5 2.351 8.4804Q2.3037 8.4608 2.2611 8.4324Q2.2185 8.4039 2.1823 8.3677Q2.1461 8.3315 2.1176 8.2889Q2.0892 8.2463 2.0696 8.199Q2.05 8.1517 2.04 8.1014Q2.03 8.0512 2.03 8Q2.03 7.9488 2.04 7.8986Q2.05 7.8483 2.0696 7.801Q2.0892 7.7537 2.1176 7.7111Q2.1461 7.6685 2.1823 7.6323Q2.2185 7.5961 2.2611 7.5676Q2.3037 7.5392 2.351 7.5196Q2.3983 7.5 2.4486 7.49Q2.4988 7.48 2.55 7.48Z" fill="currentColor"/></svg></a></p>
+      </section>
+      <figure class="ds-wide">
+        <div class="ds-media"><img src="assets/tab-window.png" width="1920" height="1080" alt="Tab workspace with agent conversations, terminals, an iPhone simulator, a browser pane and the file explorer" fetchpriority="high"></div>
+        <figcaption class="ds-caption"><span class="ds-label">Fig. 01 / A Tab workspace</span></figcaption>
+      </figure>
+      <section class="ds-section">
+        <p>An agent development environment is a workspace for coding agents and the tools you use to run, inspect and test their changes. <span class="ds-muted">Tab brings them together, with its own background server included. Version 0.42.0 runs on Apple silicon Macs with macOS 27 or later.</span></p>
+      </section>
+      <section class="ds-section" id="panes">
+        <h2>Four panes, equal footing</h2>
+        <p>Your shell, your coding agent and the app you’re building belong together. <span class="ds-muted">Give each one the space it needs, and split, resize and arrange them your way.</span></p>
+        <ul>
+          <li><strong>Terminal.</strong> Run commands, watch logs and keep development servers going with the Ghostty terminal engine.</li>
+          <li><strong>Agent.</strong> Work with Claude Code or Codex in a native conversation pane, with the tools to inspect and test their changes right beside them.</li>
+          <li><strong>Simulator.</strong> See your mobile app where you’re working, with iOS simulators and Android emulators in their own panes.</li>
+          <li><strong>Browser.</strong> Keep your local app, a preview or the docs in view while you change the code that powers it.</li>
+        </ul>
+      </section>
+      <section class="ds-section" id="native">
+        <h2>Fully native, right down to the feel</h2>
+        <p>Tab is written in Swift and built with AppKit, with native keyboard shortcuts, flexible split panes and macOS glass surfaces. <span class="ds-muted">Its terminals run on the vendored Ghostty engine, with no Electron runtime.</span></p>
+      </section>
+      <section class="ds-section" id="agents">
+        <h2>Your agents, your way of working</h2>
+        <p>Native agent panes use the Claude Code or Codex command line tool you already have installed and signed in. <span class="ds-muted">Prefer another agent? Run it in a terminal pane. Agents can drive Tab too, opening panes and reading terminals through the <code>tab</code> command.</span></p>
+      </section>
+      <section class="ds-section" id="download">
+        <h2>Get Tab</h2>
+        <p>Download the latest disk image, drag Tab into Applications and open a project. <span class="ds-muted">Tab is free and open source. Agent provider accounts and fees are separate, and the <a href="#docs">docs</a> list what each pane needs.</span></p>
+      </section>
+
+      <!-- Below: the docs and changelog recipes, so one page shows every class. -->
+      <section class="ds-section" id="docs">
+        <h2>Docs recipe: tables and code</h2>
+        <p>Docs pages open with a <code>.ds-title</code> and a <code>.ds-meta</code> line, then the same sections. <span class="ds-muted">Tables scroll sideways on narrow screens, and code blocks get a copy button.</span></p>
+        <div class="ds-table-scroll" tabindex="0">
+          <table class="ds-table">
+            <thead><tr><th scope="col">For</th><th scope="col">You need</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Tab</th><td>A Mac with Apple silicon and macOS 27 or later</td></tr>
+              <tr><th scope="row">Agent panes</th><td>Claude Code or Codex, installed and signed in</td></tr>
+              <tr><th scope="row">iOS simulators</th><td>Xcode and a simulator runtime</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-code"><pre tabindex="0"><code>npm install @hugocxl/design</code></pre><button type="button">Copy</button></div>
+      </section>
+      <section class="ds-section" id="tiles">
+        <h2>Tiles</h2>
+        <ul class="ds-grid" data-columns="3">
+          <li><h3>Terminal</h3><p>Ghostty, in a native pane.</p></li>
+          <li><h3>Agent</h3><p>Claude Code or Codex.</p></li>
+          <li><h3><a href="#panes">Simulator</a></h3><p>iOS and Android, side by side.</p></li>
+        </ul>
+      </section>
+      <section class="ds-section" id="changelog">
+        <h2>Changelog recipe</h2>
+        <p>Every version, newest first. <span class="ds-muted">A grey date beside each version, rows on hairlines.</span></p>
+      </section>
+      <ol class="ds-index">
+        <li id="v0.42.0"><span class="ds-label"><time datetime="2026-12-02">2 Dec 2026</time></span><div><h3>0.42.0</h3><p><strong>Added.</strong> Remote Macs open their simulators in your app.</p><p><strong>Fixed.</strong> Terminals reconnect after the server restarts.</p></div></li>
+        <li id="v0.41.0"><span class="ds-label"><time datetime="2026-11-28">28 Nov 2026</time></span><div><h3>0.41.0</h3><p><strong>Changed.</strong> The sidebar groups tabs by project.</p></div></li>
+      </ol>
+    </article>
+  </main>
+  <footer class="ds-footer">
+    <ul><li>© 2026 Hugo Corta</li></ul>
+    <ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li><a href="https://www.npmjs.com/~hugocxl">npm</a></li></ul>
+  </footer>
+</body>
+</html>
