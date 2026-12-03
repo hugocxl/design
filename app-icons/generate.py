@@ -483,7 +483,8 @@ if __name__ == "__main__":
     if cmd == "preview":
         preview()
     elif cmd == "install":
-        for a in sys.argv[2:] or list(GLYPHS):
-            install(a)
+        # The icons in use are the hand-drawn ones in icons/ (see icons/install.py); the family below
+        # was an earlier set and stays only for squircle() and the shared helpers.
+        subprocess.run([sys.executable, str(HERE / "icons" / "install.py"), *sys.argv[2:]], check=True)
     else:
         sys.exit(__doc__)
