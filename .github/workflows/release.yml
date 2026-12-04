@@ -35,8 +35,11 @@ jobs:
       - run: npm pack --dry-run
 
   publish:
-    # Publishes when package.json holds a version that is not on npm yet. Uses npm trusted
-    # publishing (OIDC): configure hugocxl/design + release.yml as the trusted publisher on npmjs.com.
+    # Every push to main publishes a new version. When the push didn't raise package.json past
+    # what npm has, CI picks the next version from the pushed commit subjects (Added, Changed or
+    # Removed raise the minor version, anything else the patch), commits it as a [skip ci]
+    # commit and publishes that. Uses npm trusted publishing (OIDC): hugocxl/design +
+    # release.yml is the trusted publisher on npmjs.com.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [test]
     runs-on: ubuntu-latest
@@ -45,6 +48,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -53,24 +58,39 @@ jobs:
       - name: Use an npm with trusted publishing
         run: npm install -g npm@^11.5.1
       - run: npm ci
-      - name: Check whether this version is new
+      - name: Give the push a version
         id: version
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           NAME="$(node -p "require('./package.json').name")"
           VERSION="$(node -p "require('./package.json').version")"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            echo "$NAME@$VERSION is already on npm; nothing to publish."
-            echo "new=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "new=true" >> "$GITHUB_OUTPUT"
+          PUBLISHED="$(npm view "$NAME" version 2>/dev/null || echo 0.0.0)"
+          NEWEST="$(printf '%s\n%s\n' "$VERSION" "$PUBLISHED" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)"
+          if [ "$NEWEST" != "$VERSION" ] || npm view "$NAME@$VERSION" version > /dev/null 2>&1; then
+            if [ -n "$BEFORE" ] && [[ ! "$BEFORE" =~ ^0+$ ]] && git merge-base --is-ancestor "$BEFORE" "$GITHUB_SHA" 2>/dev/null; then
+              RANGE="$BEFORE..$GITHUB_SHA"
+            else
+              RANGE="$GITHUB_SHA^!"
+            fi
+            BUMP=patch
+            if git log --first-parent --no-merges --format=%s "$RANGE" | grep -qE '^(Added|Changed|Removed): '; then BUMP=minor; fi
+            IFS=. read -r MAJOR MINOR PATCH <<< "$NEWEST"
+            if [ "$BUMP" = minor ]; then VERSION="$MAJOR.$((MINOR + 1)).0"; else VERSION="$MAJOR.$MINOR.$((PATCH + 1))"; fi
+            npm version "$VERSION" --no-git-tag-version > /dev/null
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+            git commit -q -am "Changed: Version $VERSION collects the changes of this push. [skip ci]"
+            git push origin "HEAD:refs/heads/main" || { echo "::error::main moved on; the next push publishes these changes"; exit 1; }
+            echo "::notice::The push did not raise the version; publishing it as $VERSION"
           fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: npm run build
       - name: Publish to npm with provenance
-        if: steps.version.outputs.new == 'true'
         run: npm publish --provenance --access public
       - name: Tag and create the GitHub release
-        if: steps.version.outputs.new == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ steps.version.outputs.version }}
@@ -78,4 +98,4 @@ jobs:
           set -euo pipefail
           git tag "$TAG"
           git push origin "refs/tags/$TAG"
-          gh release create "$TAG" --verify-tag --title "@hugocxl/design ${TAG#v}" --generate-notes
+          gh release create "$TAG" --verify-tag --latest --title "@hugocxl/design ${TAG#v}" --generate-notes
