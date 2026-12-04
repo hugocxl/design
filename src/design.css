@@ -114,7 +114,10 @@ body:has(> .ds) { margin: 0 }
   .ds-masthead nav > a:has(> .ds-icon) { font-size: 0 }
   .ds-masthead nav > a > .ds-icon { display: inline-block; width: 1.25rem; height: 1.25rem; margin: 0 }
 }
-@media (max-width: 400px) { .ds-masthead nav { display: none } }
+@media (max-width: 400px) {
+  .ds-masthead nav { display: none }
+  .ds-masthead > nav ~ a:not(.ds-wordmark) { margin-left: auto }
+}
 /* Dark only: the theme switch from earlier versions stays hidden. */
 .ds-theme { display: none }
 
