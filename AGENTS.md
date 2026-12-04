@@ -10,6 +10,7 @@
 - `scripts/build.mjs`: plain Node, writes `dist/` (gitignored). `test/build.test.mjs`: `node --test`.
 - `examples/index.html`: the specimen (Tab home page). Every `ds-*` class it uses must exist.
 - `DESIGN.md` (rules), `BRAND.md` (voice), `skills/design/SKILL.md` (agent usage) ship in the package.
+- `app-icons/`: Python that draws the app icons for Snapshot, Screencap, Filmatte, Superroutine and MacBox as SVG and renders them with `rsvg-convert`, `sips` and `iconutil` (Tab keeps its own icon). `icons/install.py` picks the icon in use per app (`FINAL`) and writes the files into `~/repos/<app>`; `icons/render.py` renders variants for review; `generate.py` is the first glass-style family and the shared squircle tile. Not in the npm package.
 
 ## Commands
 
