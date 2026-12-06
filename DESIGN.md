@@ -73,6 +73,10 @@ Radii: `--ds-radius-media` 24px (panels, pictures, tiles), `--ds-radius-control`
 | `ds-wide` | any | Breaks out to the wide measure |
 | `ds-split` | `section` | Two `.ds-panel`s side by side (wide; one column on phones) |
 | `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow"` |
+| `ds-bento` | `div` in `main` | Near full-width grid of tiles, 12 columns, 8px apart; widens the masthead and footer to match |
+| `ds-tile` | `section`/`div` | Rounded surface tile, 6 columns (`data-span="4|5|7|8|12"`). Words sit at its foot; a lone `figure` fills it; a `figure` before words bleeds to its top at 3:2. `data-kind="hero"` fills the first screen |
+| `ds-features` | `ul` in a tile | Four across, centered: `li > .ds-icon + h3 + p` |
+| `ds-cta` | `section` in `ds-bento` | Closing row on the canvas: app icon, a two-tone `h2`, then `.ds-actions` |
 | `ds-icons` | `span`/`ul` | A row of app icons |
 | `ds-gallery` | `ul` | Rounded pictures close together, 2 columns; `li[data-span="2"]` runs full width |
 | `ds-rows` | `ul`/`ol` | `li > img? + div > p + .ds-mono`; `data-kind="dates"` puts the date above |
@@ -94,6 +98,8 @@ Radii: `--ds-radius-media` 24px (panels, pictures, tiles), `--ds-radius-control`
 **Personal site.** A `.ds-split.ds-wide` opening: a plain panel about the person and a glow panel leading to the work. Then sections of prose: about, experience (`.ds-rows[data-kind="dates"]`), projects, apps (`.ds-gallery.ds-wide` of screenshots, then `.ds-rows` with icons), free tools, open source (`.ds-list`), gear (`.ds-shelf.ds-wide`), contact.
 
 **Product home.** Masthead (wordmark, Docs and Changelog, a pill). Hero: eyebrow = product name, a two-tone headline, a muted lead, a light pill to download and a soft pill to the docs. A `.ds-gallery.ds-wide` of real screenshots on soft backdrops. Then 4–7 sections, each a muted `h2` and one or two prose paragraphs. Close with a "Get <Product>" section. Footer.
+
+**App page.** `body` with tiles, no column. `.ds-bento`: a `data-kind="hero"` tile (4 columns: app icon, `h1` "Name." plus a muted line, a light pill and a soft pill, a platform label) beside an 8-column picture tile. Then rows of two tiles: a picture tile (7) beside a words tile (5), sides alternating, or a picture-over-words tile beside a picture tile (6 + 6). Words are one two-tone `h2` (title in ink, lead in muted) and an optional muted `p`. Then a 12-column tile with `.ds-features` (eight), support as a 12-column tile with `.ds-index`, and `.ds-cta`. Pictures are the app on a soft gradient wallpaper (Screencap's own), windows floating with one soft shadow, phones rising from the bottom edge.
 
 **Docs.** `.ds-title` (h1 "Docs" + subline), `.ds-meta`, then one section per topic with `id`s. Tables in `.ds-table-scroll`, commands in `.ds-code`.
 

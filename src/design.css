@@ -250,6 +250,74 @@ body:has(> .ds) { margin: 0 }
 .ds-media > .ds-vector { width: auto; height: 82%; max-width: 92%; aspect-ratio: 4 / 3 }
 .ds-grid .ds-vector { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-block: var(--ds-space-3) var(--ds-space-4) }
 
+/* ─── Tiles ──────────────────────────────────────────────────────────── */
+/* Product pages: a near full-width grid of rounded tiles, 12 columns, 8px apart. A tile holds
+   words set at its foot, a picture that fills it, or a picture on top and words below. */
+.ds-bento {
+  --ds-bento: calc(min(100vw, 90rem) - 2 * var(--ds-space-2));
+  --ds-tile-pad: clamp(var(--ds-space-6), 4.5vw, var(--ds-space-8));
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--ds-space-2);
+  width: var(--ds-bento);
+  margin: var(--ds-space-2) calc(50% - var(--ds-bento) / 2) 0;
+}
+/* On a tile page the masthead and footer line up with the words inside the tiles. */
+.ds:has(.ds-bento) { --ds-wide: calc(min(100vw, 90rem) - 2 * var(--ds-space-2) - 2 * clamp(var(--ds-space-6), 4.5vw, var(--ds-space-8))) }
+.ds-tile {
+  position: relative;
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--ds-space-5);
+  min-height: clamp(26rem, 46vw, 46rem);
+  padding: var(--ds-tile-pad);
+  overflow: hidden;
+  border-radius: var(--ds-radius-media);
+  background: var(--ds-surface);
+}
+.ds-tile[data-span="4"] { grid-column: span 4 }
+.ds-tile[data-span="5"] { grid-column: span 5 }
+.ds-tile[data-span="7"] { grid-column: span 7 }
+.ds-tile[data-span="8"] { grid-column: span 8 }
+.ds-tile[data-span="12"] { grid-column: 1 / -1 }
+/* The opening tile fills the first screen. */
+.ds-tile[data-kind="hero"] { min-height: calc(100svh - var(--ds-bar) - 2 * var(--ds-space-2)) }
+/* A picture alone fills the tile; a picture before words bleeds to the tile's top and sides. */
+.ds-tile > figure:only-child { position: absolute; inset: 0 }
+.ds-tile > figure:first-child:not(:only-child) { margin: calc(-1 * var(--ds-tile-pad)) calc(-1 * var(--ds-tile-pad)) auto; aspect-ratio: 3 / 2; overflow: hidden }
+.ds-tile > figure img { display: block; width: 100%; height: 100%; object-fit: cover }
+.ds-tile > img { width: clamp(3.5rem, 5vw, 4.5rem); height: auto; margin-bottom: var(--ds-space-3) }
+.ds-tile h1 { font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance }
+.ds-tile h2 { max-width: 34em; font-size: clamp(1.25rem, calc(1rem + .8vw), 1.625rem); font-weight: 400; line-height: 1.3; letter-spacing: -.01em; text-wrap: pretty }
+.ds-tile :is(h1, h2) .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
+.ds-tile > p { max-width: 40em; color: var(--ds-muted); font-size: 1.0625rem; line-height: 1.5 }
+.ds-tile > .ds-actions { margin-top: var(--ds-space-2) }
+.ds-tile:has(> .ds-features) { justify-content: center; min-height: 0 }
+
+/* Features: an icon, a name and a line, centered, four across. */
+.ds-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-8) var(--ds-space-5); margin: 0; padding: 0; list-style: none; text-align: center }
+.ds-features .ds-icon { display: block; width: 2.5rem; height: 2.5rem; margin: 0 auto var(--ds-space-4) }
+.ds-features h3 { font-size: 1.125rem; font-weight: 400; line-height: 1.35 }
+.ds-features p { max-width: 16em; margin: 0 auto; color: var(--ds-muted); font-size: 1.0625rem; line-height: 1.4; text-wrap: balance }
+
+/* The closing row: the app icon, a line and the actions, on the canvas. */
+.ds-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-5) var(--ds-space-6); padding: clamp(4rem, 8vw, 7rem) var(--ds-tile-pad) 0 }
+.ds-cta > img { width: clamp(3.5rem, 5vw, 4.75rem); height: auto }
+.ds-cta h2 { flex: 1 1 18rem; font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
+.ds-cta h2 .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
+.ds-cta > .ds-actions { margin-top: 0 }
+
+@container (max-width: 56rem) {
+  .ds-tile, .ds-tile[data-span] { grid-column: 1 / -1 }
+  .ds-tile { min-height: 0 }
+  .ds-tile:not(:has(> figure)) { padding-top: calc(var(--ds-tile-pad) * 3) }
+  .ds-tile[data-kind="hero"] { min-height: 0 }
+  .ds-tile:has(> figure:only-child) { aspect-ratio: 1; padding: 0 }
+  .ds-features { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
 /* ─── Index list and table ───────────────────────────────────────────── */
 /* The index (changelog, posts, experience): a monospace date above a line in two tones. */
 .ds-index { display: grid; gap: var(--ds-space-7); margin-top: var(--ds-space-6); padding: 0; list-style: none }

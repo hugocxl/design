@@ -79,7 +79,7 @@ test('design.css ships the documented class vocabulary', () => {
   const css = read('dist/design.css');
   const classes = ['ds', 'ds-masthead', 'ds-wordmark', 'ds-theme', 'ds-hero', 'ds-eyebrow', 'ds-accent', 'ds-actions',
     'ds-button', 'ds-more', 'ds-wide', 'ds-media', 'ds-caption', 'ds-label', 'ds-section', 'ds-muted', 'ds-column',
-    'ds-opening', 'ds-title', 'ds-meta', 'ds-index', 'ds-grid', 'ds-split', 'ds-panel', 'ds-icons', 'ds-gallery', 'ds-rows', 'ds-list', 'ds-shelf', 'ds-mono', 'ds-table', 'ds-table-scroll', 'ds-code', 'ds-footer',
+    'ds-opening', 'ds-title', 'ds-meta', 'ds-index', 'ds-grid', 'ds-split', 'ds-panel', 'ds-icons', 'ds-gallery', 'ds-rows', 'ds-list', 'ds-shelf', 'ds-bento', 'ds-tile', 'ds-features', 'ds-cta', 'ds-mono', 'ds-table', 'ds-table-scroll', 'ds-code', 'ds-footer',
     'ds-icon', 'ds-vector', 'ds-visually-hidden'];
   for (const name of classes) assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), name);
 });
