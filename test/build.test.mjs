@@ -46,10 +46,10 @@ test('the package resolves through its own exports', async () => {
     assert.ok(existsSync(require.resolve(`@hugocxl/design/${sub}`)), sub);
   }
   const { tokens, vars } = await import('@hugocxl/design/tokens');
-  assert.equal(tokens.color.light.canvas, '#111311');
-  assert.equal(tokens.color.light.ink, '#f1f1ee');
+  assert.equal(tokens.color.light.canvas, '#0e0e0e');
+  assert.equal(tokens.color.light.ink, '#f5f5f5');
   assert.deepEqual(tokens.color.light, tokens.color.dark);
-  assert.equal(tokens.color.light.accent, '#f56300');
+  assert.equal(tokens.color.light.accent, '#0090ff');
   assert.match(tokens.font.sans, /^system-ui/);
   assert.match(tokens.font.mono, /^ui-monospace/);
   assert.equal(vars['color.ink'], 'var(--ds-ink)');

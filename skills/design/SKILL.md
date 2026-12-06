@@ -5,7 +5,7 @@ description: Use @hugocxl/design for the look of every @hugocxl website, product
 
 # @hugocxl/design
 
-A tiny web design system, dark only: near-black `#111311`, warm white ink and its greys, the system UI font at one weight, monospace details, pill buttons, rounded panels with one soft orange glow, one orange accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
+A tiny web design system, dark only: near-black `#0e0e0e`, white ink and neutral greys, the system UI font at one weight, monospace details, pill buttons, rounded panels with one soft blue glow, one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
 
 ## Load it
 

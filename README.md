@@ -2,7 +2,7 @@
 
 ### One small stylesheet for my product pages and personal site.
 
-The system UI font at regular weight, a near-black canvas with warm greys, monospace details, pill buttons, rounded panels and one orange accent. Dark only. Plain CSS classes (`ds-*`), `--ds-*` tokens, a Tailwind v4 theme and a few React components. Web only; no font files, no runtime beyond an optional 1 KB theme script. It replaces `@hugocxl/design-system`, `@hugocxl/components` and `@hugocxl/brand`.
+The system UI font at regular weight, a near-black canvas with neutral greys, monospace details, pill buttons, rounded panels and one blue accent. Dark only. Plain CSS classes (`ds-*`), `--ds-*` tokens, a Tailwind v4 theme and a few React components. Web only; no font files, no runtime beyond an optional 1 KB theme script. It replaces `@hugocxl/design-system`, `@hugocxl/components` and `@hugocxl/brand`.
 
 - [DESIGN.md](DESIGN.md): type, color, spacing, classes and page recipes
 - [BRAND.md](BRAND.md): voice, naming and imagery

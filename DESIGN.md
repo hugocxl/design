@@ -4,11 +4,11 @@ The rules of `@hugocxl/design`, for product pages, docs and the personal site. W
 
 ## Principles
 
-- **Dark, quiet, exact.** A near-black page, warm white ink and its greys. One orange accent, used sparingly. No light theme.
+- **Dark, quiet, exact.** A near-black page, white ink and neutral greys. One blue accent, used sparingly. No light theme.
 - **Prose first.** A 37rem column of large prose (20px), read top to bottom. Pictures, panels and galleries break out to the 62rem wide measure.
 - **Two tones do the hierarchy.** The point in ink, what follows in muted, often in the same sentence or headline. One weight (400) for words; 500 only for `strong`, 600 only for the wordmark.
 - **Monospace for details.** Nav links, dates, versions, platforms, captions and the footer are set in the system monospace, small and uppercase where they label something.
-- **Soft, round surfaces.** Large rounded cards on a slightly lighter surface, pill buttons, and one soft orange glow for the card that matters most. No shadows; the glow is the only gradient besides product pictures.
+- **Soft, round surfaces.** Large rounded cards on a slightly lighter surface, pill buttons, and one soft blue glow for the card that matters most. No shadows; the glow is the only gradient besides product pictures.
 
 ## Type
 
@@ -31,15 +31,15 @@ Sentence case everywhere. Headlines balance; paragraphs wrap pretty.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--ds-canvas` | #111311 | Page |
-| `--ds-ink` | #f1f1ee | Text that matters |
-| `--ds-muted` | #8c8e89 | Supporting text, section headings, labels |
-| `--ds-faint` | #5e605c | Placeholders only |
-| `--ds-rule` | #262826 | Hairlines |
-| `--ds-surface` / `--ds-edge` | #1a1c1a / #222422 | Cards, pictures, code |
-| `--ds-accent` / `--ds-accent-text` | #f56300 / #ff7a2e | Focus ring; one accent phrase (`.ds-accent`) |
-| `--ds-action` / `--ds-on-action` | #efefec / #111311 | The light pill button |
-| `--ds-glow-a/b/c`, `--ds-glow-base` | oranges and a plum | `.ds-panel[data-tone="glow"]` |
+| `--ds-canvas` | #0e0e0e | Page |
+| `--ds-ink` | #f5f5f5 | Text that matters |
+| `--ds-muted` | #a1a1a1 | Supporting text, section headings, labels |
+| `--ds-faint` | #717171 | Placeholders only |
+| `--ds-rule` | #212121 | Hairlines |
+| `--ds-surface` / `--ds-edge` | #141414 / #1a1a1a | Cards, pictures, code |
+| `--ds-accent` / `--ds-accent-text` | #0090ff / #33a6ff | Focus ring; one accent phrase (`.ds-accent`) |
+| `--ds-action` / `--ds-on-action` | #f5f5f5 / #0e0e0e | The light pill button |
+| `--ds-glow-a/b/c`, `--ds-glow-base` | blues and an indigo | `.ds-panel[data-tone="glow"]` |
 
 - **Muted continues a thought.** Lead with the point in ink, follow in `<span class="ds-muted">`, in paragraphs and in headlines alike.
 - **The accent is scarce.** At most one phrase per page, and never on links or buttons.
