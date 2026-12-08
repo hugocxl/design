@@ -199,6 +199,7 @@ body:has(> .ds) { margin: 0 }
     var(--ds-ember-base);
 }
 .ds-panel:is([data-tone="glow"], [data-tone="ember"]) :is(h1, h2) .ds-muted { color: rgb(255 255 255 / .72) }
+.ds-panel:is([data-tone="glow"], [data-tone="ember"]) :is(.ds-label, .ds-mono) { color: rgb(255 255 255 / .86) }
 .ds-panel:is([data-tone="glow"], [data-tone="ember"]) .ds-more { color: var(--ds-on-action); background: rgb(255 255 255 / .9) }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a.ds-panel { transition: transform 400ms cubic-bezier(.2, .7, .2, 1) }

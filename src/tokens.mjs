@@ -22,10 +22,10 @@ export const color = {
     'glow-b': '#2a2f8f',
     'glow-c': '#0058c4',
     'glow-base': '#0077e0',
-    'ember-a': '#ffb35c',
+    'ember-a': '#ff9640',
     'ember-b': '#8f2a1a',
     'ember-c': '#d9480f',
-    'ember-base': '#e8650a',
+    'ember-base': '#e2580a',
   },
   dark: {
     canvas: '#0e0e0e',
@@ -44,10 +44,10 @@ export const color = {
     'glow-b': '#2a2f8f',
     'glow-c': '#0058c4',
     'glow-base': '#0077e0',
-    'ember-a': '#ffb35c',
+    'ember-a': '#ff9640',
     'ember-b': '#8f2a1a',
     'ember-c': '#d9480f',
-    'ember-base': '#e8650a',
+    'ember-base': '#e2580a',
   },
 };
 
