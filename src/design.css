@@ -163,7 +163,8 @@ body:has(> .ds) { margin: 0 }
 .ds-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--ds-space-2) }
 .ds-split.ds-wide { margin-top: 0 }
 /* A panel: a tall rounded card with a label on top, words in the middle and actions at the foot.
-   data-tone="glow" paints it with the soft gradient. A panel can be a link. */
+   data-tone="glow" paints it with the soft blue gradient, data-tone="ember" with the orange one,
+   for contrast beside a glow panel. A panel can be a link. */
 .ds-panel {
   position: relative;
   display: flex;
@@ -189,8 +190,16 @@ body:has(> .ds) { margin: 0 }
     radial-gradient(45% 45% at 25% 92%, var(--ds-glow-c) 0%, transparent 70%),
     var(--ds-glow-base);
 }
-.ds-panel[data-tone="glow"] :is(h1, h2) .ds-muted { color: rgb(255 255 255 / .72) }
-.ds-panel[data-tone="glow"] .ds-more { color: var(--ds-on-action); background: rgb(255 255 255 / .9) }
+.ds-panel[data-tone="ember"] {
+  border-color: transparent;
+  background:
+    radial-gradient(60% 55% at 12% 8%, var(--ds-ember-a) 0%, transparent 70%),
+    radial-gradient(55% 60% at 92% 96%, var(--ds-ember-b) 0%, transparent 70%),
+    radial-gradient(45% 45% at 25% 92%, var(--ds-ember-c) 0%, transparent 70%),
+    var(--ds-ember-base);
+}
+.ds-panel:is([data-tone="glow"], [data-tone="ember"]) :is(h1, h2) .ds-muted { color: rgb(255 255 255 / .72) }
+.ds-panel:is([data-tone="glow"], [data-tone="ember"]) .ds-more { color: var(--ds-on-action); background: rgb(255 255 255 / .9) }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a.ds-panel { transition: transform 400ms cubic-bezier(.2, .7, .2, 1) }
   a.ds-panel:hover { transform: scale(.995) }

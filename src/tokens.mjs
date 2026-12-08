@@ -4,7 +4,7 @@
 
 export const color = {
   // Dark only: near-black, white ink and neutral greys, one blue accent, and the four colors of
-  // the soft glow. Light carries the same values so every theme resolves to the dark look.
+  // each soft gradient: the blue glow and the orange ember. Light carries the same values so every theme resolves to the dark look.
   light: {
     canvas: '#0e0e0e',
     ink: '#f5f5f5',
@@ -22,6 +22,10 @@ export const color = {
     'glow-b': '#2a2f8f',
     'glow-c': '#0058c4',
     'glow-base': '#0077e0',
+    'ember-a': '#ffb35c',
+    'ember-b': '#8f2a1a',
+    'ember-c': '#d9480f',
+    'ember-base': '#e8650a',
   },
   dark: {
     canvas: '#0e0e0e',
@@ -40,6 +44,10 @@ export const color = {
     'glow-b': '#2a2f8f',
     'glow-c': '#0058c4',
     'glow-base': '#0077e0',
+    'ember-a': '#ffb35c',
+    'ember-b': '#8f2a1a',
+    'ember-c': '#d9480f',
+    'ember-base': '#e8650a',
   },
 };
 

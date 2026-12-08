@@ -8,7 +8,7 @@ The rules of `@hugocxl/design`, for product pages, docs and the personal site. W
 - **Prose first.** A 37rem column of large prose (20px), read top to bottom. Pictures, panels and galleries break out to the 62rem wide measure.
 - **Two tones do the hierarchy.** The point in ink, what follows in muted, often in the same sentence or headline. One weight (400) for words; 500 only for `strong`, 600 only for the wordmark.
 - **Monospace for details.** Nav links, dates, versions, platforms, captions and the footer are set in the system monospace, small and uppercase where they label something.
-- **Soft, round surfaces.** Large rounded cards on a slightly lighter surface, pill buttons, and one soft blue glow for the card that matters most. No shadows; the glow is the only gradient besides product pictures.
+- **Soft, round surfaces.** Large rounded cards on a slightly lighter surface, pill buttons, one soft blue glow for the card that matters most, and an orange ember for a second card that needs contrast beside it. No shadows; the glow and the ember are the only gradients besides product pictures.
 
 ## Type
 
@@ -40,6 +40,7 @@ Sentence case everywhere. Headlines balance; paragraphs wrap pretty.
 | `--ds-accent` / `--ds-accent-text` | #0090ff / #33a6ff | Focus ring; one accent phrase (`.ds-accent`) |
 | `--ds-action` / `--ds-on-action` | #f5f5f5 / #0e0e0e | The light pill button |
 | `--ds-glow-a/b/c`, `--ds-glow-base` | blues and an indigo | `.ds-panel[data-tone="glow"]` |
+| `--ds-ember-a/b/c`, `--ds-ember-base` | oranges and a deep red | `.ds-panel[data-tone="ember"]`, contrast beside a glow panel |
 
 - **Muted continues a thought.** Lead with the point in ink, follow in `<span class="ds-muted">`, in paragraphs and in headlines alike.
 - **The accent is scarce.** At most one phrase per page, and never on links or buttons.
@@ -75,7 +76,7 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 | `ds-label`, `ds-mono` | `span` | Mono detail (inline, block) |
 | `ds-wide` | any | Breaks out to the wide measure |
 | `ds-split` | `section` | Two `.ds-panel`s side by side (wide; one column on phones) |
-| `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow"` |
+| `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow"` (blue) or `"ember"` (orange) |
 | `ds-bento` | `div` in `main` | Near full-width grid of tiles, 12 columns, 8px apart; widens the masthead and footer to match |
 | `ds-tile` | `section`/`div` | Rounded surface tile, 6 columns (`data-span="4|5|7|8|12"`). Words sit at its foot; a lone `figure` fills it; a `figure` before words bleeds to its top at 3:2. `data-kind="hero"` fills the first screen |
 | `ds-features` | `ul` in a tile | Four across, centered: `li > .ds-icon + h3 + p` |

@@ -5,7 +5,7 @@ description: Use @hugocxl/design for the look of every @hugocxl website, product
 
 # @hugocxl/design
 
-A tiny web design system, dark only: near-black `#0e0e0e`, white ink and neutral greys, the system UI font at one weight, monospace details, pill buttons, rounded panels with one soft blue glow, one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
+A tiny web design system, dark only: near-black `#0e0e0e`, white ink and neutral greys, the system UI font at one weight, monospace details, pill buttons, rounded panels with a soft blue glow and an orange ember, one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
 
 ## Load it
 
@@ -48,7 +48,7 @@ Docs and changelog pages replace the hero with `<hgroup class="ds-title"><h1>Doc
 
 ## Classes
 
-`ds` · `ds-masthead` · `ds-wordmark` · `ds-theme` · `ds-column` · `ds-opening` · `ds-hero` · `ds-eyebrow` · `ds-accent` · `ds-actions` · `ds-button` · `ds-more` · `ds-title` · `ds-meta` · `ds-section` · `ds-muted` · `ds-label` · `ds-wide` · `ds-media` · `ds-caption` · `ds-mono` · `ds-split` + `ds-panel[data-tone=glow]` (two tall cards) · `ds-icons` (app icons) · `ds-gallery` (rounded screenshots, `li[data-span=2]`) · `ds-rows` (`li > img? + div > p + .ds-mono`, `[data-kind=dates]`) · `ds-list` · `ds-shelf` (products on square cards) · `ds-bento` + `ds-tile[data-span=4|5|7|8|12][data-kind=hero]` (app page tiles) · `ds-features` (`li > .ds-icon + h3 + p`) · `ds-cta` (closing row) · `ds-grid[data-columns=2|3|4]` (`li > h3 + p`) · `ds-index` (`li > span.ds-label + h3 + p`) · `ds-table` · `ds-table-scroll` · `ds-code` (`pre > code` + `button`) · `ds-footer` · `ds-icon` · `ds-vector` · `ds-visually-hidden`.
+`ds` · `ds-masthead` · `ds-wordmark` · `ds-theme` · `ds-column` · `ds-opening` · `ds-hero` · `ds-eyebrow` · `ds-accent` · `ds-actions` · `ds-button` · `ds-more` · `ds-title` · `ds-meta` · `ds-section` · `ds-muted` · `ds-label` · `ds-wide` · `ds-media` · `ds-caption` · `ds-mono` · `ds-split` + `ds-panel[data-tone=glow|ember]` (two tall cards) · `ds-icons` (app icons) · `ds-gallery` (rounded screenshots, `li[data-span=2]`) · `ds-rows` (`li > img? + div > p + .ds-mono`, `[data-kind=dates]`) · `ds-list` · `ds-shelf` (products on square cards) · `ds-bento` + `ds-tile[data-span=4|5|7|8|12][data-kind=hero]` (app page tiles) · `ds-features` (`li > .ds-icon + h3 + p`) · `ds-cta` (closing row) · `ds-grid[data-columns=2|3|4]` (`li > h3 + p`) · `ds-index` (`li > span.ds-label + h3 + p`) · `ds-table` · `ds-table-scroll` · `ds-code` (`pre > code` + `button`) · `ds-footer` · `ds-icon` · `ds-vector` · `ds-visually-hidden`.
 
 ## React
 
@@ -61,7 +61,7 @@ import { Page, Masthead, Hero, Title, Section, Button, Figure, Grid, Index, Foot
 
 ## Rules
 
-- Dark only; the theme switch is hidden. Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients (the glow panel is the one gradient).
+- Dark only; the theme switch is hidden. Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients (the glow and ember panels are the only gradients).
 - One accent phrase per screen; links are underlined text, never accent-colored.
 - One light pill per row; at most three nav links (mono words, icons only on phones), then one pill page link.
 - Sentence case, plain words, no exclamation marks or emoji.
