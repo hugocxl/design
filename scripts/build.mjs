@@ -69,6 +69,7 @@ const theme = [
   ...Object.keys(tokens.radius).map(key => [`--radius-${key}`, `var(${cssName('radius', key)})`]),
   ['--container-measure', 'var(--ds-measure)'],
   ['--container-wide', 'var(--ds-wide)'],
+  ['--container-container', 'var(--ds-container)'],
   ['--ease-ds', 'cubic-bezier(.25, .1, .25, 1)'],
 ];
 writeFileSync(dist('tailwind.css'), `${banner}/* Use after \`@import "tailwindcss";\`. Add \`@import "@hugocxl/design/css";\` too for the ds-* classes. */

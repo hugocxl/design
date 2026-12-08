@@ -2,7 +2,8 @@
    pill buttons and large rounded surfaces, some with a soft glow. Dark only. */
 
 /* ─── Shell and layout ───────────────────────────────────────────────── */
-/* Put .ds on <body> (or on the outermost element of the page) with data-layout="plain". */
+/* Put .ds on <body> (or on the outermost element of the page) with data-layout="plain", or
+   data-layout="contained" for one width throughout (see the end of this section). */
 html:has(> body.ds), html:has(> body > .ds) { background: var(--ds-canvas); color-scheme: dark }
 body:has(> .ds) { margin: 0 }
 .ds {
@@ -30,6 +31,14 @@ body:has(> .ds) { margin: 0 }
   width: min(100cqw, var(--ds-wide));
   margin-block: var(--ds-space-7);
   margin-inline: calc((100% - min(100cqw, var(--ds-wide))) / 2);
+}
+/* The contained layout: the masthead, the column, every wide block, the tiles and the footer
+   share one width, --ds-container, centered, with the gutter on small screens. The masthead,
+   tile and footer rules below read these. Listed with :has(.ds-bento) so it also wins over the
+   tile page's wider measure. */
+.ds[data-layout="contained"], .ds[data-layout="contained"]:has(.ds-bento) {
+  --ds-measure: var(--ds-container);
+  --ds-wide: var(--ds-container);
 }
 
 /* ─── Text ───────────────────────────────────────────────────────────── */
@@ -90,6 +99,9 @@ body:has(> .ds) { margin: 0 }
   -webkit-backdrop-filter: saturate(160%) blur(20px);
   backdrop-filter: saturate(160%) blur(20px);
 }
+/* Contained: measured from the body (100% + both gutters) rather than 100vw, so a classic
+   scrollbar can't shift the bar off the column's edges. */
+.ds[data-layout="contained"] .ds-masthead { padding-inline: max(var(--ds-gutter), calc((100% + 2 * var(--ds-gutter) - var(--ds-container)) / 2)) }
 .ds-masthead a { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-ink); text-decoration: none; white-space: nowrap }
 .ds .ds-wordmark { color: var(--ds-ink); font: 600 1.0625rem/1 var(--ds-sans); letter-spacing: -.02em; text-decoration: none }
 .ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-6); margin-left: auto }
@@ -264,6 +276,13 @@ body:has(> .ds) { margin: 0 }
 }
 /* On a tile page the masthead and footer line up with the words inside the tiles. */
 .ds:has(.ds-bento) { --ds-wide: calc(min(100vw, 90rem) - 2 * var(--ds-space-2) - 2 * clamp(var(--ds-space-6), 4.5vw, var(--ds-space-8))) }
+/* Contained: the grid takes the container width, its outer edges on the masthead's and footer's,
+   and becomes the query container, so the tiles lay out for that width (one per row at 45rem). */
+.ds[data-layout="contained"] .ds-bento {
+  --ds-bento: min(100%, var(--ds-container));
+  container-type: inline-size;
+  margin-inline: auto;
+}
 .ds-tile {
   position: relative;
   grid-column: span 6;

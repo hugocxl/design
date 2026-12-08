@@ -42,6 +42,8 @@ A tiny web design system, dark only: near-black `#0e0e0e`, white ink and neutral
 </body>
 ```
 
+`data-layout="contained"` instead of `"plain"` gives the masthead, column, every `.ds-wide` block, `.ds-bento` tiles and the footer one width, `--ds-container` (45rem); the personal site uses it. Don't fake it with inline `--ds-measure`/`--ds-wide` overrides.
+
 Docs and changelog pages replace the hero with `<hgroup class="ds-title"><h1>Docs</h1><p>Subline</p></hgroup>` and optional `<ul class="ds-meta"><li class="ds-label">Version 1.2.0</li></ul>`.
 
 ## Classes
@@ -55,7 +57,7 @@ import '@hugocxl/design/css';
 import { Page, Masthead, Hero, Title, Section, Button, Figure, Grid, Index, Footer, ThemeToggle, themeScript } from '@hugocxl/design/react';
 ```
 
-`Page({ masthead, footer, children })` wraps children in `main > article.ds-column.ds-opening`. `Masthead({ wordmark, href, links: [{ label, href, icon, current }], pageLink, theme })`. `Hero({ eyebrow, title, lead, actions })`. `Button({ href, variant: 'primary' | 'more', icon })`. `Figure({ src, alt, width, height, caption, wide })`. `Grid({ columns, items: [{ title, description, href, visual }] })`. `Index({ items: [{ label, title, href, description }] })`. `Footer({ start, end })` defaults to the standard footer. Put `themeScript` inline in `<head>`.
+`Page({ masthead, footer, layout: 'plain' | 'contained', children })` wraps children in `main > article.ds-column.ds-opening`. `Masthead({ wordmark, href, links: [{ label, href, icon, current }], pageLink, theme })`. `Hero({ eyebrow, title, lead, actions })`. `Button({ href, variant: 'primary' | 'more', icon })`. `Figure({ src, alt, width, height, caption, wide })`. `Grid({ columns, items: [{ title, description, href, visual }] })`. `Index({ items: [{ label, title, href, description }] })`. `Footer({ start, end })` defaults to the standard footer. Put `themeScript` inline in `<head>`.
 
 ## Rules
 

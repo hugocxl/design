@@ -46,6 +46,8 @@ npm install @hugocxl/design
 </body>
 ```
 
+For one width throughout (masthead, prose, wide blocks, tiles and footer all at `--ds-container`, 45rem), use `<body class="ds" data-layout="contained">`; [examples/contained.html](examples/contained.html) shows it.
+
 `theme.js` goes in `<head>` as a classic script: it applies the stored or system theme before paint and makes any `[data-ds-theme]` button toggle it. `design.js` (optional) adds the masthead hairline on scroll and `.ds-code` copy buttons. Without JavaScript the page still follows `prefers-color-scheme`.
 
 ## Tailwind v4
@@ -60,7 +62,7 @@ npm install @hugocxl/design
 <p class="bg-canvas text-muted font-sans text-lead p-space-4 rounded-media max-w-measure">…</p>
 ```
 
-Theme keys: `--color-{canvas,ink,muted,faint,rule,surface,edge,accent,accent-text,action,on-action,material}`, `--font-{sans,mono}`, `--text-{display,title,heading,lead,reading,small,control,label,code}`, `--spacing-space-{1..10}`, `--spacing-{target,bar}`, `--radius-{control,media,pill}`, `--container-{measure,wide}`. The `dark:` variant matches `[data-theme=dark]`.
+Theme keys: `--color-{canvas,ink,muted,faint,rule,surface,edge,accent,accent-text,action,on-action,material}`, `--font-{sans,mono}`, `--text-{display,title,heading,lead,reading,small,control,label,code}`, `--spacing-space-{1..10}`, `--spacing-{target,bar}`, `--radius-{control,media,pill}`, `--container-{measure,wide,container}`. The `dark:` variant matches `[data-theme=dark]`.
 
 ## React
 

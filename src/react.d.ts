@@ -18,6 +18,8 @@ export declare function ThemeToggle(props: ThemeToggleProps): ReactNode;
 export interface PageProps extends ComponentPropsWithoutRef<'div'> {
   masthead?: ReactNode;
   footer?: ReactNode;
+  /** "contained" gives the masthead, column, wide blocks, tiles and footer one width, --ds-container. */
+  layout?: 'plain' | 'contained';
   /** Rendered inside main > article.ds-column.ds-opening. */
   children?: ReactNode;
 }

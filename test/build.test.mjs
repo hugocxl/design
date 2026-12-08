@@ -87,7 +87,7 @@ test('design.css ships the documented class vocabulary', () => {
 test('tailwind.css maps the tokens into a Tailwind v4 theme', () => {
   const css = read('dist/tailwind.css');
   assert.match(css, /@theme inline \{/);
-  for (const name of ['--color-canvas', '--color-ink', '--color-accent', '--font-sans', '--font-mono', '--text-display', '--spacing-space-4', '--radius-media', '--container-measure']) {
+  for (const name of ['--color-canvas', '--color-ink', '--color-accent', '--font-sans', '--font-mono', '--text-display', '--spacing-space-4', '--radius-media', '--container-measure', '--container-wide', '--container-container']) {
     assert.ok(css.includes(`${name}:`), name);
   }
 });
@@ -118,11 +118,25 @@ test('React components render the ds-* markup', async () => {
     'class="ds-section"', 'class="ds-index"', 'class="ds-grid" data-columns="2"', 'class="ds-footer"', 'Hugo Corta']) {
     assert.ok(html.includes(needle), `missing ${needle}`);
   }
+  assert.ok(renderToStaticMarkup(h(ui.Page, { layout: 'contained' })).includes('data-layout="contained"'));
 });
 
-test('the example page only uses classes design.css defines', () => {
+test('the example pages only use classes design.css defines', () => {
   const css = read('dist/design.css');
-  const html = read('examples/index.html');
-  const used = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c.startsWith('ds')));
-  for (const name of used) assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), `${name} used by the example but not defined`);
+  for (const file of ['examples/index.html', 'examples/contained.html']) {
+    const html = read(file);
+    const used = new Set([...html.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c.startsWith('ds')));
+    for (const name of used) assert.match(css, new RegExp(`\\.${name}(?![\\w-])`), `${name} used by ${file} but not defined`);
+  }
+});
+
+test('the contained layout gives every block one width, --ds-container', async () => {
+  const { tokens } = await import('@hugocxl/design/tokens');
+  assert.equal(tokens.layout.container, '45rem');
+  const css = read('dist/design.css');
+  assert.match(css, /--ds-container: 45rem;/);
+  // Wins over the tile page's wider measure, which comes later in the file.
+  assert.match(css, /\.ds\[data-layout="contained"\]:has\(\.ds-bento\) \{\s*--ds-measure: var\(--ds-container\);\s*--ds-wide: var\(--ds-container\);/);
+  assert.match(css, /\.ds\[data-layout="contained"\] \.ds-masthead \{ padding-inline: [^}]*var\(--ds-container\)/);
+  assert.match(css, /\.ds\[data-layout="contained"\] \.ds-bento \{\s*--ds-bento: min\(100%, var\(--ds-container\)\);/);
 });

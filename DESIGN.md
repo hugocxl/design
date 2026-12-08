@@ -51,11 +51,14 @@ Spacing steps `--ds-space-1…10`: 4, 8, 12, 16, 20, 32, 40, 56, 80, 128px. Sect
 
 Radii: `--ds-radius-media` 24px (panels, pictures, tiles), `--ds-radius-control` 16px (code), `--ds-radius-pill` (buttons). The bar is `--ds-bar` (64px).
 
+Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead and footer `--ds-wide` (62rem). `data-layout="contained"` replaces both with one width, `--ds-container` (45rem, 720px).
+
 ## Classes
 
 | Class | Element | Purpose |
 | --- | --- | --- |
 | `ds` + `data-layout="plain"` | `body` | Canvas, type, gutter |
+| `ds` + `data-layout="contained"` | `body` | Same, and one width for everything: the masthead's contents, the column, every `.ds-wide` block, `.ds-bento` and the footer share `--ds-container`, centered, with the gutter on small screens. Tiles lay out for that width, one per row at 45rem. Keep the masthead and footer direct children of `body` |
 | `ds-masthead` | `header` | Sticky bar: wordmark, up to three mono links on the right, one pill |
 | `ds-wordmark` | `a` | The name, 600 |
 | `ds-column ds-opening` | `article` | The prose column |
@@ -95,7 +98,7 @@ Radii: `--ds-radius-media` 24px (panels, pictures, tiles), `--ds-radius-control`
 
 ## Page recipes
 
-**Personal site.** A `.ds-split.ds-wide` opening: a plain panel about the person and a glow panel leading to the work. Then sections of prose: about, experience (`.ds-rows[data-kind="dates"]`), projects, apps (`.ds-gallery.ds-wide` of screenshots, then `.ds-rows` with icons), free tools, open source (`.ds-list`), gear (`.ds-shelf.ds-wide`), contact.
+**Personal site.** `<body class="ds" data-layout="contained">`, so every page, the app pages' tiles included, sits in one 720px container. A `.ds-split.ds-wide` opening: a plain panel about the person and a glow panel leading to the work. Then sections of prose: about, experience (`.ds-rows[data-kind="dates"]`), projects, apps (`.ds-gallery.ds-wide` of screenshots, then `.ds-rows` with icons), free tools, open source (`.ds-list`), gear (`.ds-shelf.ds-wide`), contact.
 
 **Product home.** Masthead (wordmark, Docs and Changelog, a pill). Hero: eyebrow = product name, a two-tone headline, a muted lead, a light pill to download and a soft pill to the docs. A `.ds-gallery.ds-wide` of real screenshots on soft backdrops. Then 4–7 sections, each a muted `h2` and one or two prose paragraphs. Close with a "Get <Product>" section. Footer.
 

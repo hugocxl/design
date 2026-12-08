@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contained layout · @hugocxl/design specimen</title>
+  <meta name="description" content="A specimen of the contained layout: the masthead, prose, wide blocks, tiles and footer share one width.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/design.css">
+  <script type="module" src="../dist/design.js"></script>
+</head>
+<body class="ds" data-layout="contained">
+  <header class="ds-masthead">
+    <a class="ds-wordmark" href="./">Hugo Corta</a>
+    <nav aria-label="Main"><a href="#apps">Apps</a><a href="#about">About</a></nav>
+    <a href="#contact">Subscription</a>
+  </header>
+  <main>
+    <article class="ds-column ds-opening">
+      <section class="ds-split ds-wide">
+        <div class="ds-panel">
+          <span class="ds-label">About</span>
+          <h1>I build native apps for the Mac. <span class="ds-muted">Small tools, made with care.</span></h1>
+        </div>
+        <a class="ds-panel" data-tone="glow" href="#apps">
+          <span class="ds-label">Apps</span>
+          <h2>See the work. <span class="ds-muted">Apps for the Mac and iPhone.</span></h2>
+        </a>
+      </section>
+      <section class="ds-section" id="about">
+        <h2>About</h2>
+        <p>Every block on this page shares <span class="ds-accent">one width.</span> <span class="ds-muted">The masthead, the prose, the wide blocks, the tiles and the footer line up on the same edges.</span></p>
+      </section>
+      <section class="ds-section" id="apps">
+        <h2>Apps</h2>
+        <ul class="ds-gallery ds-wide">
+          <li data-span="2"><figure><img src="assets/tab-window.png" alt="Tab with four panes"></figure></li>
+          <li><figure><img src="assets/tab-window.png" alt="Tab"></figure></li>
+          <li><figure><img src="assets/tab-window.png" alt="Tab"></figure></li>
+        </ul>
+      </section>
+    </article>
+    <div class="ds-bento">
+      <section class="ds-tile" data-span="7"><figure><img src="assets/tab-window.png" alt="Tab"></figure></section>
+      <section class="ds-tile" data-span="5"><h2>Tiles take the same width. <span class="ds-muted">At 45rem they stack one per row.</span></h2></section>
+      <section class="ds-cta" id="contact"><h2>Get in touch. <span class="ds-muted">I read every message.</span></h2><p class="ds-actions"><a class="ds-button" href="#">Write to me</a></p></section>
+    </div>
+  </main>
+  <footer class="ds-footer">
+    <a class="ds-wordmark" href="./">Hugo Corta</a>
+    <hr>
+    <ul><li><a href="https://github.com/hugocxl">GitHub</a></li><li>© 2026</li></ul>
+  </footer>
+</body>
+</html>

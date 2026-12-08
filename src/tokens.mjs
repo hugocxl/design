@@ -87,6 +87,8 @@ export const layout = {
   bar: '4rem',
   measure: '37rem',
   wide: '62rem',
+  // data-layout="contained": one width for the masthead, prose, wide blocks, tiles and footer.
+  container: '45rem',
 };
 
 export const motion = {

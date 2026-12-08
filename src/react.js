@@ -31,8 +31,8 @@ export function ThemeToggle({ label = 'Switch theme', children, className, ...re
 }
 
 // The whole page: masthead, main > article.ds-column.ds-opening > children, footer.
-export function Page({ masthead, footer, children, className, ...rest }) {
-  return h('div', { className: cx('ds', className), 'data-layout': 'plain', ...rest },
+export function Page({ masthead, footer, children, className, layout = 'plain', ...rest }) {
+  return h('div', { className: cx('ds', className), 'data-layout': layout, ...rest },
     masthead,
     h('main', null, h('article', { className: 'ds-column ds-opening' }, children)),
     footer);
