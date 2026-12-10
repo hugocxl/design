@@ -4,11 +4,11 @@ The rules of `@hugocxl/design`, for product pages, docs and the personal site. W
 
 ## Principles
 
-- **Dark, quiet, exact.** A near-black page, white ink and neutral greys. One blue accent, used sparingly. No light theme.
-- **Prose first.** A 37rem column of large prose (20px), read top to bottom. Pictures, panels and galleries break out to the 62rem wide measure.
-- **Two tones do the hierarchy.** The point in ink, what follows in muted, often in the same sentence or headline. One weight (400) for words; 500 only for `strong`, 600 only for the wordmark.
-- **Monospace for details.** Nav links, dates, versions, platforms, captions and the footer are set in the system monospace, small and uppercase where they label something.
-- **Soft, round surfaces.** Large rounded cards on a slightly lighter surface, pill buttons, one soft blue glow for the card that matters most, and an orange ember for a second card that needs contrast beside it. No shadows; the glow and the ember are the only gradients besides product pictures.
+- **Light and dark, quiet, exact.** A white or near-black page, one ink and neutral greys. The theme follows the system until the visitor picks one with `.ds-theme`. One blue accent, used sparingly.
+- **Cards and words.** Pages are a grid of large rounded cards set 6px apart (`.ds-bento`), with full-width text sections on the canvas between rows of cards. Cards vary in size; not every idea needs a card.
+- **Two tones do the hierarchy.** The point in ink, what follows in muted, often in the same sentence. One weight (400) for every word, at one fluid prose size for almost everything; headings are larger, never bolder. 500 only for `strong` and the wordmark.
+- **Monospace for details.** Dates, versions, platforms, captions and the footer are set in the system monospace, small, in sentence case.
+- **Soft, round surfaces.** Cards on a slightly darker (light) or lighter (dark) surface, no borders and no shadows. One soft blue glow for the card that matters most, an orange ember for contrast, and an ink card that stays dark in both themes for a statement. The glow and the ember are the only gradients besides product pictures.
 
 ## Type
 
@@ -16,41 +16,45 @@ The system UI font for every word (`--ds-sans`); the system monospace (`--ds-mon
 
 | Role | Token | Where |
 | --- | --- | --- |
-| Display | `--ds-size-display` (36–52px) | `.ds-hero h1`, two tones, once per page |
-| Title | `--ds-size-title` (36px) | `.ds-title h1` on docs, changelog, legal pages |
-| Panel | `--ds-size-panel` (26–34px) | Headlines inside `.ds-panel` |
-| Prose | `--ds-size-prose` (20px/1.36) | Section paragraphs, rows, index entries |
-| Heading | `--ds-size-heading` (20px), muted | `.ds-section > h2`: a quiet label, not a headline |
-| Reading | `--ds-size-reading` (16px) | Captions under products, tiles, tables |
-| Label | `--ds-size-label` (13px), mono | `.ds-label`, `.ds-mono`, nav, footer, eyebrow |
-| Control | `--ds-size-control` (16px) | Buttons |
+| Display | `--ds-size-display` (34–48px/1.06, -.035em) | The opening headline (`.ds-hero h1`, hero tile `h1`): the point, then a second line in soft ink (60%) |
+| Title | `--ds-size-title` (about 30px/1.15, -.02em) | `.ds-title h1` on docs and legal pages, `.ds-cta h2` |
+| Panel | `--ds-size-panel` (prose × 1.3/1.15, -.02em) | Card headings (`.ds-tile h2`, `.ds-panel h2`) |
+| Prose | `--ds-size-prose` (17–24.6px, 21px at 1440px; /1.3, -.01em) | Section paragraphs, leads, the text in cards, rows, index entries |
+| Heading | `--ds-size-heading` (= prose), faint | `.ds-section > h2`, `.ds-eyebrow`: a quiet label, not a headline |
+| Body | `--ds-size-body` (prose × .82) | `.ds-points`, `.ds-options`, `.ds-list`, index answers |
+| Reading | `--ds-size-reading` (16px) | The base size; captions and tables |
+| Small | `--ds-size-small` (14px/20px) | Masthead links and pill |
+| Label | `--ds-size-label` (13px) | `.ds-label`, `.ds-mono` and the footer in mono; `.ds-footnote` in sans |
+| Control | `--ds-size-control` (16px/20px) | Buttons |
 
-Sentence case everywhere. Headlines balance; paragraphs wrap pretty.
+Sentence case everywhere. Headlines balance; paragraphs wrap pretty. Prose measures about 30–34em.
 
 ## Color
 
-| Token | Value | Use |
+| Token | Light / dark | Use |
 | --- | --- | --- |
-| `--ds-canvas` | #0e0e0e | Page |
-| `--ds-ink` | #f5f5f5 | Text that matters |
-| `--ds-muted` | #a1a1a1 | Supporting text, section headings, labels |
-| `--ds-faint` | #717171 | Placeholders only |
-| `--ds-rule` | #212121 | Hairlines |
-| `--ds-surface` / `--ds-edge` | #141414 / #1a1a1a | Cards, pictures, code |
-| `--ds-accent` / `--ds-accent-text` | #0090ff / #33a6ff | Focus ring; one accent phrase (`.ds-accent`) |
-| `--ds-action` / `--ds-on-action` | #f5f5f5 / #0e0e0e | The light pill button |
+| `--ds-canvas` | #ffffff / #0e0e0e | Page |
+| `--ds-ink` | #0e0e0e / #f0f0f0 | Text that matters |
+| `--ds-muted` | #6b6b6b / #8a8a8a | Supporting text: ink mixed 58% into the canvas |
+| `--ds-faint` | #ababab / #6a6a6a | Section labels, the eyebrow |
+| `--ds-rule` | ink at 12% / 14% | Hairlines, frames of `.ds-options` |
+| `--ds-surface` / `--ds-edge` | #f2f2f1 / #181818 | Cards, pictures, code |
+| `--ds-accent` / `--ds-accent-text` | blue | Focus ring; one accent phrase (`.ds-accent`) |
+| `--ds-action` / `--ds-on-action` | ink / canvas | The main pill button |
+| `--ds-night`, `--ds-night-ink`, `--ds-night-muted` | the same in both | The ink card (`data-tone="ink"`) |
+| `--ds-aurora-*`, `--ds-meadow-*`, `--ds-peach-*` | the same in both | Pastel cards (`data-tone="aurora|meadow|peach"`) with dark text |
 | `--ds-glow-a/b/c`, `--ds-glow-base` | blues and an indigo | `.ds-panel[data-tone="glow"]` |
 | `--ds-ember-a/b/c`, `--ds-ember-base` | oranges and a deep red | `.ds-panel[data-tone="ember"]`, contrast beside a glow panel |
 
 - **Muted continues a thought.** Lead with the point in ink, follow in `<span class="ds-muted">`, in paragraphs and in headlines alike.
 - **The accent is scarce.** At most one phrase per page, and never on links or buttons.
-- **Dark only.** `theme.js` and `data-theme` still work, but both themes resolve to the same values and `.ds-theme` is hidden.
+- **Both themes.** `theme.js` in `<head>` follows `prefers-color-scheme` and remembers a choice made with a `[data-ds-theme]` button (`.ds-theme`). Every color token exists in both; pictures must read on either.
 
 ## Space and shape
 
-Spacing steps `--ds-space-1…10`: 4, 8, 12, 16, 20, 32, 40, 56, 80, 128px. Sections sit about 112px apart; paragraphs 20px.
+Spacing steps `--ds-space-1…10`: 4, 8, 12, 16, 20, 32, 40, 56, 80, 128px. Paragraphs sit 20px apart. Cards sit `--ds-gap` (6px) apart and 6px from the window's edge; their words are inset by `--ds-inset` (24–64px), and the masthead and footer line up with those words. The grid is at most `--ds-cards` (84rem) wide.
 
-Radii: `--ds-radius-media` 24px (panels, pictures, tiles), `--ds-radius-control` 16px (code), `--ds-radius-pill` (buttons). The bar is `--ds-bar` (64px).
+Radii: `--ds-radius-media` 22px (cards, pictures), `--ds-radius-control` 12px (code, option rows), `--ds-radius-pill` (buttons, chips). The bar is `--ds-bar` (64px).
 
 Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead and footer `--ds-wide` (62rem). `data-layout="contained"` replaces both with one width, `--ds-container` (45rem, 720px).
 
@@ -76,11 +80,15 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 | `ds-label`, `ds-mono` | `span` | Mono detail (inline, block) |
 | `ds-wide` | any | Breaks out to the wide measure |
 | `ds-split` | `section` | Two `.ds-panel`s side by side (wide; one column on phones) |
-| `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow"` (blue) or `"ember"` (orange) |
-| `ds-bento` | `div` in `main` | Near full-width grid of tiles, 12 columns, 8px apart; widens the masthead and footer to match |
-| `ds-tile` | `section`/`div` | Rounded surface tile, 6 columns (`data-span="4|5|7|8|12"`). Words sit at its foot; a lone `figure` fills it; a `figure` before words bleeds to its top at 3:2. `data-kind="hero"` fills the first screen |
-| `ds-features` | `ul` in a tile | Four across, centered: `li > .ds-icon + h3 + p` |
-| `ds-cta` | `section` in `ds-bento` | Closing row on the canvas: app icon, a two-tone `h2`, then `.ds-actions` |
+| `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow|ember|ink"` |
+| `ds-bento` | `div` in `main` | The card grid: 12 columns, 6px apart, up to 84rem; the masthead and footer line up with the words in the cards. A `.ds-section` inside runs full width on the canvas, between rows of cards |
+| `ds-tile` | `section`/`div`/`a` | A card, 6 columns (`data-span="3|4|5|7|8|9|12"`; full width under 56rem). Words at the top: optional icon `img` or `.ds-label`, `h2`, a muted `p`; a lead `p` first is ink with muted continuation. A trailing `.ds-actions` or `.ds-footnote` sits at the foot. A `figure` first bleeds to the top edge (3:2) and pushes the words down; a `figure` after the words bleeds to the bottom edge; a lone `figure` fills it. `data-kind="hero"` fills the first screen with a display `h1`, words at the foot. `data-tone="glow|ember|ink|aurora|meadow|peach"` (pastel tones: at most one or two per page, on what matters most). `data-layout="split"`: two columns with a hairline, a `div` (h2, p, actions) beside e.g. `.ds-points` |
+| `ds-points` | `ul` | Short claims: `li > (.ds-icon | img | svg.ds-vector | .ds-label)? + h3 + p`, hairlines between; `data-columns="2|3|4"` side by side without hairlines |
+| `ds-options` | `ul` | Framed rows: name on the left, a detail on the right (last child); `aria-current` marks one; `li > a` for links. Plans, accounts, downloads |
+| `ds-footnote` | `p` | Small muted line under a block |
+| `ds-chip` | `a` | Inline pill link with a small gradient dot, inside a sentence |
+| `ds-features` | `ul` in a tile | Four across: `li > .ds-icon + h3 + p` |
+| `ds-cta` | `section` in `ds-bento` | Closing row on the canvas: app icon, a two-line `h2`, then `.ds-actions` |
 | `ds-icons` | `span`/`ul` | A row of app icons |
 | `ds-gallery` | `ul` | Rounded pictures close together, 2 columns; `li[data-span="2"]` runs full width |
 | `ds-rows` | `ul`/`ol` | `li > img? + div > p + .ds-mono`; `data-kind="dates"` puts the date above |
@@ -99,11 +107,11 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 
 ## Page recipes
 
-**Personal site.** `<body class="ds" data-layout="contained">`, so every page, the app pages' tiles included, sits in one 720px container. A `.ds-split.ds-wide` opening: a plain panel about the person and a glow panel leading to the work. Then sections of prose: about, experience (`.ds-rows[data-kind="dates"]`), projects, apps (`.ds-gallery.ds-wide` of screenshots, then `.ds-rows` with icons), free tools, open source (`.ds-list`), gear (`.ds-shelf.ds-wide`), contact.
+**Personal site.** `<body class="ds" data-layout="plain">` and a `.ds-bento` on every page but the legal ones. The home page is words only: a hero tile with the one line about the person, a text section, a row of three tiles (one per role, the main one in glow), a split tile with points, an ink tile, a closing text section. Other pages alternate the same way: a hero tile, then text sections between rows of tiles of different sizes.
 
 **Product home.** Masthead (wordmark, Docs and Changelog, a pill). Hero: eyebrow = product name, a two-tone headline, a muted lead, a light pill to download and a soft pill to the docs. A `.ds-gallery.ds-wide` of real screenshots on soft backdrops. Then 4–7 sections, each a muted `h2` and one or two prose paragraphs. Close with a "Get <Product>" section. Footer.
 
-**App page.** `body` with tiles, no column. `.ds-bento`: a `data-kind="hero"` tile (4 columns: app icon, `h1` "Name." plus a muted line, a light pill and a soft pill, a platform label) beside an 8-column picture tile. Then rows of two tiles: a picture tile (7) beside a words tile (5), sides alternating, or a picture-over-words tile beside a picture tile (6 + 6). Words are one two-tone `h2` (title in ink, lead in muted) and an optional muted `p`. Then a 12-column tile with `.ds-features` (eight), support as a 12-column tile with `.ds-index`, and `.ds-cta`. Pictures are the app on a soft gradient wallpaper (Screencap's own), windows floating with one soft shadow, phones rising from the bottom edge.
+**App page.** `body` with tiles, no column. `.ds-bento`: a hero tile (app icon, `h1` "Name." plus a soft second line, a main and a soft pill, a platform label) beside or above a picture tile. Then text sections between rows of tiles: words over a picture that bleeds to the edge, pictures beside words, a split tile with points, `.ds-features`, support with `.ds-index`, and `.ds-cta`. Pictures are the app on a soft gradient wallpaper (Screencap's own), windows floating with one soft shadow, phones rising from the bottom edge.
 
 **Docs.** `.ds-title` (h1 "Docs" + subline), `.ds-meta`, then one section per topic with `id`s. Tables in `.ds-table-scroll`, commands in `.ds-code`.
 
@@ -115,8 +123,8 @@ Product pictures are real screenshots: a window with one soft shadow on a blurre
 
 ## Do not
 
-- Add fonts, shadows or light backgrounds. Site CSS may only use `--ds-*` values.
+- Add fonts, shadows or borders on cards. Site CSS may only use `--ds-*` values.
 - Use more than one accent phrase per page, or the accent for links and buttons.
-- Use bold for emphasis; use ink against muted instead.
+- Use bold for emphasis or for headings; use size and ink against muted instead.
 - Put more than one light pill in a row, or more than three nav links.
 - Use title case, exclamation marks or emoji.

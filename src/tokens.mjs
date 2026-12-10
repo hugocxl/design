@@ -3,21 +3,23 @@
 // Each key becomes a --ds-* custom property; see `cssName` below for the mapping.
 
 export const color = {
-  // Dark only: near-black, white ink and neutral greys, one blue accent, and the four colors of
-  // each soft gradient: the blue glow and the orange ember. Light carries the same values so every theme resolves to the dark look.
+  // Light and dark. Neutral greys around one ink; text hierarchy is two tones: ink for the point,
+  // muted (ink mixed 58% into the canvas) for what follows. Faint is a third, quieter grey for
+  // section labels and resting list rows. Surface is the card on the canvas. The blue glow and the
+  // orange ember are the same in both themes.
   light: {
-    canvas: '#0e0e0e',
-    ink: '#f5f5f5',
-    muted: '#a1a1a1',
-    faint: '#717171',
-    rule: '#212121',
-    surface: '#141414',
-    edge: '#1a1a1a',
-    accent: '#0090ff',
-    'accent-text': '#33a6ff',
-    action: '#f5f5f5',
-    'on-action': '#0e0e0e',
-    material: '#0e0e0ecc',
+    canvas: '#ffffff',
+    ink: '#0e0e0e',
+    muted: '#6b6b6b',
+    faint: '#ababab',
+    rule: '#0e0e0e1f',
+    surface: '#f2f2f1',
+    edge: '#0e0e0e14',
+    accent: '#0077e0',
+    'accent-text': '#0068c4',
+    action: '#0e0e0e',
+    'on-action': '#ffffff',
+    material: '#ffffffd9',
     'glow-a': '#5cb8ff',
     'glow-b': '#2a2f8f',
     'glow-c': '#0058c4',
@@ -26,20 +28,40 @@ export const color = {
     'ember-b': '#8f2a1a',
     'ember-c': '#d9480f',
     'ember-base': '#e2580a',
+    // Pastel tones (data-tone="aurora" | "meadow" | "peach"), the same in both themes, with dark text.
+    'aurora-a': '#7d8eee',
+    'aurora-b': '#c4aaf3',
+    'aurora-c': '#d991cf',
+    'aurora-d': '#ea6e4f',
+    'aurora-base': '#9b9cf0',
+    'meadow-a': '#7ccfd0',
+    'meadow-b': '#cfe8a8',
+    'meadow-c': '#8fc2ec',
+    'meadow-d': '#f2d48a',
+    'meadow-base': '#a6dccb',
+    'peach-a': '#fbd3a6',
+    'peach-b': '#f19aa9',
+    'peach-c': '#f7c98a',
+    'peach-d': '#e7799a',
+    'peach-base': '#f6b9a0',
+    // The always-dark card (data-tone="ink"), the same in both themes.
+    night: '#0a0a0a',
+    'night-ink': '#f0f0f0',
+    'night-muted': '#808080',
   },
   dark: {
     canvas: '#0e0e0e',
-    ink: '#f5f5f5',
-    muted: '#a1a1a1',
-    faint: '#717171',
-    rule: '#212121',
-    surface: '#141414',
-    edge: '#1a1a1a',
+    ink: '#f0f0f0',
+    muted: '#8a8a8a',
+    faint: '#6a6a6a',
+    rule: '#f0f0f024',
+    surface: '#181818',
+    edge: '#f0f0f012',
     accent: '#0090ff',
     'accent-text': '#33a6ff',
-    action: '#f5f5f5',
+    action: '#f0f0f0',
     'on-action': '#0e0e0e',
-    material: '#0e0e0ecc',
+    material: '#0e0e0ed9',
     'glow-a': '#5cb8ff',
     'glow-b': '#2a2f8f',
     'glow-c': '#0058c4',
@@ -48,6 +70,26 @@ export const color = {
     'ember-b': '#8f2a1a',
     'ember-c': '#d9480f',
     'ember-base': '#e2580a',
+    // Pastel tones (data-tone="aurora" | "meadow" | "peach"), the same in both themes, with dark text.
+    'aurora-a': '#7d8eee',
+    'aurora-b': '#c4aaf3',
+    'aurora-c': '#d991cf',
+    'aurora-d': '#ea6e4f',
+    'aurora-base': '#9b9cf0',
+    'meadow-a': '#7ccfd0',
+    'meadow-b': '#cfe8a8',
+    'meadow-c': '#8fc2ec',
+    'meadow-d': '#f2d48a',
+    'meadow-base': '#a6dccb',
+    'peach-a': '#fbd3a6',
+    'peach-b': '#f19aa9',
+    'peach-c': '#f7c98a',
+    'peach-d': '#e7799a',
+    'peach-base': '#f6b9a0',
+    // The always-dark card (data-tone="ink"), the same in both themes.
+    night: '#0a0a0a',
+    'night-ink': '#f0f0f0',
+    'night-muted': '#808080',
   },
 };
 
@@ -58,17 +100,20 @@ export const font = {
 };
 
 export const size = {
+  // One fluid text size carries almost everything: prose, leads, section labels and the words in
+  // cards (about 17px on a phone, 21px at 1440px, at most 24.6px). The rest derive from it.
+  prose: 'min(calc(.36vw + 1rem), 1.54rem)',
+  lead: 'min(calc(.36vw + 1rem), 1.54rem)',
+  heading: 'min(calc(.36vw + 1rem), 1.54rem)',
+  display: 'clamp(2.125rem, calc(1.25rem + 2.4vw), 3rem)',
+  title: 'max(calc(var(--ds-size-prose) * 1.4), min(calc(1.5vw + .5rem), 2.75rem))',
+  panel: 'calc(var(--ds-size-prose) * 1.3)',
+  body: 'calc(var(--ds-size-prose) * .82)',
   reading: '1rem',
-  display: 'clamp(2.25rem, calc(1.5rem + 2.4vw), 3.25rem)',
-  title: '2.25rem',
-  panel: 'clamp(1.625rem, calc(1.2rem + 1.3vw), 2.125rem)',
-  heading: '1.25rem',
-  prose: '1.25rem',
-  lead: '1.25rem',
-  small: '.9375rem',
+  small: '.875rem',
   control: '1rem',
   label: '.8125rem',
-  code: '.875rem',
+  code: '.8125rem',
 };
 
 export const space = {
@@ -85,8 +130,8 @@ export const space = {
 };
 
 export const radius = {
-  control: '1rem',
-  media: '1.5rem',
+  control: '.75rem',
+  media: '1.375rem',
   pill: '999px',
 };
 
@@ -97,6 +142,10 @@ export const layout = {
   wide: '62rem',
   // data-layout="contained": one width for the masthead, prose, wide blocks, tiles and footer.
   container: '45rem',
+  // Cards: 6px apart and 6px from the window's edge, up to --ds-cards wide, words inset by --ds-inset.
+  gap: '.375rem',
+  inset: 'clamp(1.5rem, 4.5vw, 4rem)',
+  cards: '84rem',
 };
 
 export const motion = {

@@ -1,10 +1,10 @@
-/* @hugocxl/design: near-black, one grotesk at regular weight, two-tone prose, monospace details,
-   pill buttons and large rounded surfaces, some with a soft glow. Dark only. */
+/* @hugocxl/design: one grotesk at regular weight, two tones of text, large rounded cards set 6px
+   apart, pill buttons and monospace details. Light and dark. */
 
 /* ─── Shell and layout ───────────────────────────────────────────────── */
 /* Put .ds on <body> (or on the outermost element of the page) with data-layout="plain", or
    data-layout="contained" for one width throughout (see the end of this section). */
-html:has(> body.ds), html:has(> body > .ds) { background: var(--ds-canvas); color-scheme: dark }
+html:has(> body.ds), html:has(> body > .ds) { background: var(--ds-canvas) }
 body:has(> .ds) { margin: 0 }
 .ds {
   --ds-gutter: clamp(1rem, 4vw, 2rem);
@@ -15,7 +15,7 @@ body:has(> .ds) { margin: 0 }
   color: var(--ds-ink);
   background: var(--ds-canvas);
   font: 400 var(--ds-size-reading)/1.5 var(--ds-sans);
-  letter-spacing: -.005em;
+  letter-spacing: -.01em;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -26,7 +26,7 @@ body:has(> .ds) { margin: 0 }
 .ds :where(img, svg, video) { max-width: 100% }
 /* The column is the prose measure; .ds-wide blocks break out to the wide measure. */
 .ds-column { max-width: var(--ds-measure); margin-inline: auto }
-.ds-opening { padding-top: clamp(var(--ds-space-5), 4vw, var(--ds-space-7)) }
+.ds-opening { padding-top: clamp(var(--ds-space-6), 6vw, var(--ds-space-9)) }
 .ds-wide {
   width: min(100cqw, var(--ds-wide));
   margin-block: var(--ds-space-7);
@@ -42,6 +42,7 @@ body:has(> .ds) { margin: 0 }
 }
 
 /* ─── Text ───────────────────────────────────────────────────────────── */
+/* One weight. Hierarchy is ink against muted, and size; never bold. */
 .ds :where(h1, h2, h3) { font: inherit; letter-spacing: inherit }
 .ds :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) + :where(p, ul, ol, .ds-code, .ds-table, .ds-table-scroll) { margin-top: var(--ds-space-5) }
 .ds p { text-wrap: pretty }
@@ -49,49 +50,53 @@ body:has(> .ds) { margin: 0 }
 /* Links read as the text around them, underlined faintly. The accent never means "clickable". */
 .ds a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: .2em }
 .ds a:hover { text-decoration-color: currentColor }
-.ds :where(code, kbd, samp) { font-family: var(--ds-mono); font-size: .875em; font-weight: 400; font-variant-numeric: tabular-nums slashed-zero }
+.ds :where(code, kbd, samp) { font-family: var(--ds-mono); font-size: .9em; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums slashed-zero }
 .ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
 .ds-muted { color: var(--ds-muted) }
 .ds-accent { color: var(--ds-accent-text) }
+/* hidden always wins, even over the display of a card or a list. */
+.ds [hidden] { display: none !important }
 .ds-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
 
 /* Monospace details: dates, versions, platforms, captions. */
-.ds-label, .ds-mono { display: inline-block; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums }
+.ds-label, .ds-mono { display: inline-block; color: var(--ds-muted); font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: 0; font-variant-numeric: tabular-nums }
 .ds-mono { display: block }
 .ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-5); margin-top: var(--ds-space-5); padding: 0; list-style: none }
 .ds-meta + * { margin-top: var(--ds-space-7) }
 
-/* The page title (an <hgroup>): two tones, the line under it in muted. */
-.ds-title { font-size: var(--ds-size-title); font-weight: 400; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance }
+/* The page title (an <hgroup>): the title, then the line under it in muted at prose size. */
+.ds-title { font-size: var(--ds-size-title); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
 .ds-title > * { display: block }
-.ds-title > :not(:first-child) { margin-top: var(--ds-space-3); color: var(--ds-muted); font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
+.ds-title > :not(:first-child) { margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-prose); line-height: 1.3; letter-spacing: -.01em }
 
-/* The hero: an eyebrow, one headline in two tones, a muted lead and pill actions. */
-.ds-eyebrow { margin-bottom: var(--ds-space-5); color: var(--ds-muted); font: 400 var(--ds-size-label)/1.5 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase }
-.ds-hero h1 { max-width: 17em; font-size: var(--ds-size-display); font-weight: 400; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance }
-.ds-hero h1 .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
-.ds-hero h1 + p { max-width: 34em; margin-top: var(--ds-space-5); color: var(--ds-muted); font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
+/* The hero: an optional label, one headline (the point, then a second line in soft ink), a muted
+   lead and pill actions. */
+.ds-eyebrow { margin-bottom: var(--ds-space-4); color: var(--ds-faint); font-size: var(--ds-size-prose); line-height: 1.3; letter-spacing: -.01em }
+.ds-hero h1 { max-width: 17em; font-size: var(--ds-size-display); font-weight: 400; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance }
+.ds-hero h1 .ds-muted { display: block; color: color-mix(in srgb, var(--ds-ink) 60%, transparent) }
+.ds-hero h1 + p { max-width: 30em; margin-top: var(--ds-space-6); color: var(--ds-muted); font-size: var(--ds-size-prose); line-height: 1.3; letter-spacing: -.01em }
 .ds-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin-top: var(--ds-space-6) }
 .ds-hero + * { margin-top: clamp(var(--ds-space-8), 8vw, var(--ds-space-9)) }
 
-/* Sections: a muted heading at prose size, then large prose. */
-.ds-section { margin-top: clamp(var(--ds-space-8), 9vw, 7rem); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
-.ds-section > h2 { margin-bottom: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-heading); font-weight: 400; line-height: 1.3 }
-.ds-section > p { font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
-.ds-section h3 { font-weight: 500 }
-.ds-section :where(ul:not([class]), ol:not([class])) { padding-left: 1.2em; font-size: 1.125rem; line-height: 1.45 }
+/* Sections: a label in faint at prose size, then prose in ink with muted continuations. */
+.ds-section { margin-top: clamp(var(--ds-space-7), 6vw, var(--ds-space-8)); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
+.ds-section > h2 { margin-bottom: var(--ds-space-4); color: var(--ds-faint); font-size: var(--ds-size-heading); font-weight: 400; line-height: 1.3; letter-spacing: -.01em }
+.ds-section > p { max-width: 34em; font-size: var(--ds-size-prose); line-height: 1.3; letter-spacing: -.01em }
+.ds-section h3 { font-weight: 400 }
+.ds-section :where(ul:not([class]), ol:not([class])) { max-width: 36em; padding-left: 1.2em; font-size: var(--ds-size-body); line-height: 1.4 }
 .ds-section :where(ul:not([class]), ol:not([class])) > li + li { margin-top: var(--ds-space-2) }
-.ds-section > :where(ul, ol, .ds-rows, .ds-list) + p { margin-top: var(--ds-space-7) }
+.ds-section > :where(ul, ol, .ds-rows, .ds-list, .ds-points, .ds-options) + p { margin-top: var(--ds-space-7) }
+.ds-section > :where(.ds-points, .ds-options) { margin-top: var(--ds-space-6) }
 
 /* ─── Masthead and footer ────────────────────────────────────────────── */
-/* The sticky bar: the wordmark, up to three monospace links on the right, then one pill. */
+/* The sticky bar: the wordmark, up to three links on the right, one pill, the theme switch. */
 .ds-masthead {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 0 var(--ds-space-6);
+  gap: 0 var(--ds-space-5);
   min-height: var(--ds-bar);
   margin-inline: calc(-1 * var(--ds-gutter));
   padding-inline: max(var(--ds-gutter), calc((100vw - var(--ds-wide)) / 2));
@@ -103,22 +108,39 @@ body:has(> .ds) { margin: 0 }
    scrollbar can't shift the bar off the column's edges. */
 .ds[data-layout="contained"] .ds-masthead { padding-inline: max(var(--ds-gutter), calc((100% + 2 * var(--ds-gutter) - var(--ds-container)) / 2)) }
 .ds-masthead a { display: inline-flex; align-items: center; min-height: var(--ds-target); color: var(--ds-ink); text-decoration: none; white-space: nowrap }
-.ds .ds-wordmark { color: var(--ds-ink); font: 600 1.0625rem/1 var(--ds-sans); letter-spacing: -.02em; text-decoration: none }
-.ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-6); margin-left: auto }
-.ds-masthead nav a { font: 400 var(--ds-size-label)/1 var(--ds-mono); letter-spacing: .01em }
+.ds .ds-wordmark { color: var(--ds-ink); font: 500 1.0625rem/1 var(--ds-sans); letter-spacing: -.02em; text-decoration: none }
+.ds-masthead nav { display: flex; align-items: center; gap: 0 var(--ds-space-5); margin-left: auto }
+.ds-masthead nav a { font: 400 var(--ds-size-small)/1.25rem var(--ds-sans); letter-spacing: -.005em }
 .ds-masthead nav a:hover, .ds-masthead nav a[aria-current] { color: var(--ds-muted) }
 .ds-masthead nav .ds-icon { display: none }
 .ds-masthead > .ds-wordmark:has(+ :not(nav)) { margin-right: auto }
 /* The one page link after the nav is a pill. */
 .ds-masthead > nav ~ a:not(.ds-wordmark), .ds-masthead > .ds-wordmark ~ a:last-of-type:not(nav a) {
-  min-height: 2.25rem;
+  min-height: 2rem;
   padding: 0 1rem;
   border-radius: var(--ds-radius-pill);
   color: var(--ds-on-action);
   background: var(--ds-action);
   font-size: var(--ds-size-small);
 }
-.ds-masthead > nav ~ a:not(.ds-wordmark):hover { opacity: .88 }
+.ds-masthead > nav ~ a:not(.ds-wordmark):hover { opacity: .82 }
+/* The theme switch: a round icon button at the end of the bar. */
+.ds-theme {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-right: -.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-ink);
+  background: transparent;
+  cursor: pointer;
+}
+.ds-theme:hover { background: color-mix(in srgb, var(--ds-ink) 6%, transparent) }
+.ds-theme > .ds-icon { width: 1.125rem; height: 1.125rem; margin: 0 }
 /* Narrow screens: nav items show only their icons (words stay for screen readers). */
 @media (max-width: 640px) {
   .ds-masthead { gap: 0 var(--ds-space-4) }
@@ -130,8 +152,6 @@ body:has(> .ds) { margin: 0 }
   .ds-masthead nav { display: none }
   .ds-masthead > nav ~ a:not(.ds-wordmark) { margin-left: auto }
 }
-/* Dark only: the theme switch from earlier versions stays hidden. */
-.ds-theme { display: none }
 
 /* The footer: the wordmark (or the first list), a hairline, monospace links. */
 .ds-footer {
@@ -140,9 +160,9 @@ body:has(> .ds) { margin: 0 }
   align-items: center;
   gap: var(--ds-space-3) var(--ds-space-6);
   width: min(100%, var(--ds-wide));
-  margin: clamp(6rem, 12vw, 9rem) auto 0;
+  margin: clamp(5rem, 10vw, 8rem) auto 0;
   padding-block: var(--ds-space-7) var(--ds-space-8);
-  color: var(--ds-ink);
+  color: var(--ds-muted);
   font: 400 var(--ds-size-label)/1.4 var(--ds-mono);
 }
 .ds-footer ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-6); margin: 0; padding: 0; list-style: none }
@@ -160,7 +180,7 @@ body:has(> .ds) { margin: 0 }
 .ds-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-4); min-height: var(--ds-target); margin-top: var(--ds-space-2) }
 
 /* The opening split: two tall cards side by side, one on phones. */
-.ds-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--ds-space-2) }
+.ds-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--ds-gap) }
 .ds-split.ds-wide { margin-top: 0 }
 /* A panel: a tall rounded card with a label on top, words in the middle and actions at the foot.
    data-tone="glow" paints it with the soft blue gradient, data-tone="ember" with the orange one,
@@ -169,58 +189,116 @@ body:has(> .ds) { margin: 0 }
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 31rem;
-  padding: clamp(var(--ds-space-6), 3vw, var(--ds-space-6));
+  min-height: 28rem;
+  padding: clamp(var(--ds-space-6), 4vw, var(--ds-space-8));
   overflow: hidden;
-  border: 1px solid var(--ds-edge);
   border-radius: var(--ds-radius-media);
   color: var(--ds-ink);
   background: var(--ds-surface);
 }
 .ds a.ds-panel { text-decoration: none }
 .ds-panel > :is(h1, h2, h3, div) { margin-block: auto }
-.ds-panel :is(h1, h2) { font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.16; letter-spacing: -.015em; text-wrap: balance }
-.ds-panel :is(h1, h2) .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
+.ds-panel :is(h1, h2) { font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
+.ds-panel :is(h1, h2) .ds-muted { color: color-mix(in srgb, var(--ds-ink) 60%, transparent) }
 .ds-panel > .ds-actions { margin-top: 0 }
-.ds-panel[data-tone="glow"] {
-  border-color: transparent;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.ds-panel, a.ds-tile { transition: transform 400ms cubic-bezier(.2, .7, .2, 1) }
+  a.ds-panel:hover, a.ds-tile:hover { transform: scale(.995) }
+}
+@container (max-width: 46rem) {
+  .ds-split { grid-template-columns: minmax(0, 1fr) }
+  .ds-panel { min-height: 22rem }
+}
+
+/* Tones for panels and tiles. Glow and ember are the saturated gradients; aurora, meadow and peach
+   the pastel ones, with dark text, for the one or two things on a page that matter most; ink is a
+   card that stays dark in both themes, for a statement. Use them scarcely. */
+:is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"]) {
+  --ds-ink: #fff;
+  --ds-muted: rgb(255 255 255 / .74);
+  --ds-faint: rgb(255 255 255 / .6);
+  --ds-rule: rgb(255 255 255 / .24);
+  --ds-action: #fff;
+  --ds-on-action: var(--ds-night);
+  color: #fff;
+}
+:is(.ds-panel, .ds-tile)[data-tone="glow"] {
   background:
     radial-gradient(60% 55% at 12% 8%, var(--ds-glow-a) 0%, transparent 70%),
     radial-gradient(55% 60% at 92% 96%, var(--ds-glow-b) 0%, transparent 70%),
     radial-gradient(45% 45% at 25% 92%, var(--ds-glow-c) 0%, transparent 70%),
     var(--ds-glow-base);
 }
-.ds-panel[data-tone="ember"] {
-  border-color: transparent;
+:is(.ds-panel, .ds-tile)[data-tone="ember"] {
   background:
     radial-gradient(60% 55% at 12% 8%, var(--ds-ember-a) 0%, transparent 70%),
     radial-gradient(55% 60% at 92% 96%, var(--ds-ember-b) 0%, transparent 70%),
     radial-gradient(45% 45% at 25% 92%, var(--ds-ember-c) 0%, transparent 70%),
     var(--ds-ember-base);
 }
-.ds-panel:is([data-tone="glow"], [data-tone="ember"]) :is(h1, h2) .ds-muted { color: rgb(255 255 255 / .72) }
-.ds-panel:is([data-tone="glow"], [data-tone="ember"]) :is(.ds-label, .ds-mono) { color: rgb(255 255 255 / .86) }
-.ds-panel:is([data-tone="glow"], [data-tone="ember"]) .ds-more { color: var(--ds-on-action); background: rgb(255 255 255 / .9) }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a.ds-panel { transition: transform 400ms cubic-bezier(.2, .7, .2, 1) }
-  a.ds-panel:hover { transform: scale(.995) }
+:is(.ds-panel, .ds-tile)[data-tone="ink"] {
+  --ds-ink: var(--ds-night-ink);
+  --ds-muted: var(--ds-night-muted);
+  --ds-faint: color-mix(in srgb, var(--ds-night-ink) 40%, var(--ds-night));
+  --ds-rule: color-mix(in srgb, var(--ds-night-ink) 14%, transparent);
+  --ds-surface: color-mix(in srgb, var(--ds-night-ink) 7%, var(--ds-night));
+  --ds-action: var(--ds-night-ink);
+  --ds-on-action: var(--ds-night);
+  color: var(--ds-night-ink);
+  background: var(--ds-night);
+  border: 1px solid color-mix(in srgb, var(--ds-night-ink) 9%, transparent);
+  color-scheme: dark;
 }
-@container (max-width: 46rem) {
-  .ds-split { grid-template-columns: minmax(0, 1fr) }
-  .ds-panel { min-height: 24rem }
+:is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) {
+  --ds-ink: var(--ds-night);
+  --ds-muted: color-mix(in srgb, var(--ds-night) 75%, transparent);
+  --ds-faint: color-mix(in srgb, var(--ds-night) 60%, transparent);
+  --ds-rule: color-mix(in srgb, var(--ds-night) 14%, transparent);
+  --ds-action: var(--ds-night);
+  --ds-on-action: var(--ds-night-ink);
+  color: var(--ds-night);
+  color-scheme: light;
 }
+:is(.ds-panel, .ds-tile)[data-tone="aurora"] {
+  background:
+    radial-gradient(80% 70% at 0% 0%, var(--ds-aurora-a), transparent 70%),
+    radial-gradient(70% 70% at 100% 0%, var(--ds-aurora-b), transparent 70%),
+    radial-gradient(70% 70% at 0% 100%, var(--ds-aurora-c), transparent 70%),
+    radial-gradient(75% 75% at 100% 100%, var(--ds-aurora-d), transparent 70%),
+    var(--ds-aurora-base);
+}
+:is(.ds-panel, .ds-tile)[data-tone="meadow"] {
+  background:
+    radial-gradient(80% 70% at 0% 0%, var(--ds-meadow-a), transparent 70%),
+    radial-gradient(70% 70% at 100% 0%, var(--ds-meadow-b), transparent 70%),
+    radial-gradient(70% 70% at 0% 100%, var(--ds-meadow-c), transparent 70%),
+    radial-gradient(75% 75% at 100% 100%, var(--ds-meadow-d), transparent 70%),
+    var(--ds-meadow-base);
+}
+:is(.ds-panel, .ds-tile)[data-tone="peach"] {
+  background:
+    radial-gradient(80% 70% at 0% 0%, var(--ds-peach-a), transparent 70%),
+    radial-gradient(70% 70% at 100% 0%, var(--ds-peach-b), transparent 70%),
+    radial-gradient(70% 70% at 0% 100%, var(--ds-peach-c), transparent 70%),
+    radial-gradient(75% 75% at 100% 100%, var(--ds-peach-d), transparent 70%),
+    var(--ds-peach-base);
+}
+.ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) .ds-more { color: var(--ds-night); background: rgb(255 255 255 / .45) }
+.ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) .ds-more:hover { background: rgb(255 255 255 / .65) }
+:is(.ds-panel, .ds-tile)[data-tone] :is(.ds-label, .ds-mono) { color: var(--ds-muted) }
+.ds :is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"]) .ds-more { color: var(--ds-night); background: rgb(255 255 255 / .92) }
 
 /* A row of app icons, as exported (they carry their own shape). */
 .ds-icons { display: flex; flex-wrap: wrap; margin: -.4rem 0 0 -.4rem; padding: 0; list-style: none }
 .ds-icons img { display: block; width: 3.5rem; height: 3.5rem }
 
 /* Gallery: rounded pictures close together, wider than the prose. Two columns; one on phones. */
-.ds-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); padding: 0; list-style: none }
+.ds-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-gap); padding: 0; list-style: none }
 .ds-gallery > li > :is(a, figure) { position: relative; display: block; overflow: hidden; aspect-ratio: 5 / 4; border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .ds-gallery > li[data-span="2"] { grid-column: span 2 }
 .ds-gallery > li[data-span="2"] > :is(a, figure) { aspect-ratio: 16 / 9 }
 .ds-gallery img { display: block; width: 100%; height: 100%; object-fit: cover }
-.ds-gallery figcaption { position: absolute; inset: auto var(--ds-space-5) var(--ds-space-4); color: rgb(255 255 255 / .86); font: 400 var(--ds-size-label)/1.4 var(--ds-mono); letter-spacing: .08em; text-transform: uppercase }
+.ds-gallery figcaption { position: absolute; inset: auto var(--ds-space-5) var(--ds-space-4); color: rgb(255 255 255 / .86); font: 400 var(--ds-size-label)/1.4 var(--ds-mono) }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .ds-gallery img { transition: transform 600ms cubic-bezier(.2, .7, .2, 1) }
   .ds-gallery a:hover img { transform: scale(1.02) }
@@ -234,8 +312,8 @@ body:has(> .ds) { margin: 0 }
    puts the date above instead. */
 .ds-rows { display: grid; gap: var(--ds-space-6); margin-top: var(--ds-space-6); padding: 0; list-style: none }
 .ds-rows > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--ds-space-4); align-items: start }
-.ds-rows > li > img { width: 3rem; height: 3rem; margin-top: -.35rem }
-.ds-rows p { font-size: var(--ds-size-prose); line-height: 1.36; letter-spacing: -.01em }
+.ds-rows > li > img { width: 3rem; height: 3rem; margin-top: -.25rem }
+.ds-rows p { max-width: 34em; font-size: var(--ds-size-prose); line-height: 1.3; letter-spacing: -.01em }
 .ds-rows p a { color: var(--ds-ink); text-decoration: none }
 .ds-rows p a:hover { text-decoration: underline }
 .ds-rows .ds-mono { margin-top: var(--ds-space-2) }
@@ -244,26 +322,86 @@ body:has(> .ds) { margin: 0 }
 
 /* A plain list: one line each, the name in ink and the rest muted. */
 .ds-list { margin-top: var(--ds-space-5); padding: 0; list-style: none }
-.ds-list > li { padding-block: var(--ds-space-2); font-size: 1.125rem; line-height: 1.4 }
+.ds-list > li { padding-block: var(--ds-space-2); font-size: var(--ds-size-body); line-height: 1.3 }
 .ds-list a { color: var(--ds-ink); text-decoration: none }
 .ds-list a:hover { text-decoration: underline }
 
+/* Points: short claims, a title in ink and a line in muted, stacked with hairlines between them.
+   data-columns="2" | "3" | "4" sets them side by side instead, without hairlines. */
+.ds-points { display: grid; margin: 0; padding: 0; list-style: none }
+.ds-points > li + li { margin-top: var(--ds-space-5); padding-top: var(--ds-space-5); border-top: 1px solid var(--ds-rule) }
+.ds-points h3 { color: var(--ds-ink); font-size: var(--ds-size-body); font-weight: 400; line-height: 1.3; letter-spacing: -.01em }
+.ds-points p { margin-top: var(--ds-space-1); color: var(--ds-muted); font-size: var(--ds-size-body); line-height: 1.35; letter-spacing: -.01em }
+.ds-points h3 a { color: inherit; text-decoration: none }
+.ds-points h3 a:hover { text-decoration: underline }
+.ds-points li > img { display: block; width: 3rem; height: 3rem; margin-bottom: var(--ds-space-4) }
+.ds-points .ds-label + h3 { margin-top: var(--ds-space-1) }
+.ds-points li > .ds-vector { width: 100%; max-width: 15rem; height: auto; aspect-ratio: 4 / 3; margin: 0 0 var(--ds-space-3) -.75rem }
+.ds-points .ds-icon { display: block; width: 2rem; height: 2rem; margin: 0 0 var(--ds-space-4); stroke-width: 1.25 }
+.ds-points[data-columns] { grid-template-columns: repeat(var(--ds-cols, 2), minmax(0, 1fr)); gap: var(--ds-space-7) var(--ds-space-7) }
+.ds-points[data-columns="3"] { --ds-cols: 3 }
+.ds-points[data-columns="4"] { --ds-cols: 4 }
+.ds-points[data-columns] > li + li { margin: 0; padding: 0; border: 0 }
+@container (max-width: 56rem) { .ds-points[data-columns="3"], .ds-points[data-columns="4"] { --ds-cols: 2 } }
+@container (max-width: 34rem) { .ds-points[data-columns] { --ds-cols: 1 } }
+
+/* Options: rows in a thin rounded frame, the name on the left and a detail on the right. One row
+   can be marked current (aria-current). A row can be a link. */
+.ds-options { display: grid; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none }
+.ds-options > li > a, .ds-options > li:not(:has(> a)) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  min-height: 3.25rem;
+  padding: var(--ds-space-3) var(--ds-space-5);
+  border: 1px solid var(--ds-rule);
+  border-radius: var(--ds-radius-control);
+  color: var(--ds-ink);
+  font-size: var(--ds-size-body);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.ds-options > li > a:hover { border-color: color-mix(in srgb, var(--ds-ink) 32%, transparent) }
+.ds-options :is(li, a)[aria-current] { border-color: color-mix(in srgb, var(--ds-ink) 40%, transparent); background: color-mix(in srgb, var(--ds-ink) 4%, transparent) }
+.ds-options :is(li, a) > :last-child:not(:first-child) { flex: none; color: var(--ds-muted) }
+.ds-options .ds-icon { margin-inline-end: var(--ds-space-3) }
+
+/* A footnote under a block: small, muted, often with a chip. */
+.ds .ds-footnote { max-width: 34rem; margin-top: var(--ds-space-7); color: var(--ds-muted); font-size: var(--ds-size-label); line-height: 1.7; letter-spacing: -.003em }
+/* A chip: an inline link in a thin pill with a small gradient dot. */
+.ds .ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 1.25rem;
+  padding: 0 8px 0 6px;
+  border: 1px solid color-mix(in srgb, var(--ds-ink) 18%, transparent);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-ink);
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+.ds .ds-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--ds-glow-a), var(--ds-glow-c) 55%, var(--ds-ember-a)) }
+.ds .ds-chip:hover { border-color: color-mix(in srgb, var(--ds-ink) 45%, transparent); background: color-mix(in srgb, var(--ds-ink) 4%, transparent) }
+
 /* Shelf: products on square cards, a caption under each. Three columns; two on phones. */
-.ds-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-6) var(--ds-space-2); padding: 0; list-style: none }
+.ds-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-6) var(--ds-gap); padding: 0; list-style: none }
 .ds-shelf figure { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--ds-radius-media); background: var(--ds-surface) }
 .ds-shelf figure img { width: 86%; height: auto }
 .ds-shelf p { margin-top: var(--ds-space-4); padding-inline: var(--ds-space-1); font-size: var(--ds-size-reading); line-height: 1.4 }
 @container (max-width: 46rem) { .ds-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 
 /* Tiles: a grid of cards, one idea each. data-columns="2" | "3" (default) | "4". */
-.ds-grid { display: grid; grid-template-columns: repeat(var(--ds-cols, 3), minmax(0, 1fr)); gap: var(--ds-space-2); margin-top: var(--ds-space-6); list-style: none; padding: 0 }
+.ds-grid { display: grid; grid-template-columns: repeat(var(--ds-cols, 3), minmax(0, 1fr)); gap: var(--ds-gap); margin-top: var(--ds-space-6); list-style: none; padding: 0 }
 .ds-grid[data-columns="2"] { --ds-cols: 2 }
 .ds-grid[data-columns="4"] { --ds-cols: 4 }
-.ds-grid > li { display: flex; flex-direction: column; padding: var(--ds-space-6); border: 1px solid var(--ds-edge); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
-.ds-grid h3 { margin-top: auto; font-size: 1.125rem; font-weight: 500; line-height: 1.3 }
+.ds-grid > li { display: flex; flex-direction: column; padding: var(--ds-space-6); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
+.ds-grid h3 { margin-top: auto; font-size: var(--ds-size-body); font-weight: 400; line-height: 1.3 }
 .ds-grid h3 a { color: var(--ds-ink); text-decoration: none }
 .ds-grid h3 a:hover { text-decoration: underline }
-.ds-grid p { margin-top: var(--ds-space-2); font-size: var(--ds-size-reading); line-height: 1.45; color: var(--ds-muted) }
+.ds-grid p { margin-top: var(--ds-space-1); font-size: var(--ds-size-body); line-height: 1.35; color: var(--ds-muted) }
 .ds-grid .ds-label { margin-bottom: var(--ds-space-4) }
 @container (max-width: 34rem) { .ds-grid { grid-template-columns: minmax(0, 1fr) } }
 
@@ -273,19 +411,21 @@ body:has(> .ds) { margin: 0 }
 .ds-grid .ds-vector { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-block: var(--ds-space-3) var(--ds-space-4) }
 
 /* ─── Tiles ──────────────────────────────────────────────────────────── */
-/* Product pages: a near full-width grid of rounded tiles, 12 columns, 8px apart. A tile holds
-   words set at its foot, a picture that fills it, or a picture on top and words below. */
+/* The card grid: 12 columns of rounded cards, 6px apart and 6px from the window's edge, up to
+   --ds-cards wide. A card holds words at its top (a heading, then muted text), optionally a
+   picture that bleeds to its top or bottom edge, and actions at its foot. Between rows of cards,
+   a .ds-section runs the full width on the canvas, inset like the words in the cards. */
 .ds-bento {
-  --ds-bento: calc(min(100vw, 90rem) - 2 * var(--ds-space-2));
-  --ds-tile-pad: clamp(var(--ds-space-6), 4.5vw, var(--ds-space-8));
+  --ds-bento: min(100vw - 2 * var(--ds-gap), var(--ds-cards));
+  --ds-tile-pad: var(--ds-inset);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--ds-space-2);
+  gap: var(--ds-gap);
   width: var(--ds-bento);
-  margin: var(--ds-space-2) calc(50% - var(--ds-bento) / 2) 0;
+  margin: var(--ds-gap) calc(50% - var(--ds-bento) / 2) 0;
 }
-/* On a tile page the masthead and footer line up with the words inside the tiles. */
-.ds:has(.ds-bento) { --ds-wide: calc(min(100vw, 90rem) - 2 * var(--ds-space-2) - 2 * clamp(var(--ds-space-6), 4.5vw, var(--ds-space-8))) }
+/* On a card page the masthead and footer line up with the words inside the cards. */
+.ds:has(.ds-bento) { --ds-wide: calc(min(100vw - 2 * var(--ds-gap), var(--ds-cards)) - 2 * var(--ds-inset)) }
 /* Contained: the grid takes the container width, its outer edges on the masthead's and footer's,
    and becomes the query container, so the tiles lay out for that width (one per row at 45rem). */
 .ds[data-layout="contained"] .ds-bento {
@@ -298,99 +438,148 @@ body:has(> .ds) { margin: 0 }
   grid-column: span 6;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--ds-space-5);
-  min-height: clamp(26rem, 46vw, 46rem);
+  justify-content: flex-start;
+  min-width: 0;
   padding: var(--ds-tile-pad);
   overflow: hidden;
   border-radius: var(--ds-radius-media);
+  color: var(--ds-ink);
   background: var(--ds-surface);
+  scroll-margin-top: calc(var(--ds-bar) + var(--ds-gap));
 }
+.ds a.ds-tile { text-decoration: none }
+.ds-tile[data-span="3"] { grid-column: span 3 }
 .ds-tile[data-span="4"] { grid-column: span 4 }
 .ds-tile[data-span="5"] { grid-column: span 5 }
 .ds-tile[data-span="7"] { grid-column: span 7 }
 .ds-tile[data-span="8"] { grid-column: span 8 }
+.ds-tile[data-span="9"] { grid-column: span 9 }
 .ds-tile[data-span="12"] { grid-column: 1 / -1 }
-/* The opening tile fills the first screen. */
-.ds-tile[data-kind="hero"] { min-height: calc(100svh - var(--ds-bar) - 2 * var(--ds-space-2)) }
-/* A picture alone fills the tile; a picture before words bleeds to the tile's top and sides. */
+.ds-tile:has(> figure) { min-height: clamp(26rem, 44vw, 44rem) }
+/* The opening card fills the first screen, its words at the foot. */
+.ds-tile[data-kind="hero"] { justify-content: flex-end; min-height: clamp(32rem, calc(100svh - var(--ds-bar) - 2 * var(--ds-gap)), 54rem) }
+/* A picture alone fills the tile; a picture before words bleeds to the tile's top and sides and
+   pushes the words to the foot; a picture after words bleeds to its bottom. */
 .ds-tile > figure:only-child { position: absolute; inset: 0 }
 .ds-tile > figure:first-child:not(:only-child) { margin: calc(-1 * var(--ds-tile-pad)) calc(-1 * var(--ds-tile-pad)) auto; aspect-ratio: 3 / 2; overflow: hidden }
+.ds-tile > figure:first-child:not(:only-child) + * { margin-top: var(--ds-tile-pad) }
+.ds-tile > :not(:first-child) + figure:last-child { margin: auto calc(-1 * var(--ds-tile-pad)) calc(-1 * var(--ds-tile-pad)); padding-top: var(--ds-space-7) }
 .ds-tile > figure img { display: block; width: 100%; height: 100%; object-fit: cover }
-.ds-tile > img { width: clamp(3.5rem, 5vw, 4.5rem); height: auto; margin-bottom: var(--ds-space-3) }
-.ds-tile h1 { font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance }
-.ds-tile h2 { max-width: 34em; font-size: clamp(1.25rem, calc(1rem + .8vw), 1.625rem); font-weight: 400; line-height: 1.3; letter-spacing: -.01em; text-wrap: pretty }
-.ds-tile :is(h1, h2) .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
-.ds-tile > p { max-width: 40em; color: var(--ds-muted); font-size: 1.0625rem; line-height: 1.5 }
-.ds-tile > .ds-actions { margin-top: var(--ds-space-2) }
-.ds-tile:has(> .ds-features) { justify-content: center; min-height: 0 }
+.ds-tile > img { width: clamp(4rem, 7vw, 6.25rem); height: auto; margin-bottom: var(--ds-space-6) }
+.ds-tile[data-kind="hero"] > img { margin-bottom: auto; padding-bottom: var(--ds-space-7) }
+.ds-tile > .ds-label:not(:last-child) { margin-bottom: var(--ds-space-5) }
 
-/* Features: an icon, a name and a line, centered, four across. */
-.ds-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-8) var(--ds-space-5); margin: 0; padding: 0; list-style: none; text-align: center }
-.ds-features .ds-icon { display: block; width: 2.5rem; height: 2.5rem; margin: 0 auto var(--ds-space-4) }
-.ds-features h3 { font-size: 1.125rem; font-weight: 400; line-height: 1.35 }
-.ds-features p { max-width: 16em; margin: 0 auto; color: var(--ds-muted); font-size: 1.0625rem; line-height: 1.4; text-wrap: balance }
+/* Words in a card. The opening headline is display size: the point, then a second line in soft
+   ink. Card headings are larger than prose; what follows is muted at prose size. A lead
+   paragraph (the first thing in a card) is ink with muted continuations, like a section. */
+.ds-tile h1 { max-width: 15em; font-size: var(--ds-size-display); font-weight: 400; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance }
+.ds-tile h1 .ds-muted { display: block; color: color-mix(in srgb, var(--ds-ink) 60%, transparent) }
+.ds-tile h2 { max-width: 24em; font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
+.ds-tile h2 .ds-muted { color: color-mix(in srgb, var(--ds-ink) 60%, transparent) }
+.ds-tile > p { max-width: 30em; font-size: var(--ds-size-prose); line-height: 1.3; letter-spacing: -.01em }
+.ds-tile > :is(h1, h2, h3) + p { margin-top: var(--ds-space-4); color: var(--ds-muted) }
+.ds-tile > h1 + p { max-width: 26em; margin-top: var(--ds-space-6) }
+.ds-tile > h3 { font-size: var(--ds-size-body); font-weight: 400; line-height: 1.3 }
+.ds-tile > :is(.ds-points, .ds-options, .ds-index, .ds-rows, .ds-list, .ds-features) { margin-top: var(--ds-space-7) }
+.ds-tile > :is(.ds-points, .ds-options, .ds-index, .ds-rows, .ds-list, .ds-features):first-child { margin-top: 0 }
+.ds-tile > .ds-actions { margin-top: var(--ds-space-6) }
+/* Actions or a footnote that end a card sit at its foot. */
+.ds-tile > :is(.ds-actions, .ds-footnote):last-child { margin-top: auto; padding-top: var(--ds-space-7) }
+.ds-tile[data-kind="hero"] > .ds-actions:last-child { margin-top: var(--ds-space-6); padding-top: 0 }
+.ds-tile[data-kind="hero"] .ds-actions :is(.ds-button, .ds-more) { min-height: 3rem; padding: 0 1.4rem; font-size: var(--ds-size-body) }
+.ds-tile:has(> .ds-features) { justify-content: center }
+/* Quarter-width cards are compact: a tighter inset, a smaller icon, body-size words. */
+.ds-tile[data-span="3"] { --ds-tile-pad: clamp(var(--ds-space-5), 2.4vw, var(--ds-space-7)) }
+.ds-tile[data-span="3"] > img { width: 3.5rem; margin-bottom: var(--ds-space-5) }
+.ds-tile[data-span="3"] > p:not(.ds-footnote) { font-size: var(--ds-size-body); line-height: 1.35 }
+.ds-tile[data-span="3"] > :is(h1, h2, h3) + p { margin-top: var(--ds-space-2) }
+.ds-tile[data-span="3"] > :is(.ds-actions, .ds-footnote):last-child { padding-top: var(--ds-space-5) }
+
+/* A split card: two columns with a hairline between them, such as an overview beside points. */
+.ds-tile[data-layout="split"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start }
+.ds-tile[data-layout="split"] > :first-child { display: flex; flex-direction: column; height: 100%; padding-right: var(--ds-tile-pad) }
+.ds-tile[data-layout="split"] > :last-child { margin-top: 0; padding-left: var(--ds-tile-pad); border-left: 1px solid var(--ds-rule) }
+.ds-tile[data-layout="split"] > :first-child > p { max-width: 30em; margin-top: var(--ds-space-4); color: var(--ds-muted); font-size: var(--ds-size-prose); line-height: 1.3; letter-spacing: -.01em }
+.ds-tile[data-layout="split"] > :first-child > .ds-label:not(:last-child) { margin-bottom: var(--ds-space-5) }
+.ds-tile[data-layout="split"] > :first-child > .ds-actions:last-child { margin-top: auto; padding-top: var(--ds-space-7) }
+
+/* A section in the grid: full width on the canvas, words inset like the words in the cards. */
+.ds-bento > .ds-section { grid-column: 1 / -1; margin: 0; padding: clamp(var(--ds-space-8), 8vw, 7rem) var(--ds-tile-pad) }
+.ds-bento > .ds-section > :is(.ds-points, .ds-options) { max-width: 52rem }
+
+/* Features: an icon, a name and a line, four across. */
+.ds-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-8) var(--ds-space-6); margin: 0; padding: 0; list-style: none }
+.ds-features .ds-icon { display: block; width: 2rem; height: 2rem; margin: 0 0 var(--ds-space-4) }
+.ds-features h3 { font-size: calc(var(--ds-size-prose) * .9); font-weight: 400; line-height: 1.3 }
+.ds-features p { max-width: 15em; margin-top: var(--ds-space-1); color: var(--ds-muted); font-size: calc(var(--ds-size-prose) * .9); line-height: 1.3 }
 
 /* The closing row: the app icon, a line and the actions, on the canvas. */
 .ds-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-5) var(--ds-space-6); padding: clamp(4rem, 8vw, 7rem) var(--ds-tile-pad) 0 }
 .ds-cta > img { width: clamp(3.5rem, 5vw, 4.75rem); height: auto }
-.ds-cta h2 { flex: 1 1 18rem; font-size: var(--ds-size-panel); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance }
-.ds-cta h2 .ds-muted { color: color-mix(in srgb, var(--ds-ink) 58%, transparent) }
+.ds-cta h2 { flex: 1 1 18rem; font-size: var(--ds-size-title); font-weight: 400; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance }
+.ds-cta h2 .ds-muted { display: block; color: color-mix(in srgb, var(--ds-ink) 60%, transparent) }
 .ds-cta > .ds-actions { margin-top: 0 }
 
 @container (max-width: 56rem) {
   .ds-tile, .ds-tile[data-span] { grid-column: 1 / -1 }
   .ds-tile { min-height: 0 }
-  .ds-tile:not(:has(> figure)) { padding-top: calc(var(--ds-tile-pad) * 3) }
-  .ds-tile[data-kind="hero"] { min-height: 0 }
+  .ds-tile:has(> figure) { min-height: 0 }
+  .ds-tile[data-kind="hero"] { min-height: max(28rem, calc(88svh - var(--ds-bar))) }
   .ds-tile:has(> figure:only-child) { aspect-ratio: 1; padding: 0 }
+  .ds-tile[data-layout="split"] { grid-template-columns: minmax(0, 1fr) }
+  .ds-tile[data-layout="split"] > :first-child { padding-right: 0 }
+  .ds-tile[data-layout="split"] > :last-child { margin-top: var(--ds-space-7); padding: var(--ds-space-7) 0 0; border-left: 0; border-top: 1px solid var(--ds-rule) }
   .ds-features { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@container (min-width: 40rem) and (max-width: 56rem) {
+  .ds-tile[data-span="3"], .ds-tile[data-span="4"] { grid-column: span 6 }
 }
 
 /* ─── Index list and table ───────────────────────────────────────────── */
 /* The index (changelog, posts, experience): a monospace date above a line in two tones. */
 .ds-index { display: grid; gap: var(--ds-space-7); margin-top: var(--ds-space-6); padding: 0; list-style: none }
 .ds-index > li { display: grid; gap: var(--ds-space-1); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
-.ds-index h3 { font-size: var(--ds-size-prose); font-weight: 400; line-height: 1.36; letter-spacing: -.01em }
+.ds-index h3 { font-size: var(--ds-size-prose); font-weight: 400; line-height: 1.3; letter-spacing: -.01em }
 .ds-index h3 a { color: var(--ds-ink); text-decoration: none }
-.ds-index p { color: var(--ds-muted); font-size: 1.125rem; line-height: 1.45 }
+.ds-index p { max-width: 36em; color: var(--ds-muted); font-size: var(--ds-size-body); line-height: 1.4 }
 .ds-index p + p { margin-top: var(--ds-space-2) }
-.ds-index :where(ul, ol) { margin-top: var(--ds-space-3); padding-left: 1.2em; color: var(--ds-muted); font-size: 1.0625rem }
+.ds-index :where(ul, ol) { margin-top: var(--ds-space-3); padding-left: 1.2em; color: var(--ds-muted); font-size: var(--ds-size-body) }
 
 .ds-table { width: 100%; border-collapse: collapse; font-size: var(--ds-size-reading); font-variant-numeric: tabular-nums }
-.ds-table th { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-mono); letter-spacing: .06em; text-align: left; text-transform: uppercase }
+.ds-table th { color: var(--ds-muted); font: 400 var(--ds-size-label)/1.4 var(--ds-mono); text-align: left }
 .ds-table :where(th, td) { padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-rule); vertical-align: top }
-.ds-table tbody th { font: inherit; color: var(--ds-ink); text-transform: none; letter-spacing: 0 }
+.ds-table tbody th { font: inherit; color: var(--ds-ink) }
 .ds-table-scroll { overflow-x: auto }
 
 /* ─── Controls and code ──────────────────────────────────────────────── */
-/* Buttons are pills: light for the main action, a soft wash for the rest. */
+/* Buttons are pills: ink for the main action, a soft wash for the rest. */
 .ds-button, .ds .ds-more {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--ds-space-2);
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
+  min-height: 2.5rem;
+  padding: 0 1.15rem;
   border: 0;
   border-radius: var(--ds-radius-pill);
-  font: 400 var(--ds-size-control)/1 var(--ds-sans);
+  font: 400 var(--ds-size-control)/1.25rem var(--ds-sans);
+  letter-spacing: -.01em;
   text-decoration: none;
   cursor: pointer;
 }
 .ds-button { color: var(--ds-on-action); background: var(--ds-action) }
 .ds a.ds-button { color: var(--ds-on-action); text-decoration: none }
-.ds-button:hover { opacity: .88 }
+.ds-button:hover { opacity: .82 }
 .ds-button > .ds-icon { margin: 0 }
-.ds .ds-more { color: var(--ds-ink); background: color-mix(in srgb, var(--ds-ink) 10%, transparent) }
-.ds .ds-more:hover { background: color-mix(in srgb, var(--ds-ink) 16%, transparent) }
+.ds .ds-more { color: color-mix(in srgb, var(--ds-ink) 72%, transparent); background: color-mix(in srgb, var(--ds-ink) 6%, transparent) }
+.ds .ds-more:hover { color: var(--ds-ink); background: color-mix(in srgb, var(--ds-ink) 10%, transparent) }
 .ds-more > .ds-icon { order: 1; width: .9em; height: .9em; margin: 0 }
 
 /* Code blocks: a rounded card with a copy button (design.js wires it). */
-.ds-code { position: relative; border-radius: var(--ds-radius-control); background: var(--ds-surface) }
-.ds-code pre { padding: var(--ds-space-4) var(--ds-space-5); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
-.ds-code pre code { font: inherit }
-.ds-code:has(button) pre { padding-top: calc(var(--ds-space-2) * 2 + 1.75rem) }
+.ds-code { position: relative; border: 1px solid var(--ds-rule); border-radius: var(--ds-radius-control); background: var(--ds-surface) }
+.ds-code pre { padding: var(--ds-space-3) var(--ds-space-4); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
+.ds-code pre code { font: inherit; letter-spacing: 0 }
+.ds-code:has(button) pre { padding-right: 5rem }
 .ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-pill); color: var(--ds-muted); background: var(--ds-rule); font: 400 var(--ds-size-label)/1 var(--ds-mono); cursor: pointer }
 .ds-code button:hover { color: var(--ds-ink) }
 

@@ -22,7 +22,7 @@
 - Keep it small. Add a class only when a real page needs it, and document it in `DESIGN.md` and the skill.
 - System fonts only. Never add `@font-face`, `url()` assets, sounds or app-only components.
 - Keep the `ds-*` class names and `--ds-*` properties stable; renaming one is a breaking change (bump the minor while 0.x).
-- Every token must exist in light and dark, with the same value: the system is dark only.
+- Every color token must exist in light and dark. Glow, ember and night colors are the same in both; the rest differ.
 
 ## Releasing
 

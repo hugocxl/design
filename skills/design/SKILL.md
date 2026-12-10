@@ -5,7 +5,7 @@ description: Use @hugocxl/design for the look of every @hugocxl website, product
 
 # @hugocxl/design
 
-A tiny web design system, dark only: near-black `#0e0e0e`, white ink and neutral greys, the system UI font at one weight, monospace details, pill buttons, rounded panels with a soft blue glow and an orange ember, one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
+A tiny web design system, light and dark: one ink and neutral greys, the system UI font at one weight in two tones (ink, then muted), one fluid prose size, large rounded cards 6px apart in a 12-column grid (`ds-bento`, `ds-tile`) with text sections between them, pill buttons, a blue glow, an orange ember and an always-dark ink card, one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
 
 ## Load it
 
@@ -42,13 +42,13 @@ A tiny web design system, dark only: near-black `#0e0e0e`, white ink and neutral
 </body>
 ```
 
-`data-layout="contained"` instead of `"plain"` gives the masthead, column, every `.ds-wide` block, `.ds-bento` tiles and the footer one width, `--ds-container` (45rem); the personal site uses it. Don't fake it with inline `--ds-measure`/`--ds-wide` overrides.
+For card pages put a `<div class="ds-bento">` straight in `<main>` instead of the column. `data-layout="contained"` instead of `"plain"` gives the masthead, column, every `.ds-wide` block, `.ds-bento` tiles and the footer one width, `--ds-container` (45rem). Don't fake it with inline `--ds-measure`/`--ds-wide` overrides.
 
 Docs and changelog pages replace the hero with `<hgroup class="ds-title"><h1>Docs</h1><p>Subline</p></hgroup>` and optional `<ul class="ds-meta"><li class="ds-label">Version 1.2.0</li></ul>`.
 
 ## Classes
 
-`ds` · `ds-masthead` · `ds-wordmark` · `ds-theme` · `ds-column` · `ds-opening` · `ds-hero` · `ds-eyebrow` · `ds-accent` · `ds-actions` · `ds-button` · `ds-more` · `ds-title` · `ds-meta` · `ds-section` · `ds-muted` · `ds-label` · `ds-wide` · `ds-media` · `ds-caption` · `ds-mono` · `ds-split` + `ds-panel[data-tone=glow|ember]` (two tall cards) · `ds-icons` (app icons) · `ds-gallery` (rounded screenshots, `li[data-span=2]`) · `ds-rows` (`li > img? + div > p + .ds-mono`, `[data-kind=dates]`) · `ds-list` · `ds-shelf` (products on square cards) · `ds-bento` + `ds-tile[data-span=4|5|7|8|12][data-kind=hero]` (app page tiles) · `ds-features` (`li > .ds-icon + h3 + p`) · `ds-cta` (closing row) · `ds-grid[data-columns=2|3|4]` (`li > h3 + p`) · `ds-index` (`li > span.ds-label + h3 + p`) · `ds-table` · `ds-table-scroll` · `ds-code` (`pre > code` + `button`) · `ds-footer` · `ds-icon` · `ds-vector` · `ds-visually-hidden`.
+`ds` · `ds-masthead` · `ds-wordmark` · `ds-theme` · `ds-column` · `ds-opening` · `ds-hero` · `ds-eyebrow` · `ds-accent` · `ds-actions` · `ds-button` · `ds-more` · `ds-title` · `ds-meta` · `ds-section` · `ds-muted` · `ds-label` · `ds-wide` · `ds-media` · `ds-caption` · `ds-mono` · `ds-split` + `ds-panel[data-tone=glow|ember]` (two tall cards) · `ds-icons` (app icons) · `ds-gallery` (rounded screenshots, `li[data-span=2]`) · `ds-rows` (`li > img? + div > p + .ds-mono`, `[data-kind=dates]`) · `ds-list` · `ds-shelf` (products on square cards) · `ds-bento` (card grid; `ds-section` inside runs full width between rows) + `ds-tile[data-span=3|4|5|7|8|9|12][data-kind=hero][data-tone=glow|ember|ink][data-layout=split]` (cards) · `ds-points` (`li > h3 + p`, `[data-columns=2|3|4]`) · `ds-options` (framed rows, `aria-current`) · `ds-footnote` · `ds-chip` · `ds-features` (`li > .ds-icon + h3 + p`) · `ds-cta` (closing row) · `ds-grid[data-columns=2|3|4]` (`li > h3 + p`) · `ds-index` (`li > span.ds-label + h3 + p`) · `ds-table` · `ds-table-scroll` · `ds-code` (`pre > code` + `button`) · `ds-footer` · `ds-icon` · `ds-vector` · `ds-visually-hidden`.
 
 ## React
 
@@ -61,7 +61,7 @@ import { Page, Masthead, Hero, Title, Section, Button, Figure, Grid, Index, Foot
 
 ## Rules
 
-- Dark only; the theme switch is hidden. Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients (the glow and ember panels are the only gradients).
+- Light and dark: put `theme.js` in `<head>` and a `.ds-theme` button in the masthead. Pictures must read on both. Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients (the glow and ember panels are the only gradients).
 - One accent phrase per screen; links are underlined text, never accent-colored.
 - One light pill per row; at most three nav links (mono words, icons only on phones), then one pill page link.
 - Sentence case, plain words, no exclamation marks or emoji.
