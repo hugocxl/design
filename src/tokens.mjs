@@ -5,13 +5,14 @@
 export const color = {
   // Light and dark. Neutral greys around one ink; text hierarchy is two tones: ink for the point,
   // muted (ink mixed 58% into the canvas) for what follows. Faint is a third, quieter grey for
-  // section labels and resting list rows. Surface is the card on the canvas. The blue glow and the
-  // orange ember are the same in both themes.
+  // section labels, on the canvas only. Surface is the card on the canvas. The blue glow and the
+  // orange ember are the same in both themes. Every grey that carries words holds 4.5:1 on the
+  // grounds it sits on; scripts/contrast.mjs checks it, so change these with that script.
   light: {
     canvas: '#ffffff',
     ink: '#0e0e0e',
-    muted: '#6b6b6b',
-    faint: '#ababab',
+    muted: '#696969',
+    faint: '#767676',
     rule: '#0e0e0e1f',
     surface: '#f2f2f1',
     edge: '#0e0e0e14',
@@ -53,7 +54,7 @@ export const color = {
     canvas: '#0e0e0e',
     ink: '#f0f0f0',
     muted: '#8a8a8a',
-    faint: '#6a6a6a',
+    faint: '#7b7b7b',
     rule: '#f0f0f024',
     surface: '#181818',
     edge: '#f0f0f012',

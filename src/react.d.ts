@@ -100,6 +100,8 @@ export interface GridItem {
 export interface GridProps extends ComponentPropsWithoutRef<'ul'> {
   columns?: 2 | 3 | 4;
   items: GridItem[];
+  /** The heading level of each tile: 2 straight under the page's h1, 3 (default) under an h2. */
+  level?: 2 | 3;
 }
 export declare function Grid(props: GridProps): ReactNode;
 
@@ -115,6 +117,8 @@ export interface IndexItem {
 }
 export interface IndexProps extends ComponentPropsWithoutRef<'ol'> {
   items: IndexItem[];
+  /** The heading level of each entry: 2 straight under the page's h1, 3 (default) under an h2. */
+  level?: 2 | 3;
 }
 export declare function Index(props: IndexProps): ReactNode;
 

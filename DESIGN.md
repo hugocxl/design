@@ -35,8 +35,8 @@ Sentence case everywhere. Headlines balance; paragraphs wrap pretty. Prose measu
 | --- | --- | --- |
 | `--ds-canvas` | #ffffff / #0e0e0e | Page |
 | `--ds-ink` | #0e0e0e / #f0f0f0 | Text that matters |
-| `--ds-muted` | #6b6b6b / #8a8a8a | Supporting text: ink mixed 58% into the canvas |
-| `--ds-faint` | #ababab / #6a6a6a | Section labels, the eyebrow |
+| `--ds-muted` | #696969 / #8a8a8a | Supporting text, on the canvas and on cards |
+| `--ds-faint` | #767676 / #7b7b7b | Section labels, the eyebrow. On the canvas only: it is the lightest grey that still holds 4.5:1 there |
 | `--ds-rule` | ink at 12% / 14% | Hairlines, frames of `.ds-options` |
 | `--ds-surface` / `--ds-edge` | #f2f2f1 / #181818 | Cards, pictures, code |
 | `--ds-accent` / `--ds-accent-text` | blue | Focus ring; one accent phrase (`.ds-accent`) |
@@ -48,6 +48,7 @@ Sentence case everywhere. Headlines balance; paragraphs wrap pretty. Prose measu
 
 - **Muted continues a thought.** Lead with the point in ink, follow in `<span class="ds-muted">`, in paragraphs and in headlines alike.
 - **The accent is scarce.** At most one phrase per page, and never on links or buttons.
+- **Contrast.** Every pairing of words or a control with its ground holds WCAG AA (4.5:1 for text, 3:1 for the parts of a control) in light, dark and each card tone. `node scripts/contrast.mjs --all` in the repository lists them and `npm test` fails when one drops under. Glow and ember cards are the exception, listed there as open: white words do not hold 4.5:1 on the light corner of the gradient, so keep words on those cards few and large. The accent phrase sits on the canvas, a plain card or an ink card.
 - **Both themes.** `theme.js` in `<head>` follows `prefers-color-scheme` and remembers a choice made with a `[data-ds-theme]` button (`.ds-theme`). Every color token exists in both; pictures must read on either.
 
 ## Space and shape
@@ -83,19 +84,19 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 | `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow|ember|ink"` |
 | `ds-bento` | `div` in `main` | The card grid: 12 columns, 6px apart, up to 84rem; the masthead and footer line up with the words in the cards. A `.ds-section` inside runs full width on the canvas, between rows of cards |
 | `ds-tile` | `section`/`div`/`a` | A card, 6 columns (`data-span="3|4|5|7|8|9|12"`; full width under 56rem). Words at the top: optional icon `img` or `.ds-label`, `h2`, a muted `p`; a lead `p` first is ink with muted continuation. A trailing `.ds-actions` or `.ds-footnote` sits at the foot. A `figure` first bleeds to the top edge (3:2) and pushes the words down; a `figure` after the words bleeds to the bottom edge; a lone `figure` fills it. `data-kind="hero"` fills the first screen with a display `h1`, words at the foot. `data-tone="glow|ember|ink|aurora|meadow|peach"` (pastel tones: at most one or two per page, on what matters most). `data-layout="split"`: two columns with a hairline, a `div` (h2, p, actions) beside e.g. `.ds-points` |
-| `ds-points` | `ul` | Short claims: `li > (.ds-icon | img | svg.ds-vector | .ds-label)? + h3 + p`, hairlines between; `data-columns="2|3|4"` side by side without hairlines |
+| `ds-points` | `ul` | Short claims: `li > (.ds-icon | img | svg.ds-vector | .ds-label)? + (h2 | h3) + p`, hairlines between; `data-columns="2|3|4"` side by side without hairlines |
 | `ds-options` | `ul` | Framed rows: name on the left, a detail on the right (last child); `aria-current` marks one; `li > a` for links. Plans, accounts, downloads |
 | `ds-footnote` | `p` | Small muted line under a block |
 | `ds-chip` | `a` | Inline pill link with a small gradient dot, inside a sentence |
-| `ds-features` | `ul` in a tile | Four across: `li > .ds-icon + h3 + p` |
+| `ds-features` | `ul` in a tile | Four across: `li > .ds-icon + (h2 | h3) + p` |
 | `ds-cta` | `section` in `ds-bento` | Closing row on the canvas: app icon, a two-line `h2`, then `.ds-actions` |
 | `ds-icons` | `span`/`ul` | A row of app icons |
 | `ds-gallery` | `ul` | Rounded pictures close together, 2 columns; `li[data-span="2"]` runs full width |
 | `ds-rows` | `ul`/`ol` | `li > img? + div > p + .ds-mono`; `data-kind="dates"` puts the date above |
 | `ds-list` | `ul` | Plain list, one line each |
 | `ds-shelf` | `ul` | Products on square cards, captions below, 3 columns |
-| `ds-grid` + `data-columns="2|3|4"` | `ul` | Tiles: `li > .ds-label? + h3 + p` |
-| `ds-index` | `ol` | Entries: `li > .ds-label + h3 + p` (changelog, posts) |
+| `ds-grid` + `data-columns="2|3|4"` | `ul` | Tiles: `li > .ds-label? + (h2 | h3) + p` |
+| `ds-index` | `ol` | Entries: `li > .ds-label + (h2 | h3) + p` (changelog, posts). See Headings |
 | `ds-media` | `div` | 3:2 rounded picture |
 | `ds-caption` | `figcaption` | Holds a `.ds-label` |
 | `ds-table`, `ds-table-scroll` | `table`, `div` | Data tables, scroll wrapper |
@@ -104,6 +105,10 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 | `ds-icon` | `svg` | 1em icon before words |
 | `ds-vector` | `svg` | Line illustration in ink |
 | `ds-visually-hidden` | any | Screen-reader only |
+
+## Headings
+
+Headings never skip a level: `h1`, then `h2`, then `h3`. The titles in `.ds-points`, `.ds-grid`, `.ds-features` and `.ds-index` look the same as `h2` or `h3`, so pick the level by what comes before: `h2` when the list follows the page's `h1` with no `h2` between (a changelog, a home page of tiles), `h3` inside a `.ds-section` or a card that has its own `h2`. The other headings have one level each: `h1` for the page (`.ds-hero`, `.ds-title`, a hero tile), `h2` for `.ds-section`, `.ds-tile`, `.ds-panel` and `.ds-cta`. A small `h3` straight in a tile (`.ds-tile > h3`) needs an `h2` before it on the page.
 
 ## Page recipes
 
@@ -115,7 +120,7 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 
 **Docs.** `.ds-title` (h1 "Docs" + subline), `.ds-meta`, then one section per topic with `id`s. Tables in `.ds-table-scroll`, commands in `.ds-code`.
 
-**Changelog.** `.ds-title`, one intro section, then `ol.ds-index`: each `li id="v<version>"` has a date label and `h3` version, groups as `<p><strong>Added.</strong> …</p>`.
+**Changelog.** `.ds-title`, one intro section, then `ol.ds-index`: each `li id="v<version>"` has a date label and the version as an `h2` (the page has no other heading between the `h1` and the versions, so an `h3` would skip a level), groups as `<p><strong>Added.</strong> …</p>`.
 
 ## Pictures
 

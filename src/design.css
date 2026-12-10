@@ -52,6 +52,8 @@ body:has(> .ds) { margin: 0 }
 .ds a:hover { text-decoration-color: currentColor }
 .ds :where(code, kbd, samp) { font-family: var(--ds-mono); font-size: .9em; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums slashed-zero }
 .ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
+/* On a gradient card the blue ring would vanish; there it takes the card's ink. */
+.ds :is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"], [data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) :focus-visible { outline-color: var(--ds-ink) }
 .ds-muted { color: var(--ds-muted) }
 .ds-accent { color: var(--ds-accent-text) }
 /* hidden always wins, even over the display of a card or a list. */
@@ -242,6 +244,7 @@ body:has(> .ds) { margin: 0 }
   --ds-faint: color-mix(in srgb, var(--ds-night-ink) 40%, var(--ds-night));
   --ds-rule: color-mix(in srgb, var(--ds-night-ink) 14%, transparent);
   --ds-surface: color-mix(in srgb, var(--ds-night-ink) 7%, var(--ds-night));
+  --ds-accent-text: color-mix(in srgb, var(--ds-accent) 80%, var(--ds-night-ink));
   --ds-action: var(--ds-night-ink);
   --ds-on-action: var(--ds-night);
   color: var(--ds-night-ink);
@@ -251,7 +254,7 @@ body:has(> .ds) { margin: 0 }
 }
 :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) {
   --ds-ink: var(--ds-night);
-  --ds-muted: color-mix(in srgb, var(--ds-night) 75%, transparent);
+  --ds-muted: color-mix(in srgb, var(--ds-night) 77%, transparent);
   --ds-faint: color-mix(in srgb, var(--ds-night) 60%, transparent);
   --ds-rule: color-mix(in srgb, var(--ds-night) 14%, transparent);
   --ds-action: var(--ds-night);
@@ -283,6 +286,8 @@ body:has(> .ds) { margin: 0 }
     radial-gradient(75% 75% at 100% 100%, var(--ds-peach-d), transparent 70%),
     var(--ds-peach-base);
 }
+/* 60% ink is too light for a second line on a pastel; it takes the card's muted instead. */
+.ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) :is(h1, h2) .ds-muted { color: var(--ds-muted) }
 .ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) .ds-more { color: var(--ds-night); background: rgb(255 255 255 / .45) }
 .ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) .ds-more:hover { background: rgb(255 255 255 / .65) }
 :is(.ds-panel, .ds-tile)[data-tone] :is(.ds-label, .ds-mono) { color: var(--ds-muted) }
@@ -330,12 +335,14 @@ body:has(> .ds) { margin: 0 }
    data-columns="2" | "3" | "4" sets them side by side instead, without hairlines. */
 .ds-points { display: grid; margin: 0; padding: 0; list-style: none }
 .ds-points > li + li { margin-top: var(--ds-space-5); padding-top: var(--ds-space-5); border-top: 1px solid var(--ds-rule) }
-.ds-points h3 { color: var(--ds-ink); font-size: var(--ds-size-body); font-weight: 400; line-height: 1.3; letter-spacing: -.01em }
+/* The title is h2 or h3, whichever keeps the page's headings in order; .ds in front so an h2
+   here wins over a card's own h2. The same goes for .ds-grid, .ds-features and .ds-index. */
+.ds .ds-points :is(h2, h3) { max-width: none; color: var(--ds-ink); font-size: var(--ds-size-body); font-weight: 400; line-height: 1.3; letter-spacing: -.01em; text-wrap: wrap }
 .ds-points p { margin-top: var(--ds-space-1); color: var(--ds-muted); font-size: var(--ds-size-body); line-height: 1.35; letter-spacing: -.01em }
-.ds-points h3 a { color: inherit; text-decoration: none }
-.ds-points h3 a:hover { text-decoration: underline }
+.ds-points :is(h2, h3) a { color: inherit; text-decoration: none }
+.ds-points :is(h2, h3) a:hover { text-decoration: underline }
 .ds-points li > img { display: block; width: 3rem; height: 3rem; margin-bottom: var(--ds-space-4) }
-.ds-points .ds-label + h3 { margin-top: var(--ds-space-1) }
+.ds-points .ds-label + :is(h2, h3) { margin-top: var(--ds-space-1) }
 .ds-points li > .ds-vector { width: 100%; max-width: 15rem; height: auto; aspect-ratio: 4 / 3; margin: 0 0 var(--ds-space-3) -.75rem }
 .ds-points .ds-icon { display: block; width: 2rem; height: 2rem; margin: 0 0 var(--ds-space-4); stroke-width: 1.25 }
 .ds-points[data-columns] { grid-template-columns: repeat(var(--ds-cols, 2), minmax(0, 1fr)); gap: var(--ds-space-7) var(--ds-space-7) }
@@ -398,9 +405,9 @@ body:has(> .ds) { margin: 0 }
 .ds-grid[data-columns="2"] { --ds-cols: 2 }
 .ds-grid[data-columns="4"] { --ds-cols: 4 }
 .ds-grid > li { display: flex; flex-direction: column; padding: var(--ds-space-6); border-radius: var(--ds-radius-media); background: var(--ds-surface) }
-.ds-grid h3 { margin-top: auto; font-size: var(--ds-size-body); font-weight: 400; line-height: 1.3 }
-.ds-grid h3 a { color: var(--ds-ink); text-decoration: none }
-.ds-grid h3 a:hover { text-decoration: underline }
+.ds .ds-grid :is(h2, h3) { max-width: none; margin-top: auto; font-size: var(--ds-size-body); font-weight: 400; line-height: 1.3; letter-spacing: inherit; text-wrap: wrap }
+.ds-grid :is(h2, h3) a { color: var(--ds-ink); text-decoration: none }
+.ds-grid :is(h2, h3) a:hover { text-decoration: underline }
 .ds-grid p { margin-top: var(--ds-space-1); font-size: var(--ds-size-body); line-height: 1.35; color: var(--ds-muted) }
 .ds-grid .ds-label { margin-bottom: var(--ds-space-4) }
 @container (max-width: 34rem) { .ds-grid { grid-template-columns: minmax(0, 1fr) } }
@@ -510,7 +517,7 @@ body:has(> .ds) { margin: 0 }
 /* Features: an icon, a name and a line, four across. */
 .ds-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-8) var(--ds-space-6); margin: 0; padding: 0; list-style: none }
 .ds-features .ds-icon { display: block; width: 2rem; height: 2rem; margin: 0 0 var(--ds-space-4) }
-.ds-features h3 { font-size: calc(var(--ds-size-prose) * .9); font-weight: 400; line-height: 1.3 }
+.ds .ds-features :is(h2, h3) { max-width: none; font-size: calc(var(--ds-size-prose) * .9); font-weight: 400; line-height: 1.3; letter-spacing: inherit; text-wrap: wrap }
 .ds-features p { max-width: 15em; margin-top: var(--ds-space-1); color: var(--ds-muted); font-size: calc(var(--ds-size-prose) * .9); line-height: 1.3 }
 
 /* The closing row: the app icon, a line and the actions, on the canvas. */
@@ -536,11 +543,12 @@ body:has(> .ds) { margin: 0 }
 }
 
 /* ─── Index list and table ───────────────────────────────────────────── */
-/* The index (changelog, posts, experience): a monospace date above a line in two tones. */
+/* The index (changelog, posts, experience): a monospace date above a line in two tones. The line
+   is the heading the page's outline needs: h2 straight under the page title, h3 under an h2. */
 .ds-index { display: grid; gap: var(--ds-space-7); margin-top: var(--ds-space-6); padding: 0; list-style: none }
 .ds-index > li { display: grid; gap: var(--ds-space-1); scroll-margin-top: calc(var(--ds-bar) + var(--ds-space-5)) }
-.ds-index h3 { font-size: var(--ds-size-prose); font-weight: 400; line-height: 1.3; letter-spacing: -.01em }
-.ds-index h3 a { color: var(--ds-ink); text-decoration: none }
+.ds .ds-index :is(h2, h3) { max-width: none; font-size: var(--ds-size-prose); font-weight: 400; line-height: 1.3; letter-spacing: -.01em; text-wrap: wrap }
+.ds-index :is(h2, h3) a { color: var(--ds-ink); text-decoration: none }
 .ds-index p { max-width: 36em; color: var(--ds-muted); font-size: var(--ds-size-body); line-height: 1.4 }
 .ds-index p + p { margin-top: var(--ds-space-2) }
 .ds-index :where(ul, ol) { margin-top: var(--ds-space-3); padding-left: 1.2em; color: var(--ds-muted); font-size: var(--ds-size-body) }
@@ -580,7 +588,7 @@ body:has(> .ds) { margin: 0 }
 .ds-code pre { padding: var(--ds-space-3) var(--ds-space-4); overflow-x: auto; font: 400 var(--ds-size-code)/1.6 var(--ds-mono); font-variant-numeric: tabular-nums slashed-zero; white-space: pre; tab-size: 2 }
 .ds-code pre code { font: inherit; letter-spacing: 0 }
 .ds-code:has(button) pre { padding-right: 5rem }
-.ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-pill); color: var(--ds-muted); background: var(--ds-rule); font: 400 var(--ds-size-label)/1 var(--ds-mono); cursor: pointer }
+.ds-code button { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); min-height: 1.75rem; padding: 0 var(--ds-space-3); border: 0; border-radius: var(--ds-radius-pill); color: color-mix(in srgb, var(--ds-ink) 72%, transparent); background: var(--ds-rule); font: 400 var(--ds-size-label)/1 var(--ds-mono); cursor: pointer }
 .ds-code button:hover { color: var(--ds-ink) }
 
 @media (prefers-reduced-motion: no-preference) {

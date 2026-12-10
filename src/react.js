@@ -92,20 +92,22 @@ export function Figure({ src, alt = '', width, height, caption, wide = true, chi
     caption ? h('figcaption', { className: 'ds-caption' }, h('span', { className: 'ds-label' }, caption)) : null);
 }
 
-export function Grid({ columns = 3, items = [], className, ...rest }) {
+// level: 2 when the tiles follow the page's h1 with no h2 between, 3 under an h2.
+export function Grid({ columns = 3, items = [], level = 3, className, ...rest }) {
   return h('ul', { className: cx('ds-grid', className), 'data-columns': String(columns), ...rest },
     items.map((item, i) => h('li', { key: item.key ?? i },
       item.visual,
-      h('h3', null, item.href ? h('a', { href: item.href }, item.title) : item.title),
+      h(level === 2 ? 'h2' : 'h3', null, item.href ? h('a', { href: item.href }, item.title) : item.title),
       item.description ? h('p', null, item.description) : null)));
 }
 
-export function Index({ items = [], className, ...rest }) {
+// level: 2 when the list follows the page's h1 (a changelog), 3 under an h2.
+export function Index({ items = [], level = 3, className, ...rest }) {
   return h('ol', { className: cx('ds-index', className), ...rest },
     items.map((item, i) => h('li', { key: item.key ?? i, id: item.id },
       h('span', { className: 'ds-label' }, item.label),
       h('div', null,
-        h('h3', null, item.href ? h('a', { href: item.href }, item.title) : item.title),
+        h(level === 2 ? 'h2' : 'h3', null, item.href ? h('a', { href: item.href }, item.title) : item.title),
         item.description ? h('p', null, item.description) : null,
         item.children))));
 }

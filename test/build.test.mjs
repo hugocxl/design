@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'lightningcss';
+import { audit, pairings, unpaired } from '../scripts/contrast.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -119,6 +120,12 @@ test('React components render the ds-* markup', async () => {
     assert.ok(html.includes(needle), `missing ${needle}`);
   }
   assert.ok(renderToStaticMarkup(h(ui.Page, { layout: 'contained' })).includes('data-layout="contained"'));
+  // Index entries are h3 unless the list follows the page's h1, as on a changelog.
+  const entry = { label: '3 Dec 2026', title: '0.1.0' };
+  assert.ok(renderToStaticMarkup(h(ui.Index, { items: [entry] })).includes('<h3>0.1.0</h3>'));
+  assert.ok(renderToStaticMarkup(h(ui.Index, { level: 2, items: [entry] })).includes('<h2>0.1.0</h2>'));
+  assert.ok(renderToStaticMarkup(h(ui.Grid, { items: [{ title: 'One' }] })).includes('<h3>One</h3>'));
+  assert.ok(renderToStaticMarkup(h(ui.Grid, { level: 2, items: [{ title: 'One' }] })).includes('<h2>One</h2>'));
 });
 
 test('the example pages only use classes design.css defines', () => {
@@ -139,4 +146,24 @@ test('the contained layout gives every block one width, --ds-container', async (
   assert.match(css, /\.ds\[data-layout="contained"\]:has\(\.ds-bento\) \{\s*--ds-measure: var\(--ds-container\);\s*--ds-wide: var\(--ds-container\);/);
   assert.match(css, /\.ds\[data-layout="contained"\] \.ds-masthead \{ padding-inline: [^}]*var\(--ds-container\)/);
   assert.match(css, /\.ds\[data-layout="contained"\] \.ds-bento \{\s*--ds-bento: min\(100%, var\(--ds-container\)\);/);
+});
+
+test('every pairing of words or a control with its ground holds WCAG AA', () => {
+  const rows = audit();
+  assert.ok(rows.length > 300, 'the audit found the themes and the card tones');
+  const failed = rows.filter(row => !row.pass && !row.open);
+  assert.deepEqual(failed.map(row => `${row.context}: ${row.what}, ${row.color} on ${row.ground} (${row.on}) is ${row.ratio.toFixed(2)}, needs ${row.min}`), []);
+  // A colour design.css declares must be in the audit, so a new one cannot ship unchecked.
+  const css = read('src/design.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const declared = new Set([...css.matchAll(/[;{\s](?:outline-)?color:\s*([^;}]+?)\s*[;}]/g)].map(m => m[1]));
+  const known = new Set([...pairings.map(pairing => pairing.color), ...unpaired]);
+  for (const value of declared) assert.ok(known.has(value), `color: ${value} is not in scripts/contrast.mjs`);
+});
+
+test('list titles take h2 or h3, so no recipe forces a skipped heading level', () => {
+  const css = read('dist/design.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const list of ['ds-points', 'ds-grid', 'ds-features', 'ds-index']) {
+    assert.match(css, new RegExp(`\\.ds \\.${list} :is\\(h2, h3\\) \\{[^}]*max-width: none`), list);
+    assert.doesNotMatch(css, new RegExp(`\\.${list}[^{,]* h3[ {]`), `${list} styles h3 alone`);
+  }
 });
