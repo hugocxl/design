@@ -1,6 +1,6 @@
 {
   "name": "@hugocxl/design",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "The design system for @hugocxl product pages and personal sites: system font at one weight in two tones, light and dark, rounded cards in a 12-column grid, monospace details, one blue accent.",
   "type": "module",
   "license": "MIT",
