@@ -160,10 +160,50 @@ test('every pairing of words or a control with its ground holds WCAG AA', () => 
   for (const value of declared) assert.ok(known.has(value), `color: ${value} is not in scripts/contrast.mjs`);
 });
 
+test('the ink card is the opposite of the theme', async () => {
+  const { tokens } = await import('@hugocxl/design/tokens');
+  const { light, dark } = tokens.color;
+  // A black card with light words in the light theme, a white card with dark words in the dark one.
+  assert.equal(light.inverse, '#0a0a0a');
+  assert.equal(dark.inverse, '#ffffff');
+  for (const key of ['inverse', 'inverse-ink', 'inverse-muted', 'inverse-faint', 'inverse-accent', 'inverse-accent-text']) {
+    assert.notEqual(light[key], dark[key], `${key} must differ between the themes`);
+  }
+  const css = read('dist/design.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const [, rule] = css.match(/\n:is\(\.ds-panel, \.ds-tile\)\[data-tone="ink"\] \{([^}]*)\}/);
+  assert.match(rule, /background: var\(--ds-inverse\);/);
+  assert.match(rule, /color: var\(--ds-inverse-ink\);/);
+  for (const name of ['--ds-ink', '--ds-muted', '--ds-faint', '--ds-rule', '--ds-surface', '--ds-accent', '--ds-accent-text', '--ds-action', '--ds-on-action']) {
+    assert.match(rule, new RegExp(`${name}: [^;]*--ds-inverse`), `${name} follows the inverted palette`);
+  }
+  assert.doesNotMatch(rule, /night|border/);
+  // color-scheme flips with the theme, under the same selectors tokens.css uses.
+  assert.match(rule, /color-scheme: dark/);
+  assert.match(css, /:root:not\(\[data-theme=light\]\) :is\(\.ds-panel, \.ds-tile\)\[data-tone="ink"\] \{ color-scheme: light \}/);
+  assert.match(css, /:root\[data-theme=dark\] :is\(\.ds-panel, \.ds-tile\)\[data-tone="ink"\] \{ color-scheme: light \}/);
+  // Audited as its own context in each theme, and against the page.
+  const rows = audit();
+  for (const theme of ['light', 'dark']) {
+    assert.ok(rows.filter(row => row.context === `${theme}, ink card`).length >= 12, `${theme} ink card`);
+    const page = rows.filter(row => row.context === theme && row.what === 'Ink card against the page');
+    assert.equal(page.length, 2);
+    for (const row of page) assert.ok(row.ratio > 15, `${theme}: the ink card reads as the page`);
+  }
+});
+
 test('list titles take h2 or h3, so no recipe forces a skipped heading level', () => {
   const css = read('dist/design.css').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const list of ['ds-points', 'ds-grid', 'ds-features', 'ds-index']) {
     assert.match(css, new RegExp(`\\.ds \\.${list} :is\\(h2, h3\\) \\{[^}]*max-width: none`), list);
     assert.doesNotMatch(css, new RegExp(`\\.${list}[^{,]* h3[ {]`), `${list} styles h3 alone`);
   }
+});
+
+test('points and options under a text section keep their space above', () => {
+  const css = read('dist/design.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  // The lists reset their margin in a later rule of one class, so the section rule needs two.
+  assert.match(css, /\.ds-section > :is\(\.ds-points, \.ds-options\) \{ margin-top: var\(--ds-space-6\) \}/);
+  for (const list of ['ds-points', 'ds-options']) assert.match(css, new RegExp(`\\.${list} \\{[^}]*margin: 0`), list);
+  // No section rule may set a margin through :where on the child itself: a later one-class reset would win.
+  assert.doesNotMatch(css, /\.ds-section > :where\([^)]*\) \{[^}]*margin/);
 });

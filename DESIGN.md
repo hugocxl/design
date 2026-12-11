@@ -8,7 +8,7 @@ The rules of `@hugocxl/design`, for product pages, docs and the personal site. W
 - **Cards and words.** Pages are a grid of large rounded cards set 6px apart (`.ds-bento`), with full-width text sections on the canvas between rows of cards. Cards vary in size; not every idea needs a card.
 - **Two tones do the hierarchy.** The point in ink, what follows in muted, often in the same sentence. One weight (400) for every word, at one fluid prose size for almost everything; headings are larger, never bolder. 500 only for `strong` and the wordmark.
 - **Monospace for details.** Dates, versions, platforms, captions and the footer are set in the system monospace, small, in sentence case.
-- **Soft, round surfaces.** Cards on a slightly darker (light) or lighter (dark) surface, no borders and no shadows. One soft blue glow for the card that matters most, an orange ember for contrast, and an ink card that stays dark in both themes for a statement. The glow and the ember are the only gradients besides product pictures.
+- **Soft, round surfaces.** Cards on a slightly darker (light) or lighter (dark) surface, no borders and no shadows. One soft blue glow for the card that matters most, an orange ember for contrast, and an ink card, the inverse of the theme (black in light, white in dark), for a statement; it contrasts with the page on its own, so it has no border either. The glow and the ember are the only gradients besides product pictures.
 
 ## Type
 
@@ -41,14 +41,17 @@ Sentence case everywhere. Headlines balance; paragraphs wrap pretty. Prose measu
 | `--ds-surface` / `--ds-edge` | #f2f2f1 / #181818 | Cards, pictures, code |
 | `--ds-accent` / `--ds-accent-text` | blue | Focus ring; one accent phrase (`.ds-accent`) |
 | `--ds-action` / `--ds-on-action` | ink / canvas | The main pill button |
-| `--ds-night`, `--ds-night-ink`, `--ds-night-muted` | the same in both | The ink card (`data-tone="ink"`) |
+| `--ds-inverse`, `--ds-inverse-ink` | #0a0a0a, #f0f0f0 / #ffffff, #0e0e0e | The ink card (`data-tone="ink"`): the opposite of the theme, a black card with light words in light, a white card with dark words in dark |
+| `--ds-inverse-muted`, `--ds-inverse-faint` | #808080, #7b7b7b / #696969, #767676 | Muted and faint words on the ink card |
+| `--ds-inverse-accent`, `--ds-inverse-accent-text` | #0090ff, #33a6ff / #0077e0, #0068c4 | Focus ring and accent phrase on the ink card |
+| `--ds-night`, `--ds-night-ink`, `--ds-night-muted` | the same in both | The fixed dark words on pastel cards and on the pills of gradient cards |
 | `--ds-aurora-*`, `--ds-meadow-*`, `--ds-peach-*` | the same in both | Pastel cards (`data-tone="aurora|meadow|peach"`) with dark text |
 | `--ds-glow-a/b/c`, `--ds-glow-base` | blues and an indigo | `.ds-panel[data-tone="glow"]` |
 | `--ds-ember-a/b/c`, `--ds-ember-base` | oranges and a deep red | `.ds-panel[data-tone="ember"]`, contrast beside a glow panel |
 
 - **Muted continues a thought.** Lead with the point in ink, follow in `<span class="ds-muted">`, in paragraphs and in headlines alike.
 - **The accent is scarce.** At most one phrase per page, and never on links or buttons.
-- **Contrast.** Every pairing of words or a control with its ground holds WCAG AA (4.5:1 for text, 3:1 for the parts of a control) in light, dark and each card tone. `node scripts/contrast.mjs --all` in the repository lists them and `npm test` fails when one drops under. Glow and ember cards are the exception, listed there as open: white words do not hold 4.5:1 on the light corner of the gradient, so keep words on those cards few and large. The accent phrase sits on the canvas, a plain card or an ink card.
+- **Contrast.** Every pairing of words or a control with its ground holds WCAG AA (4.5:1 for text, 3:1 for the parts of a control) in light, dark and each card tone; the ink card is checked as a black card in light and a white card in dark, and against the page. `node scripts/contrast.mjs --all` in the repository lists them and `npm test` fails when one drops under. Glow and ember cards are the exception, listed there as open: white words do not hold 4.5:1 on the light corner of the gradient, so keep words on those cards few and large. The accent phrase sits on the canvas, a plain card or an ink card.
 - **Both themes.** `theme.js` in `<head>` follows `prefers-color-scheme` and remembers a choice made with a `[data-ds-theme]` button (`.ds-theme`). Every color token exists in both; pictures must read on either.
 
 ## Space and shape
@@ -81,9 +84,9 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 | `ds-label`, `ds-mono` | `span` | Mono detail (inline, block) |
 | `ds-wide` | any | Breaks out to the wide measure |
 | `ds-split` | `section` | Two `.ds-panel`s side by side (wide; one column on phones) |
-| `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow|ember|ink"` |
+| `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow|ember|ink"` (ink inverts the theme) |
 | `ds-bento` | `div` in `main` | The card grid: 12 columns, 6px apart, up to 84rem; the masthead and footer line up with the words in the cards. A `.ds-section` inside runs full width on the canvas, between rows of cards |
-| `ds-tile` | `section`/`div`/`a` | A card, 6 columns (`data-span="3|4|5|7|8|9|12"`; full width under 56rem). Words at the top: optional icon `img` or `.ds-label`, `h2`, a muted `p`; a lead `p` first is ink with muted continuation. A trailing `.ds-actions` or `.ds-footnote` sits at the foot. A `figure` first bleeds to the top edge (3:2) and pushes the words down; a `figure` after the words bleeds to the bottom edge; a lone `figure` fills it. `data-kind="hero"` fills the first screen with a display `h1`, words at the foot. `data-tone="glow|ember|ink|aurora|meadow|peach"` (pastel tones: at most one or two per page, on what matters most). `data-layout="split"`: two columns with a hairline, a `div` (h2, p, actions) beside e.g. `.ds-points` |
+| `ds-tile` | `section`/`div`/`a` | A card, 6 columns (`data-span="3|4|5|7|8|9|12"`; full width under 56rem). Words at the top: optional icon `img` or `.ds-label`, `h2`, a muted `p`; a lead `p` first is ink with muted continuation. A trailing `.ds-actions` or `.ds-footnote` sits at the foot. A `figure` first bleeds to the top edge (3:2) and pushes the words down; a `figure` after the words bleeds to the bottom edge; a lone `figure` fills it. `data-kind="hero"` fills the first screen with a display `h1`, words at the foot. `data-tone="glow|ember|ink|aurora|meadow|peach"` (pastel tones: at most one or two per page, on what matters most; ink is the inverse of the theme, and everything inside it follows: muted, rules, pills, code, the accent and the focus ring). `data-layout="split"`: two columns with a hairline, a `div` (h2, p, actions) beside e.g. `.ds-points` |
 | `ds-points` | `ul` | Short claims: `li > (.ds-icon | img | svg.ds-vector | .ds-label)? + (h2 | h3) + p`, hairlines between; `data-columns="2|3|4"` side by side without hairlines |
 | `ds-options` | `ul` | Framed rows: name on the left, a detail on the right (last child); `aria-current` marks one; `li > a` for links. Plans, accounts, downloads |
 | `ds-footnote` | `p` | Small muted line under a block |

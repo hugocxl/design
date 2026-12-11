@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Computes the WCAG 2 contrast ratio of every text and control colour pairing design.css ships, in
-// light and dark and inside every card tone. `node scripts/contrast.mjs` prints the pairings
+// light and dark and inside every card tone. The ink card is the opposite of the theme, so it is
+// audited once as a black card (light) and once as a white card (dark), and against the page. `node scripts/contrast.mjs` prints the pairings
 // under their minimum (`--all` prints every one) and exits 1 when one is not listed as open;
 // test/build.test.mjs runs the same audit.
 import { readFileSync } from 'node:fs';
@@ -132,11 +133,17 @@ export const pairings = [
   { what: 'Copy button of a code block', color: 'color-mix(in srgb, var(--ds-ink) 72%, transparent)', on: 'var(--ds-rule)', ground: 'var(--ds-surface)', min: TEXT, tones: [null, 'ink'] },
   { what: 'Focus ring', color: 'var(--ds-accent)', min: UI, tones: [null, 'ink'] },
   { what: 'Focus ring', color: 'var(--ds-ink)', min: UI, tones: [...gradients, ...pastels] },
+  // The ink card: it must stand out from the page and from the plain cards beside it in both
+  // themes, and what a card can hold (a faint detail, a code block) must read on it.
+  { what: 'Ink card against the page', color: 'var(--ds-inverse)', min: UI, tones: [null] },
+  { what: 'Faint detail', color: 'var(--ds-faint)', min: TEXT, tones: ['ink'] },
+  { what: 'Words on a surface in the card, code', color: 'var(--ds-ink)', ground: 'var(--ds-surface)', min: TEXT, tones: ['ink'] },
+  { what: 'Muted text on a surface in the card', color: 'var(--ds-muted)', ground: 'var(--ds-surface)', min: TEXT, tones: ['ink'] },
 ];
 
 // Declared colours the audit cannot or need not pair: inherited ones, the caption over a picture
 // (the picture decides), and the tone rules' own `color`, which repeat that tone's --ds-ink.
-export const unpaired = ['inherit', 'rgb(255 255 255 / .86)', '#fff', 'var(--ds-night-ink)'];
+export const unpaired = ['inherit', 'rgb(255 255 255 / .86)', '#fff', 'var(--ds-inverse-ink)'];
 
 // Open: white words on the glow and ember gradients do not hold AA on the lighter colours, and no
 // small change fixes that (the light corner would have to go). They are reported, not failed,

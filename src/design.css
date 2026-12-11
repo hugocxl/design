@@ -88,7 +88,8 @@ body:has(> .ds) { margin: 0 }
 .ds-section :where(ul:not([class]), ol:not([class])) { max-width: 36em; padding-left: 1.2em; font-size: var(--ds-size-body); line-height: 1.4 }
 .ds-section :where(ul:not([class]), ol:not([class])) > li + li { margin-top: var(--ds-space-2) }
 .ds-section > :where(ul, ol, .ds-rows, .ds-list, .ds-points, .ds-options) + p { margin-top: var(--ds-space-7) }
-.ds-section > :where(.ds-points, .ds-options) { margin-top: var(--ds-space-6) }
+/* :is, not :where: the lists reset their own margin further down, and this has to win over that. */
+.ds-section > :is(.ds-points, .ds-options) { margin-top: var(--ds-space-6) }
 
 /* ─── Masthead and footer ────────────────────────────────────────────── */
 /* The sticky bar: the wordmark, up to three links on the right, one pill, the theme switch. */
@@ -213,8 +214,9 @@ body:has(> .ds) { margin: 0 }
 }
 
 /* Tones for panels and tiles. Glow and ember are the saturated gradients; aurora, meadow and peach
-   the pastel ones, with dark text, for the one or two things on a page that matter most; ink is a
-   card that stays dark in both themes, for a statement. Use them scarcely. */
+   the pastel ones, with dark text, for the one or two things on a page that matter most; ink is
+   the inverted card, black in the light theme and white in the dark one, for a statement. It
+   contrasts with the page in both, so it has no border. Use them scarcely. */
 :is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"]) {
   --ds-ink: #fff;
   --ds-muted: rgb(255 255 255 / .74);
@@ -239,19 +241,25 @@ body:has(> .ds) { margin: 0 }
     var(--ds-ember-base);
 }
 :is(.ds-panel, .ds-tile)[data-tone="ink"] {
-  --ds-ink: var(--ds-night-ink);
-  --ds-muted: var(--ds-night-muted);
-  --ds-faint: color-mix(in srgb, var(--ds-night-ink) 40%, var(--ds-night));
-  --ds-rule: color-mix(in srgb, var(--ds-night-ink) 14%, transparent);
-  --ds-surface: color-mix(in srgb, var(--ds-night-ink) 7%, var(--ds-night));
-  --ds-accent-text: color-mix(in srgb, var(--ds-accent) 80%, var(--ds-night-ink));
-  --ds-action: var(--ds-night-ink);
-  --ds-on-action: var(--ds-night);
-  color: var(--ds-night-ink);
-  background: var(--ds-night);
-  border: 1px solid color-mix(in srgb, var(--ds-night-ink) 9%, transparent);
+  --ds-ink: var(--ds-inverse-ink);
+  --ds-muted: var(--ds-inverse-muted);
+  --ds-faint: var(--ds-inverse-faint);
+  --ds-rule: color-mix(in srgb, var(--ds-inverse-ink) 14%, transparent);
+  --ds-surface: color-mix(in srgb, var(--ds-inverse-ink) 5%, var(--ds-inverse));
+  --ds-accent: var(--ds-inverse-accent);
+  --ds-accent-text: var(--ds-inverse-accent-text);
+  --ds-action: var(--ds-inverse-ink);
+  --ds-on-action: var(--ds-inverse);
+  color: var(--ds-inverse-ink);
+  background: var(--ds-inverse);
   color-scheme: dark;
 }
+/* Form controls and scrollbars inside the ink card follow it: light where the page is dark. The
+   selectors mirror the ones tokens.css switches the theme with. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) :is(.ds-panel, .ds-tile)[data-tone="ink"] { color-scheme: light }
+}
+:root[data-theme=dark] :is(.ds-panel, .ds-tile)[data-tone="ink"] { color-scheme: light }
 :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) {
   --ds-ink: var(--ds-night);
   --ds-muted: color-mix(in srgb, var(--ds-night) 77%, transparent);

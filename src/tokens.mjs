@@ -6,7 +6,7 @@ export const color = {
   // Light and dark. Neutral greys around one ink; text hierarchy is two tones: ink for the point,
   // muted (ink mixed 58% into the canvas) for what follows. Faint is a third, quieter grey for
   // section labels, on the canvas only. Surface is the card on the canvas. The blue glow and the
-  // orange ember are the same in both themes. Every grey that carries words holds 4.5:1 on the
+  // orange ember are the same in both themes; the inverse colors swap between them. Every grey that carries words holds 4.5:1 on the
   // grounds it sits on; scripts/contrast.mjs checks it, so change these with that script.
   light: {
     canvas: '#ffffff',
@@ -45,10 +45,18 @@ export const color = {
     'peach-c': '#f7c98a',
     'peach-d': '#e7799a',
     'peach-base': '#f6b9a0',
-    // The always-dark card (data-tone="ink"), the same in both themes.
+    // Night: the fixed dark of the words on pastel cards and on the pills of gradient cards, the
+    // same in both themes.
     night: '#0a0a0a',
     'night-ink': '#f0f0f0',
     'night-muted': '#808080',
+    // The inverted card (data-tone="ink"): the opposite of the theme, a black card with light words here.
+    inverse: '#0a0a0a',
+    'inverse-ink': '#f0f0f0',
+    'inverse-muted': '#808080',
+    'inverse-faint': '#7b7b7b',
+    'inverse-accent': '#0090ff',
+    'inverse-accent-text': '#33a6ff',
   },
   dark: {
     canvas: '#0e0e0e',
@@ -87,10 +95,18 @@ export const color = {
     'peach-c': '#f7c98a',
     'peach-d': '#e7799a',
     'peach-base': '#f6b9a0',
-    // The always-dark card (data-tone="ink"), the same in both themes.
+    // Night: the fixed dark of the words on pastel cards and on the pills of gradient cards, the
+    // same in both themes.
     night: '#0a0a0a',
     'night-ink': '#f0f0f0',
     'night-muted': '#808080',
+    // The inverted card (data-tone="ink"): the opposite of the theme, a white card with dark words here.
+    inverse: '#ffffff',
+    'inverse-ink': '#0e0e0e',
+    'inverse-muted': '#696969',
+    'inverse-faint': '#767676',
+    'inverse-accent': '#0077e0',
+    'inverse-accent-text': '#0068c4',
   },
 };
 

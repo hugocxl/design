@@ -5,7 +5,7 @@ description: Use @hugocxl/design for the look of every @hugocxl website, product
 
 # @hugocxl/design
 
-A tiny web design system, light and dark: one ink and neutral greys, the system UI font at one weight in two tones (ink, then muted), one fluid prose size, large rounded cards 6px apart in a 12-column grid (`ds-bento`, `ds-tile`) with text sections between them, pill buttons, a blue glow, an orange ember and an always-dark ink card, one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
+A tiny web design system, light and dark: one ink and neutral greys, the system UI font at one weight in two tones (ink, then muted), one fluid prose size, large rounded cards 6px apart in a 12-column grid (`ds-bento`, `ds-tile`) with text sections between them, pill buttons, a blue glow, an orange ember and an ink card that inverts the theme (black in light, white in dark; `--ds-inverse*` tokens, never style it per site), one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
 
 ## Load it
 
