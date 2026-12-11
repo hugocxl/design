@@ -260,6 +260,16 @@ body:has(> .ds) { margin: 0 }
   :root:not([data-theme=light]) :is(.ds-panel, .ds-tile)[data-tone="ink"] { color-scheme: light }
 }
 :root[data-theme=dark] :is(.ds-panel, .ds-tile)[data-tone="ink"] { color-scheme: light }
+/* A picture made for one theme (data-theme-only=light|dark) shows only in that theme, following the
+   theme button as well as the system, with the same selectors. */
+:root[data-theme=dark] [data-theme-only=light],
+:root[data-theme=light] [data-theme-only=dark] { display: none }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) [data-theme-only=light] { display: none }
+}
+@media not (prefers-color-scheme: dark) {
+  :root:not([data-theme=dark]) [data-theme-only=dark] { display: none }
+}
 :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) {
   --ds-ink: var(--ds-night);
   --ds-muted: color-mix(in srgb, var(--ds-night) 77%, transparent);

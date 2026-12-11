@@ -52,7 +52,7 @@ Sentence case everywhere. Headlines balance; paragraphs wrap pretty. Prose measu
 - **Muted continues a thought.** Lead with the point in ink, follow in `<span class="ds-muted">`, in paragraphs and in headlines alike.
 - **The accent is scarce.** At most one phrase per page, and never on links or buttons.
 - **Contrast.** Every pairing of words or a control with its ground holds WCAG AA (4.5:1 for text, 3:1 for the parts of a control) in light, dark and each card tone; the ink card is checked as a black card in light and a white card in dark, and against the page. `node scripts/contrast.mjs --all` in the repository lists them and `npm test` fails when one drops under. Glow and ember cards are the exception, listed there as open: white words do not hold 4.5:1 on the light corner of the gradient, so keep words on those cards few and large. The accent phrase sits on the canvas, a plain card or an ink card.
-- **Both themes.** `theme.js` in `<head>` follows `prefers-color-scheme` and remembers a choice made with a `[data-ds-theme]` button (`.ds-theme`). Every color token exists in both; pictures must read on either.
+- **Both themes.** `theme.js` in `<head>` follows `prefers-color-scheme` and remembers a choice made with a `[data-ds-theme]` button (`.ds-theme`). Every color token exists in both; pictures must read on either. A picture made for one theme carries `data-theme-only="light"` or `"dark"`; put both versions in the page and the one for the current theme shows.
 
 ## Space and shape
 
