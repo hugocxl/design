@@ -115,7 +115,7 @@ export function contexts(source = css()) {
 // colour. `tones` limits a pairing to the page (null) or to some tones; without it, everywhere.
 const ink60 = 'color-mix(in srgb, var(--ds-ink) 60%, transparent)';
 const gradients = ['glow', 'ember'];
-const pastels = ['aurora', 'meadow', 'peach'];
+const pastels = ['aurora'];
 export const pairings = [
   { what: 'Text, headings, links', color: 'var(--ds-ink)', min: TEXT },
   { what: 'Muted text, labels, footer', color: 'var(--ds-muted)', min: TEXT },

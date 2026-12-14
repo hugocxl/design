@@ -150,7 +150,7 @@ test('the contained layout gives every block one width, --ds-container', async (
 
 test('every pairing of words or a control with its ground holds WCAG AA', () => {
   const rows = audit();
-  assert.ok(rows.length > 300, 'the audit found the themes and the card tones');
+  assert.ok(rows.length > 200, 'the audit found the themes and the card tones');
   const failed = rows.filter(row => !row.pass && !row.open);
   assert.deepEqual(failed.map(row => `${row.context}: ${row.what}, ${row.color} on ${row.ground} (${row.on}) is ${row.ratio.toFixed(2)}, needs ${row.min}`), []);
   // A colour design.css declares must be in the audit, so a new one cannot ship unchecked.

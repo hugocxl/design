@@ -5,7 +5,7 @@ description: Use @hugocxl/design for the look of every @hugocxl website, product
 
 # @hugocxl/design
 
-A tiny web design system, light and dark: one ink and neutral greys, the system UI font at one weight in two tones (ink, then muted), one fluid prose size, large rounded cards 6px apart in a 12-column grid (`ds-bento`, `ds-tile`) with text sections between them, pill buttons, a blue glow, an orange ember and an ink card that inverts the theme (black in light, white in dark; `--ds-inverse*` tokens, never style it per site), one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
+A tiny web design system, light and dark: one ink and neutral greys, the system UI font at one weight in two tones (ink, then muted), one fluid prose size, large rounded cards 6px apart in a 12-column grid (`ds-bento`, `ds-tile`) with text sections between them, pill buttons, a blue glow, an orange ember, a pink aurora and an ink card that inverts the theme (black in light, white in dark; `--ds-inverse*` tokens, never style it per site), one blue accent. Full rules: `node_modules/@hugocxl/design/DESIGN.md`. Voice: `BRAND.md`.
 
 ## Load it
 
@@ -61,10 +61,10 @@ import { Page, Masthead, Hero, Title, Section, Button, Figure, Grid, Index, Foot
 
 ## Rules
 
-- Light and dark: put `theme.js` in `<head>` and a `.ds-theme` button in the masthead. Pictures must read on both. Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients (the glow and ember panels are the only gradients).
+- Light and dark: put `theme.js` in `<head>` and a `.ds-theme` button in the masthead. Pictures must read on both. Site CSS may only use `--ds-*` values: no new colors, fonts, sizes, radii, shadows or gradients (the glow, ember and aurora tones are the only gradients).
 - Headings never skip a level: `h1`, then `h2`, then `h3`. Titles in `ds-points`, `ds-grid`, `ds-features` and `ds-index` look the same as `h2` or `h3`: use `h2` when the list follows the `h1` with no `h2` between, `h3` under an `h2`. Colors hold WCAG AA as shipped; keep `ds-faint` text on the canvas, and words on glow and ember cards few and large.
 - One accent phrase per screen; links are underlined text, never accent-colored.
 - One light pill per row; at most three nav links (mono words, icons only on phones), then one pill page link.
 - Sentence case, plain words, no exclamation marks or emoji.
-- Real screenshots on blurred gradients in the app's colors, in `.ds-gallery` or `.ds-media`; illustrations from `@hugocxl/vectors`; icons from `@hugocxl/icons` (Stroke).
+- Real screenshots on blurred wallpapers drawn from the tones (aurora in light, glow in dark), in `.ds-gallery` or `.ds-media`; illustrations from `@hugocxl/vectors`; icons from `@hugocxl/icons` (Stroke).
 - Migrating from `@hugocxl/design-system` 0.3: swap `system/ds.css` for `@hugocxl/design/css`, `system/theme.js` for `theme.js`, `system/ds.js` for `design.js`. Removed: fonts, sounds, `ds-sound`, `ds-menu`, `ds-pager`, `ds-form`/`ds-input`, `ds-note`, `ds-dot`/status colors, hue tokens and `data-layout="field"`.

@@ -8,7 +8,7 @@ The rules of `@hugocxl/design`, for product pages, docs and the personal site. W
 - **Cards and words.** Pages are a grid of large rounded cards set 6px apart (`.ds-bento`), with full-width text sections on the canvas between rows of cards. Cards vary in size; not every idea needs a card.
 - **Two tones do the hierarchy.** The point in ink, what follows in muted, often in the same sentence. One weight (400) for every word, at one fluid prose size for almost everything; headings are larger, never bolder. 500 only for `strong` and the wordmark.
 - **Monospace for details.** Dates, versions, platforms, captions and the footer are set in the system monospace, small, in sentence case.
-- **Soft, round surfaces.** Cards on a slightly darker (light) or lighter (dark) surface, no borders and no shadows. One soft blue glow for the card that matters most, an orange ember for contrast, and an ink card, the inverse of the theme (black in light, white in dark), for a statement; it contrasts with the page on its own, so it has no border either. The glow and the ember are the only gradients besides product pictures.
+- **Soft, round surfaces.** Cards on a slightly darker (light) or lighter (dark) surface, no borders and no shadows. One soft blue glow for the card that matters most, an orange ember for contrast, and an ink card, the inverse of the theme (black in light, white in dark), for a statement; it contrasts with the page on its own, so it has no border either. Three gradients, and only these, everywhere including product pictures: the blue glow, the orange ember and the pink aurora.
 
 ## Type
 
@@ -45,7 +45,7 @@ Sentence case everywhere. Headlines balance; paragraphs wrap pretty. Prose measu
 | `--ds-inverse-muted`, `--ds-inverse-faint` | #808080, #7b7b7b / #696969, #767676 | Muted and faint words on the ink card |
 | `--ds-inverse-accent`, `--ds-inverse-accent-text` | #0090ff, #33a6ff / #0077e0, #0068c4 | Focus ring and accent phrase on the ink card |
 | `--ds-night`, `--ds-night-ink`, `--ds-night-muted` | the same in both | The fixed dark words on pastel cards and on the pills of gradient cards |
-| `--ds-aurora-*`, `--ds-meadow-*`, `--ds-peach-*` | the same in both | Pastel cards (`data-tone="aurora|meadow|peach"`) with dark text |
+| `--ds-aurora-*` | the same in both | The pastel card (`data-tone="aurora"`): periwinkle, lavender, pink and coral, with dark text |
 | `--ds-glow-a/b/c`, `--ds-glow-base` | blues and an indigo | `.ds-panel[data-tone="glow"]` |
 | `--ds-ember-a/b/c`, `--ds-ember-base` | oranges and a deep red | `.ds-panel[data-tone="ember"]`, contrast beside a glow panel |
 
@@ -86,7 +86,7 @@ Widths: the prose column `--ds-measure` (37rem), wide blocks and the masthead an
 | `ds-split` | `section` | Two `.ds-panel`s side by side (wide; one column on phones) |
 | `ds-panel` | `div`/`a` | Tall rounded card: label on top, words in the middle, actions at the foot; `data-tone="glow|ember|ink"` (ink inverts the theme) |
 | `ds-bento` | `div` in `main` | The card grid: 12 columns, 6px apart, up to 84rem; the masthead and footer line up with the words in the cards. A `.ds-section` inside runs full width on the canvas, between rows of cards |
-| `ds-tile` | `section`/`div`/`a` | A card, 6 columns (`data-span="3|4|5|7|8|9|12"`; full width under 56rem). Words at the top: optional icon `img` or `.ds-label`, `h2`, a muted `p`; a lead `p` first is ink with muted continuation. A trailing `.ds-actions` or `.ds-footnote` sits at the foot. A `figure` first bleeds to the top edge (3:2) and pushes the words down; a `figure` after the words bleeds to the bottom edge; a lone `figure` fills it. `data-kind="hero"` fills the first screen with a display `h1`, words at the foot. `data-tone="glow|ember|ink|aurora|meadow|peach"` (pastel tones: at most one or two per page, on what matters most; ink is the inverse of the theme, and everything inside it follows: muted, rules, pills, code, the accent and the focus ring). `data-layout="split"`: two columns with a hairline, a `div` (h2, p, actions) beside e.g. `.ds-points` |
+| `ds-tile` | `section`/`div`/`a` | A card, 6 columns (`data-span="3|4|5|7|8|9|12"`; full width under 56rem). Words at the top: optional icon `img` or `.ds-label`, `h2`, a muted `p`; a lead `p` first is ink with muted continuation. A trailing `.ds-actions` or `.ds-footnote` sits at the foot. A `figure` first bleeds to the top edge (3:2) and pushes the words down; a `figure` after the words bleeds to the bottom edge; a lone `figure` fills it. `data-kind="hero"` fills the first screen with a display `h1`, words at the foot. `data-tone="glow|ember|ink|aurora"` (aurora, the pastel: at most one or two per page, on what matters most; ink is the inverse of the theme, and everything inside it follows: muted, rules, pills, code, the accent and the focus ring). `data-layout="split"`: two columns with a hairline, a `div` (h2, p, actions) beside e.g. `.ds-points` |
 | `ds-points` | `ul` | Short claims: `li > (.ds-icon | img | svg.ds-vector | .ds-label)? + (h2 | h3) + p`, hairlines between; `data-columns="2|3|4"` side by side without hairlines |
 | `ds-options` | `ul` | Framed rows: name on the left, a detail on the right (last child); `aria-current` marks one; `li > a` for links. Plans, accounts, downloads |
 | `ds-footnote` | `p` | Small muted line under a block |
@@ -127,7 +127,7 @@ Headings never skip a level: `h1`, then `h2`, then `h3`. The titles in `.ds-poin
 
 ## Pictures
 
-Product pictures are real screenshots: a window with one soft shadow on a blurred gradient in the app's own colors, running off the right and bottom edges; phones stand centered and run off the bottom. Product photos (gear) are cut out on transparency and sit on the surface. No stock imagery.
+Product pictures are real screenshots: a window with one soft shadow on a blurred wallpaper drawn from the tones, the aurora in light and the glow in dark, running off the right and bottom edges; phones stand centered and run off the bottom. Product photos (gear) are cut out on transparency and sit on the surface. No stock imagery.
 
 ## Do not
 

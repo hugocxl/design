@@ -53,7 +53,7 @@ body:has(> .ds) { margin: 0 }
 .ds :where(code, kbd, samp) { font-family: var(--ds-mono); font-size: .9em; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums slashed-zero }
 .ds :focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px }
 /* On a gradient card the blue ring would vanish; there it takes the card's ink. */
-.ds :is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"], [data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) :focus-visible { outline-color: var(--ds-ink) }
+.ds :is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"], [data-tone="aurora"]) :focus-visible { outline-color: var(--ds-ink) }
 .ds-muted { color: var(--ds-muted) }
 .ds-accent { color: var(--ds-accent-text) }
 /* hidden always wins, even over the display of a card or a list. */
@@ -213,8 +213,8 @@ body:has(> .ds) { margin: 0 }
   .ds-panel { min-height: 22rem }
 }
 
-/* Tones for panels and tiles. Glow and ember are the saturated gradients; aurora, meadow and peach
-   the pastel ones, with dark text, for the one or two things on a page that matter most; ink is
+/* Tones for panels and tiles, the only three gradients: glow and ember are the saturated ones;
+   aurora the pastel one, with dark text, for the one or two things on a page that matter most; ink is
    the inverted card, black in the light theme and white in the dark one, for a statement. It
    contrasts with the page in both, so it has no border. Use them scarcely. */
 :is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"]) {
@@ -270,7 +270,7 @@ body:has(> .ds) { margin: 0 }
 @media not (prefers-color-scheme: dark) {
   :root:not([data-theme=dark]) [data-theme-only=dark] { display: none }
 }
-:is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) {
+:is(.ds-panel, .ds-tile)[data-tone="aurora"] {
   --ds-ink: var(--ds-night);
   --ds-muted: color-mix(in srgb, var(--ds-night) 77%, transparent);
   --ds-faint: color-mix(in srgb, var(--ds-night) 60%, transparent);
@@ -288,26 +288,10 @@ body:has(> .ds) { margin: 0 }
     radial-gradient(75% 75% at 100% 100%, var(--ds-aurora-d), transparent 70%),
     var(--ds-aurora-base);
 }
-:is(.ds-panel, .ds-tile)[data-tone="meadow"] {
-  background:
-    radial-gradient(80% 70% at 0% 0%, var(--ds-meadow-a), transparent 70%),
-    radial-gradient(70% 70% at 100% 0%, var(--ds-meadow-b), transparent 70%),
-    radial-gradient(70% 70% at 0% 100%, var(--ds-meadow-c), transparent 70%),
-    radial-gradient(75% 75% at 100% 100%, var(--ds-meadow-d), transparent 70%),
-    var(--ds-meadow-base);
-}
-:is(.ds-panel, .ds-tile)[data-tone="peach"] {
-  background:
-    radial-gradient(80% 70% at 0% 0%, var(--ds-peach-a), transparent 70%),
-    radial-gradient(70% 70% at 100% 0%, var(--ds-peach-b), transparent 70%),
-    radial-gradient(70% 70% at 0% 100%, var(--ds-peach-c), transparent 70%),
-    radial-gradient(75% 75% at 100% 100%, var(--ds-peach-d), transparent 70%),
-    var(--ds-peach-base);
-}
-/* 60% ink is too light for a second line on a pastel; it takes the card's muted instead. */
-.ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) :is(h1, h2) .ds-muted { color: var(--ds-muted) }
-.ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) .ds-more { color: var(--ds-night); background: rgb(255 255 255 / .45) }
-.ds :is(.ds-panel, .ds-tile):is([data-tone="aurora"], [data-tone="meadow"], [data-tone="peach"]) .ds-more:hover { background: rgb(255 255 255 / .65) }
+/* 60% ink is too light for a second line on the pastel; it takes the card's muted instead. */
+.ds :is(.ds-panel, .ds-tile)[data-tone="aurora"] :is(h1, h2) .ds-muted { color: var(--ds-muted) }
+.ds :is(.ds-panel, .ds-tile)[data-tone="aurora"] .ds-more { color: var(--ds-night); background: rgb(255 255 255 / .45) }
+.ds :is(.ds-panel, .ds-tile)[data-tone="aurora"] .ds-more:hover { background: rgb(255 255 255 / .65) }
 :is(.ds-panel, .ds-tile)[data-tone] :is(.ds-label, .ds-mono) { color: var(--ds-muted) }
 .ds :is(.ds-panel, .ds-tile):is([data-tone="glow"], [data-tone="ember"]) .ds-more { color: var(--ds-night); background: rgb(255 255 255 / .92) }
 

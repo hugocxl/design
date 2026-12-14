@@ -29,22 +29,12 @@ export const color = {
     'ember-b': '#8f2a1a',
     'ember-c': '#d9480f',
     'ember-base': '#e2580a',
-    // Pastel tones (data-tone="aurora" | "meadow" | "peach"), the same in both themes, with dark text.
+    // The pastel tone (data-tone="aurora"), the same in both themes, with dark text.
     'aurora-a': '#7d8eee',
     'aurora-b': '#c4aaf3',
     'aurora-c': '#d991cf',
     'aurora-d': '#ea6e4f',
     'aurora-base': '#9b9cf0',
-    'meadow-a': '#7ccfd0',
-    'meadow-b': '#cfe8a8',
-    'meadow-c': '#8fc2ec',
-    'meadow-d': '#f2d48a',
-    'meadow-base': '#a6dccb',
-    'peach-a': '#fbd3a6',
-    'peach-b': '#f19aa9',
-    'peach-c': '#f7c98a',
-    'peach-d': '#e7799a',
-    'peach-base': '#f6b9a0',
     // Night: the fixed dark of the words on pastel cards and on the pills of gradient cards, the
     // same in both themes.
     night: '#0a0a0a',
@@ -79,22 +69,12 @@ export const color = {
     'ember-b': '#8f2a1a',
     'ember-c': '#d9480f',
     'ember-base': '#e2580a',
-    // Pastel tones (data-tone="aurora" | "meadow" | "peach"), the same in both themes, with dark text.
+    // The pastel tone (data-tone="aurora"), the same in both themes, with dark text.
     'aurora-a': '#7d8eee',
     'aurora-b': '#c4aaf3',
     'aurora-c': '#d991cf',
     'aurora-d': '#ea6e4f',
     'aurora-base': '#9b9cf0',
-    'meadow-a': '#7ccfd0',
-    'meadow-b': '#cfe8a8',
-    'meadow-c': '#8fc2ec',
-    'meadow-d': '#f2d48a',
-    'meadow-base': '#a6dccb',
-    'peach-a': '#fbd3a6',
-    'peach-b': '#f19aa9',
-    'peach-c': '#f7c98a',
-    'peach-d': '#e7799a',
-    'peach-base': '#f6b9a0',
     // Night: the fixed dark of the words on pastel cards and on the pills of gradient cards, the
     // same in both themes.
     night: '#0a0a0a',
