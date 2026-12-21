@@ -142,6 +142,8 @@ body:has(> .ds) { margin: 0 }
   background: transparent;
   cursor: pointer;
 }
+/* A page locked to one theme (data-theme-lock on <html>, see theme.js) has no theme button. */
+:root[data-theme-lock] .ds-theme { display: none }
 .ds-theme:hover { background: color-mix(in srgb, var(--ds-ink) 6%, transparent) }
 .ds-theme > .ds-icon { width: 1.125rem; height: 1.125rem; margin: 0 }
 /* Narrow screens: nav items show only their icons (words stay for screen readers). */
@@ -497,6 +499,26 @@ body:has(> .ds) { margin: 0 }
 .ds-tile[data-kind="hero"] > .ds-actions:last-child { margin-top: var(--ds-space-6); padding-top: 0 }
 .ds-tile[data-kind="hero"] .ds-actions :is(.ds-button, .ds-more) { min-height: 3rem; padding: 0 1.4rem; font-size: var(--ds-size-body) }
 .ds-tile:has(> .ds-features) { justify-content: center }
+/* A feature card: a fragment of the app at its real size first (an img with 1x and 2x sources, so
+   a point is a pixel), inset on the side its own edge is on (data-anchor="left|right") and running
+   off the other side and towards the words, where it fades into the card. Then an h3 with an icon
+   and a line. Rows mix spans: 8 and 4, then 4 and 8. */
+.ds-tile[data-kind="feature"] { --ds-fade: to right }
+.ds-tile[data-kind="feature"][data-anchor="right"] { --ds-fade: to left }
+.ds-tile[data-kind="feature"] > figure:first-child:not(:only-child) {
+  position: relative;
+  flex: 1 0 auto;
+  aspect-ratio: auto;
+  min-height: clamp(16rem, 22vw, 19rem);
+  margin: 0 calc(-1 * var(--ds-tile-pad)) 0 0;
+  mask-image: linear-gradient(var(--ds-fade), #000 62%, transparent), linear-gradient(#000 58%, transparent);
+  mask-composite: intersect;
+}
+.ds-tile[data-kind="feature"][data-anchor="right"] > figure:first-child:not(:only-child) { margin: 0 0 0 calc(-1 * var(--ds-tile-pad)) }
+.ds-tile[data-kind="feature"] > figure img { position: absolute; top: 0; left: 0; width: auto; max-width: none; height: auto; border-radius: var(--ds-radius-control) 0 0 0; box-shadow: 0 0 0 1px var(--ds-rule) }
+.ds-tile[data-kind="feature"][data-anchor="right"] > figure img { right: 0; left: auto; border-radius: 0 var(--ds-radius-control) 0 0 }
+.ds-tile[data-kind="feature"] > h3 > .ds-icon { margin-inline-end: var(--ds-space-3) }
+.ds-tile[data-kind="feature"] > h3 + p { max-width: 28em; margin-top: var(--ds-space-2); font-size: var(--ds-size-body); line-height: 1.4 }
 /* Quarter-width cards are compact: a tighter inset, a smaller icon, body-size words. */
 .ds-tile[data-span="3"] { --ds-tile-pad: clamp(var(--ds-space-5), 2.4vw, var(--ds-space-7)) }
 .ds-tile[data-span="3"] > img { width: 3.5rem; margin-bottom: var(--ds-space-5) }
@@ -515,6 +537,11 @@ body:has(> .ds) { margin: 0 }
 /* A section in the grid: full width on the canvas, words inset like the words in the cards. */
 .ds-bento > .ds-section { grid-column: 1 / -1; margin: 0; padding: clamp(var(--ds-space-8), 8vw, 7rem) var(--ds-tile-pad) }
 .ds-bento > .ds-section > :is(.ds-points, .ds-options) { max-width: 52rem }
+/* A section that opens a run of cards with a headline: an h2 in two lines, ink then .ds-muted, at
+   the title size, then a short muted p. */
+.ds-section[data-kind="headline"] > h2 { max-width: 20em; margin-bottom: var(--ds-space-5); color: var(--ds-ink); font-size: var(--ds-size-title); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance }
+.ds-section[data-kind="headline"] > h2 .ds-muted { display: block; color: color-mix(in srgb, var(--ds-ink) 60%, transparent) }
+.ds-section[data-kind="headline"] > p { color: var(--ds-muted) }
 
 /* Features: an icon, a name and a line, four across. */
 .ds-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-8) var(--ds-space-6); margin: 0; padding: 0; list-style: none }

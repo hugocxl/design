@@ -160,6 +160,29 @@ test('every pairing of words or a control with its ground holds WCAG AA', () => 
   for (const value of declared) assert.ok(known.has(value), `color: ${value} is not in scripts/contrast.mjs`);
 });
 
+test('feature cards: the fragment and the headline section', () => {
+  const css = read('dist/design.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(css, /\.ds-tile\[data-kind="feature"\] > figure:first-child:not\(:only-child\) \{[^}]*mask-image:/);
+  assert.match(css, /\.ds-tile\[data-kind="feature"\]\[data-anchor="right"\] \{ --ds-fade: to left \}/);
+  assert.match(css, /\.ds-section\[data-kind="headline"\] > h2 \{[^}]*font-size: var\(--ds-size-title\)/);
+});
+
+test('a page can lock its theme', () => {
+  assert.match(read('dist/design.css'), /:root\[data-theme-lock\] \.ds-theme \{ display: none \}/);
+  // The script keeps the locked theme, whatever the system and the stored choice, and ignores the button.
+  const store = { 'ds-theme': 'light' };
+  const listeners = {};
+  const root = { dataset: { themeLock: 'dark' } };
+  const document = { documentElement: root, addEventListener: (type, fn) => { listeners[type] = fn; } };
+  const window = { matchMedia: () => ({ matches: false, addEventListener() {} }) };
+  const localStorage = { getItem: key => store[key] ?? null, setItem: (key, value) => { store[key] = value; } };
+  new Function('document', 'window', 'localStorage', read('dist/theme.js'))(document, window, localStorage);
+  assert.equal(root.dataset.theme, 'dark');
+  listeners.click({ target: { closest: () => ({}) } });
+  assert.equal(root.dataset.theme, 'dark');
+  assert.equal(store['ds-theme'], 'light');
+});
+
 test('the ink card is the opposite of the theme', async () => {
   const { tokens } = await import('@hugocxl/design/tokens');
   const { light, dark } = tokens.color;
